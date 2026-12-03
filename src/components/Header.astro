@@ -1,9 +1,9 @@
 ---
-import logoScript from "../assets/brand/bella-script.svg?url";
+import logoScript from "../assets/brand/bella-wordmark.svg?url";
 import Icon from "./Icon.astro";
+import { business, links } from "../content/business";
 
 const nav = [
-  { href: "#pocetna", label: "Početna" },
   { href: "#usluge", label: "Usluge" },
   { href: "#galerija", label: "Galerija" },
   { href: "#o-meni", label: "O meni" },
@@ -12,13 +12,13 @@ const nav = [
 ---
 
 <header class="nav site-header" data-header>
-  <div class="wrap flex h-full items-center justify-between gap-6">
+  <div class="wrap bar">
     <a href="#pocetna" class="logo-link" aria-label="Bella – salon za njegu ljubimaca, na početak">
-      <img src={logoScript} alt="" width="112" height="56" class="h-11 w-auto md:h-12" />
+      <img src={logoScript} alt="" width="64" height="46" class="logo-img" />
     </a>
 
-    <nav aria-label="Glavna navigacija" class="hidden lg:block">
-      <ul class="flex items-center gap-8">
+    <nav aria-label="Glavna navigacija" class="main-nav">
+      <ul>
         {nav.map((item) => (
           <li>
             <a class="nav-link" href={item.href}>
@@ -29,45 +29,61 @@ const nav = [
       </ul>
     </nav>
 
-    <div class="flex items-center gap-3">
-      <a class="btn hidden sm:inline-flex" href="#kontakt">
-        Dogovori termin <Icon name="arrow" size={18} class="arrow" />
+    <div class="bar-end">
+      <a class="btn book" href="#kontakt">
+        Dogovori termin
       </a>
       <button
         type="button"
-        class="menu-btn lg:hidden"
+        class="menu-btn"
         aria-expanded="false"
         aria-controls="menu"
         data-menu-open
       >
-        <span class="sr-only">Otvori izbornik</span>
+        <span class="menu-word">Izbornik</span>
         <span class="menu-lines" aria-hidden="true"></span>
       </button>
     </div>
   </div>
 </header>
 
-<dialog id="menu" class="menu" aria-label="Izbornik" data-menu>
-  <div class="wrap flex h-[var(--header-h)] items-center justify-between">
-    <img src={logoScript} alt="" width="112" height="56" class="h-11 w-auto" />
+<dialog id="menu" class="menu ground-cherry" aria-label="Izbornik" data-menu>
+  <div class="wrap menu-top">
+    <span
+      class="logo-mark menu-logo"
+      style={`--logo: url(${logoScript})`}
+      aria-hidden="true"
+    ></span>
     <button type="button" class="menu-close" data-menu-close>
       <span class="sr-only">Zatvori izbornik</span>
-      <Icon name="close" size={26} />
+      <Icon name="close" size={28} />
     </button>
   </div>
-  <nav aria-label="Izbornik" class="wrap mt-6">
-    <ul class="flex flex-col">
-      {nav.map((item) => (
-        <li class="rule">
+  <nav aria-label="Izbornik" class="wrap menu-body">
+    <ul>
+      {nav.map((item, i) => (
+        <li>
           <a class="menu-link" href={item.href} data-menu-link>
+            <span class="menu-no" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             {item.label}
           </a>
         </li>
       ))}
     </ul>
-    <a class="btn mt-10 w-full" href="#kontakt" data-menu-link>
-      Dogovori termin <Icon name="arrow" size={18} class="arrow" />
-    </a>
+    <div class="menu-contact">
+      <a class="btn" href="#kontakt" data-menu-link>
+        Dogovori termin
+      </a>
+      <a class="menu-phone" href={links.tel}>
+        <Icon name="phone" size={20} />
+        {business.phone.display}
+      </a>
+      <a class="menu-phone" href={links.whatsapp} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} /> WhatsApp
+      </a>
+    </div>
   </nav>
 </dialog>
 
@@ -77,14 +93,15 @@ const nav = [
     top: 0;
     z-index: 50;
     height: var(--header-h);
-    background: var(--color-cream);
-    border-bottom: 1px solid transparent;
+    background: var(--color-blush);
     transition:
       transform 350ms var(--ease-out-soft),
-      border-color 200ms ease;
+      background-color 300ms ease,
+      box-shadow 300ms ease;
   }
   .site-header[data-scrolled] {
-    border-bottom-color: var(--color-line);
+    background: var(--color-paper);
+    box-shadow: 0 1px 0 var(--color-line);
   }
   .site-header[data-hidden] {
     transform: translateY(-100%);
@@ -92,18 +109,39 @@ const nav = [
   .site-header:focus-within {
     transform: none;
   }
+  .bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    height: 100%;
+    gap: 24px;
+  }
   .logo-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+  .logo-img {
+    width: 64px;
+    height: 46px;
+  }
+  .main-nav {
+    display: none;
+    justify-self: center;
+  }
+  .main-nav ul {
+    display: flex;
+    gap: 36px;
   }
   .nav-link {
     position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
   .nav-link::after {
     content: "";
@@ -122,23 +160,33 @@ const nav = [
     transform: scaleX(1);
     transform-origin: left;
   }
-  @media (min-width: 1024px) {
-    .menu-btn {
-      display: none !important;
-    }
+  .bar-end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: end;
+    grid-column: 3;
   }
-  .menu-btn,
-  .menu-close {
-    display: inline-grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    color: var(--color-cocoa);
+  .book {
+    display: none;
+    min-height: 44px;
+    font-size: 0.75rem;
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding-inline: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
   .menu-lines,
   .menu-lines::before {
     display: block;
-    width: 24px;
+    width: 26px;
     height: 1.5px;
     background: currentColor;
     position: relative;
@@ -150,6 +198,21 @@ const nav = [
     content: "";
     top: 8px;
   }
+  @media (min-width: 640px) {
+    .book {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 1024px) {
+    .main-nav {
+      display: block;
+    }
+    .menu-btn {
+      display: none !important;
+    }
+  }
+
+  /* --- the menu: a full cherry page */
   .menu {
     position: fixed;
     inset: 0;
@@ -160,21 +223,73 @@ const nav = [
     margin: 0;
     padding: 0;
     border: 0;
-    background: var(--color-cream);
-    color: var(--color-cocoa);
+    overflow-y: auto;
+  }
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
   }
   .menu::backdrop {
-    background: var(--color-cream);
+    background: var(--color-cherry);
+  }
+  .menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+  }
+  .menu-logo {
+    width: 64px;
+    height: 46px;
+    color: var(--color-paper);
+  }
+  .menu-close {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+  }
+  .menu-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding-block: 24px 32px;
   }
   .menu-link {
     display: flex;
-    align-items: center;
-    min-height: 72px;
+    align-items: baseline;
+    gap: 16px;
+    min-height: 64px;
+    padding-block: 6px;
     font-family: var(--font-display);
-    font-size: 2.25rem;
-    letter-spacing: -0.02em;
+    font-style: italic;
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+    line-height: 1.1;
+    border-bottom: 1px solid var(--color-line-light);
   }
-  .menu-link:hover {
-    color: var(--color-berry);
+  .menu-no {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color-rose-light);
+  }
+  .menu-contact {
+    display: grid;
+    gap: 6px;
+  }
+  .menu-contact .btn {
+    margin-bottom: 10px;
+  }
+  .menu-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-rose-light);
   }
 </style>

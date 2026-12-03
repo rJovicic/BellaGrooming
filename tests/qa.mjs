@@ -3,7 +3,8 @@
  *   npm run build && npm run qa
  * Checks: failed requests, console errors, overflow, axe (WCAG 2.2 AA + best practice) at 1440 and 390,
  * contact hrefs, canonical/OG/JSON-LD/robots, mobile menu, phone action bar, lightbox keyboard flow,
- * reduced motion, no-JS fallback and the skip link. Exits 1 on any failure.
+ * reduced motion, no-JS fallback, the skip link and the redesign's cover, lookbook credits and
+ * name story. Exits 1 on any failure.
  * Uses the Playwright Chromium on this machine (PW_CHROMIUM=/path/to/chrome to override).
  */
 import { chromium } from "playwright";
@@ -225,6 +226,16 @@ ok(
     );
   });
   ok("lightbox image loads", loaded > 0, `${loaded}px`);
+  await pg.waitForTimeout(800);
+  const shown = await pg.$eval("[data-lb-img]", (i) => {
+    const r = i.getBoundingClientRect();
+    return { w: Math.round(r.width), h: Math.round(r.height), o: getComputedStyle(i).opacity };
+  });
+  ok(
+    "lightbox image is visible on screen",
+    shown.w > 200 && shown.h > 200 && shown.o === "1",
+    JSON.stringify(shown),
+  );
   await pg.keyboard.press("Escape");
   await pg.waitForTimeout(200);
   ok(
@@ -294,6 +305,41 @@ ok(
     top: document.activeElement.getBoundingClientRect().top,
   }));
   ok("first Tab = visible skip link", s.cls.includes("skip-link") && s.top >= 0, JSON.stringify(s));
+  await pg.close();
+}
+
+// 8. redesign content: cover, lookbook credits, name story, the portrait develops on a phone
+{
+  const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+  await pg.goto(URL0, { waitUntil: "networkidle" });
+  const m = await pg.evaluate(() => {
+    const mast = document.querySelector(".masthead");
+    const names = [...document.querySelectorAll("[data-gallery] .look-name")].map((n) =>
+      n.textContent.replace("Povećaj fotografiju:", "").trim(),
+    );
+    const quote = document.querySelector(".ns-quote")?.textContent ?? "";
+    return {
+      mastHidden: mast?.getAttribute("aria-hidden") === "true",
+      h1: document.querySelectorAll("h1").length,
+      names,
+      quote,
+    };
+  });
+  ok("cover masthead is decorative (aria-hidden), one h1", m.mastHidden && m.h1 === 1);
+  ok(
+    "every lookbook photo carries its name",
+    m.names.length === 12 && m.names.every(Boolean),
+    m.names.join(", "),
+  );
+  ok("name story quote present", m.quote.includes("Gdje su moje ljepote!?"));
+  await pg.locator("[data-develop]").scrollIntoViewIfNeeded();
+  await pg.waitForTimeout(2600);
+  const f = await pg.$eval("[data-develop] img", (i) => getComputedStyle(i).filter);
+  ok(
+    "portrait develops to full colour on a phone",
+    f === "none" || /^grayscale\(0\) contrast\(1\) brightness\(1\)$/.test(f),
+    f,
+  );
   await pg.close();
 }
 await b.close();

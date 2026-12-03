@@ -2,7 +2,7 @@
  * The site's only script (~a few KB with Motion's mini APIs).
  *
  * Motion is limited on purpose, as the art direction asks:
- *   - the hero enters once on load,
+ *   - the cover enters once on load (masthead letters, the cover star, the headline),
  *   - one dealt moment: Melinda's portrait "develops" like a print the first time it is seen,
  *   - hover/press feedback lives in CSS,
  *   - nothing else moves because the page scrolled.
@@ -13,31 +13,26 @@ import { animate, inView, stagger } from "motion";
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/* ---------------------------------------------------------------- hero entrance */
+/* ---------------------------------------------------------------- cover entrance */
+/* The masthead's letters rise one by one (in CSS, see global.css), Cherry steps up into
+   place, then the headline and the cover lines follow. Once, on load. */
 function heroEnter() {
   const hero = document.querySelector<HTMLElement>("[data-enter]");
   if (!hero || reduced) return;
   const items = hero.querySelectorAll<HTMLElement>("[data-enter-item]");
   const photo = hero.querySelector<HTMLElement>("[data-enter-photo]");
-  animate(
-    items,
-    { opacity: [0, 1], transform: ["translateY(18px)", "none"] },
-    { duration: 0.9, delay: stagger(0.08, { startDelay: 0.05 }), ease },
-  );
   if (photo) {
     animate(
       photo,
-      { opacity: [0, 1], clipPath: ["inset(8% 0 0 0)", "inset(0% 0 0 0)"] },
-      { duration: 1.1, delay: 0.15, ease },
+      { opacity: [0, 1], transform: ["translateY(6%)", "none"] },
+      { duration: 1.2, delay: 0.25, ease },
     );
-    const img = photo.querySelector("img");
-    if (img)
-      animate(
-        img,
-        { transform: ["scale(1.06)", "scale(1)"] },
-        { duration: 1.6, delay: 0.15, ease },
-      );
   }
+  animate(
+    items,
+    { opacity: [0, 1], transform: ["translateY(16px)", "none"] },
+    { duration: 0.9, delay: stagger(0.08, { startDelay: 0.45 }), ease },
+  );
 }
 
 /* ---------------------------------------------------------------- the dealt moment */
@@ -182,7 +177,7 @@ function lightbox() {
     if (!reduced && dir) {
       animate(
         img,
-        { opacity: [0, 1], transform: [`translateX(${dir * 16}px)`, "none"] },
+        { opacity: [0, 1], transform: [`translateX(${dir * 16}px)`, "translateX(0px)"] },
         { duration: 0.4, ease },
       );
     }
@@ -196,7 +191,7 @@ function lightbox() {
       if (!reduced)
         animate(
           img,
-          { opacity: [0, 1], transform: ["scale(.97)", "none"] },
+          { opacity: [0, 1], transform: ["scale(0.97)", "scale(1)"] },
           { duration: 0.45, ease },
         );
     }),

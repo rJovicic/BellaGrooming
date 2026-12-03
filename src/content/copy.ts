@@ -5,19 +5,42 @@
  */
 
 export const heroCopy = {
-  eyebrow: "Šišanje i njega pasa i mačaka · Poreč",
+  eyebrow: "Salon za njegu ljubimaca · Poreč",
+  /** Rendered with "Bella" in italic. */
   title: "Svaka šapica zaslužuje malo Bella njege.",
   lead: "Pažljiva njega, uredne frizurice i puno ljubavi za vaše četveronožne prijatelje.",
   primary: "Dogovori termin",
   secondary: "Pogledaj radove",
 };
 
-/** Qualities that clients' reviews and the owner's certificates support. */
-export const trust = [
-  "Nježan i strpljiv pristup",
-  "Individualna njega",
-  "Educirana groomerica",
-  "Poreč, Istra",
+/** The cover's "cover lines": each one is a fact from the services list, the reviews or the owner's text. */
+export const coverLines = [
+  { no: "01", text: "Šišanje, kupanje, nokti i uši", href: "#usluge" },
+  { no: "02", text: "Dobrodošle su i mace", href: "#usluge" },
+  { no: "03", text: "Upoznajte Melindu", href: "#o-meni" },
+];
+
+/** The services "word field": only words that describe the salon's real services and reviews. */
+export const serviceWords = [
+  "ošišani",
+  "okupani",
+  "raščešljani",
+  "mirisni",
+  "uredni nokti",
+  "čiste uši",
+];
+
+/** How booking works, from the facts on the site (phone, WhatsApp, one pet per appointment). [OWNER] to confirm. */
+export const bookingSteps = [
+  { title: "Javite se", text: "Nazovite ili pošaljite poruku na WhatsApp." },
+  {
+    title: "Dogovorimo termin",
+    text: "Zajedno nađemo termin koji odgovara vama i vašem ljubimcu.",
+  },
+  {
+    title: "Ljubimac dolazi na svoj termin",
+    text: "Bez žurbe i gužve: njega kakvu traže njegova dlaka i narav.",
+  },
 ];
 
 /** Only the work the salon's reviews and posts show. [OWNER] to confirm the list. */
@@ -58,6 +81,7 @@ export const bellissime = {
     {
       key: "grom",
       name: "Grom",
+      who: "sibirski haski",
       role: "glavni zaštitar i najveća maza",
       text: "Ja sam Grom i dokaz da su godine samo broj. Razigran, dobroćudan i pun energije kao prvog dana. U Bellinom svijetu sve držim na oku, pogotovo svoje mačke. Velik sam, ali sam još veća maza.",
       alt: "Grom, sibirski haski plavih očiju, na kamenoj obali uz more",
@@ -65,13 +89,15 @@ export const bellissime = {
     {
       key: "loki",
       name: "Loki",
-      role: "glavni zabavljač",
+      who: "spašeni mačak",
+      role: "Head of Chaos & Charm",
       text: "Ja sam Loki i službeno sam Head of Chaos & Charm. Znatiželjan, nestašan i uvijek spreman na igru. Kažu da sam uvijek u centru pažnje, a ja samo radim ono što najbolje znam: budem Loki.",
       alt: "Loki, sivo-bijeli prugasti mačak, leži na mekanom pokrivaču",
     },
     {
       key: "mica",
       name: "Mica",
+      who: "spašena maca",
       role: "šefica nježnosti",
       text: "Zovem se Mica i predstavljam nježniju stranu Bella tima. Plaha sam i fina, i najradije sam s onima koji znaju cijeniti tišinu, mekane šapice i duga maženja. Ako Loki donosi zabavu, ja donosim mir.",
       alt: "Mica, prugasta mačka sa žutim ovratnikom u obliku cvijeta",

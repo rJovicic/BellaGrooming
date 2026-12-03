@@ -1,0 +1,82 @@
+---
+/**
+ * Why the salon is called Bella. The page's main typographic moment: Melinda's own
+ * greeting to her three pets, set huge on cherry, with her explanation beneath.
+ */
+import logoScript from "../assets/brand/bella-script.svg?url";
+import { bellissime } from "../content/copy";
+
+const { quote, text } = bellissime.nameStory;
+---
+
+<section class="section ground-cherry name-story" aria-labelledby="ime-title">
+  <div class="wrap">
+    <h2 id="ime-title" class="kicker">
+      Zašto Bella
+    </h2>
+    <figure class="ns-figure">
+      <blockquote>
+        <p class="ns-quote">„{quote}“</p>
+      </blockquote>
+      <figcaption class="ns-text">
+        <p>{text}</p>
+        <span
+          class="logo-mark ns-logo"
+          style={`--logo: url(${logoScript})`}
+          role="img"
+          aria-label="Bella"
+        ></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .name-story .kicker {
+    color: var(--color-rose-light);
+  }
+  .ns-figure {
+    margin-top: 28px;
+  }
+  .ns-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(3.25rem, 1rem + 10vw, 11.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-left: -0.06em;
+  }
+  .ns-text {
+    margin-top: clamp(32px, 5vw, 64px);
+    display: grid;
+    gap: 28px;
+  }
+  .ns-text p {
+    max-width: 52ch;
+    font-size: clamp(1.125rem, 1.03rem + 0.35vw, 1.3125rem);
+    line-height: 1.6;
+  }
+  .ns-logo {
+    width: 132px;
+    height: 66px;
+    color: var(--color-rose-light);
+  }
+  @media (min-width: 1024px) {
+    .ns-text {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: end;
+    }
+    .ns-text p {
+      grid-column: 6 / span 6;
+    }
+    .ns-logo {
+      grid-column: 1 / span 3;
+      grid-row: 1;
+      width: 168px;
+      height: 84px;
+    }
+  }
+</style>

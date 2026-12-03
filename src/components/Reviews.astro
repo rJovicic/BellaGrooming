@@ -1,120 +1,139 @@
 ---
+/**
+ * Reviews: transcribed word for word from the salon's own review graphics.
+ * Mila's review is the featured one, set large beside her portrait; the rest follow in two
+ * columns. Hidden entirely when `reviewsEnabled` is false (see index.astro).
+ */
 import { Picture } from "astro:assets";
 import { featured, reviews } from "../content/reviews";
 import { reviewPhoto } from "../content/photos";
 ---
 
-<section id="recenzije" class="section" aria-labelledby="recenzije-title">
+<section id="recenzije" class="section ground-paper reviews" aria-labelledby="recenzije-title">
   <div class="wrap">
-    <div class="reviews-head">
-      <h2 id="recenzije-title" class="t-h2">
-        Što kažu vlasnici
-      </h2>
-      <p class="muted max-w-[36ch]">Iz recenzija koje su vlasnici ostavili salonu.</p>
-    </div>
+    <p class="kicker">Recenzije</p>
+    <h2 id="recenzije-title" class="t-h2 rev-title">
+      Što kažu <em>vlasnici</em>
+    </h2>
 
     <div class="featured">
-      <figure>
-        <blockquote>
-          <p>„{featured.text}“</p>
-        </blockquote>
-        <figcaption class="t-label muted mt-6">— {featured.about}</figcaption>
-      </figure>
-      <div class="featured-photo">
-        <div class="mat">
-          <div class="frame aspect-[4/5]">
-            <Picture
-              src={reviewPhoto.src}
-              alt={reviewPhoto.alt}
-              formats={["avif", "webp"]}
-              widths={[300, 450, 600]}
-              sizes="(min-width: 1024px) 282px, 60vw"
-              quality={70}
-            />
-          </div>
-        </div>
+      <div class="photo featured-photo">
+        <Picture
+          src={reviewPhoto.src}
+          alt={reviewPhoto.alt}
+          formats={["avif", "webp"]}
+          widths={[320, 480, 640, 800]}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 40vw, 70vw"
+          quality={70}
+        />
       </div>
+      <figure class="featured-body">
+        <blockquote>
+          <p class="featured-quote">„{featured.text}“</p>
+        </blockquote>
+        <figcaption class="byline">Recenzija {featured.about}</figcaption>
+      </figure>
     </div>
 
-    <ul class="review-grid">
+    <ul class="rev-list">
       {reviews.map((r) => (
         <li>
           <figure>
             <blockquote>
               <p>„{r.text}“</p>
             </blockquote>
-            <figcaption class="t-label muted mt-4">— {r.about}</figcaption>
+            <figcaption class="byline">Recenzija {r.about}</figcaption>
           </figure>
         </li>
       ))}
     </ul>
+    <p class="rev-source soft">Iz recenzija koje su vlasnici ostavili salonu.</p>
   </div>
 </section>
 
 <style>
-  .reviews-head {
-    display: grid;
-    gap: 16px;
+  .reviews .kicker,
+  .rev-title em {
+    color: var(--color-cherry);
   }
-  .featured {
-    margin-top: clamp(32px, 4vw, 56px);
-    padding-block: clamp(8px, 1vw, 16px) clamp(40px, 5vw, 64px);
+  .rev-title {
+    margin-top: 16px;
   }
+
   .featured {
     display: grid;
-    gap: 32px;
+    gap: 28px;
+    margin-top: 48px;
   }
   .featured-photo {
-    max-width: 320px;
+    aspect-ratio: 4 / 5;
+    width: min(70%, 340px);
   }
-  .featured p {
+  .featured-photo :global(img) {
+    object-position: 60% 50%;
+  }
+  .featured-quote {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    max-width: 40ch;
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+    line-height: 1.28;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
   }
-  .review-grid {
+  .featured-quote::first-letter {
+    color: var(--color-cherry);
+  }
+  .byline {
+    margin-top: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .rev-list {
     display: grid;
-    gap: 0;
+    margin-top: 56px;
+    border-top: 1px solid var(--color-ink);
   }
-  .review-grid li {
-    padding-block: 20px;
+  .rev-list li {
+    padding-block: 28px;
+    border-bottom: 1px solid var(--color-line);
   }
-  .review-grid p {
+  .rev-list blockquote p {
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    max-width: 58ch;
   }
+  .rev-source {
+    margin-top: 24px;
+    font-size: 0.9375rem;
+  }
+
   @media (min-width: 768px) {
-    .review-grid {
+    .rev-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 48px;
     }
   }
+
   @media (min-width: 1024px) {
     .featured {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: 24px;
-      align-items: start;
-    }
-    .featured figure {
-      grid-column: 1 / span 6;
+      align-items: center;
+      margin-top: 64px;
     }
     .featured-photo {
-      grid-column: 7 / -1;
-      max-width: none;
+      grid-column: 1 / span 4;
+      width: auto;
     }
-    .featured-photo > .mat {
-      max-width: 320px;
-      margin-left: auto;
+    .featured-body {
+      grid-column: 6 / span 7;
     }
-    .reviews-head {
-      grid-template-columns: 1fr auto;
-      align-items: end;
-    }
-    .review-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      column-gap: 24px;
+    .rev-list {
+      margin-top: 88px;
+      column-gap: 72px;
     }
   }
 </style>

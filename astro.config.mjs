@@ -22,7 +22,8 @@ export default defineConfig({
   base,
   trailingSlash: "ignore",
   output: "static",
-  build: { format: "directory", assets: "_assets" },
+  // The stylesheet (~10 KB gzipped) is inlined: one round trip less before the first paint.
+  build: { format: "directory", assets: "_assets", inlineStylesheets: "always" },
   integrations: [sitemap()],
   image: {
     // Build-time optimisation with sharp; nothing runs on a server.
