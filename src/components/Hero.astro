@@ -1,0 +1,137 @@
+---
+import { Picture } from "astro:assets";
+import logoFull from "../assets/brand/bella-logo.svg?url";
+import Icon from "./Icon.astro";
+import { hero } from "../content/photos";
+import { heroCopy, trust } from "../content/copy";
+---
+
+<section id="pocetna" class="hero" aria-labelledby="hero-title" data-enter>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="t-label text-berry" data-enter-item>
+        {heroCopy.eyebrow}
+      </p>
+      <h1 id="hero-title" class="t-display mt-5" data-enter-item>
+        {heroCopy.title}
+      </h1>
+      <p class="t-lead muted mt-6 max-w-[34ch]" data-enter-item>
+        {heroCopy.lead}
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3" data-enter-item>
+        <a class="btn" href="#kontakt">
+          {heroCopy.primary} <Icon name="arrow" size={18} class="arrow" />
+        </a>
+        <a class="link" href="#galerija">
+          {heroCopy.secondary} <Icon name="arrow" size={18} class="arrow" />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <div class="mat" data-enter-photo>
+        <div class="frame aspect-[4/5]">
+          <Picture
+            src={hero.src}
+            alt={hero.alt}
+            formats={["avif", "webp"]}
+            widths={[420, 640, 860, 1080]}
+            sizes="(min-width: 1024px) 470px, (min-width: 640px) 60vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            quality={70}
+          />
+        </div>
+      </div>
+      <img
+        class="hero-seal"
+        src={logoFull}
+        alt=""
+        width="132"
+        height="132"
+        loading="eager"
+        data-enter-item
+      />
+    </div>
+
+    <ul class="hero-trust" aria-label="Zašto Bella" data-enter-item>
+      {trust.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(24px, 4vw, 48px) clamp(40px, 5vw, 56px);
+  }
+  .hero-grid {
+    display: grid;
+    gap: 40px;
+  }
+  .hero-photo {
+    position: relative;
+  }
+  .hero-seal {
+    display: none;
+  }
+  .hero-trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .hero-trust li {
+    padding: 16px 12px 0 0;
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      align-items: stretch;
+    }
+    .hero-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: 1fr auto;
+      column-gap: 24px;
+      row-gap: 36px;
+    }
+    .hero-text {
+      grid-column: 1 / span 6;
+      align-self: center;
+    }
+    .hero-photo {
+      grid-column: 8 / span 5;
+      grid-row: 1;
+      align-self: center;
+      max-width: min(100%, calc((100svh - var(--header-h) - 190px) * 0.8 + 28px));
+      justify-self: end;
+      width: 100%;
+    }
+    .hero-seal {
+      display: block;
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      left: -66px;
+      bottom: 40px;
+      background: var(--color-cream);
+      border-radius: 50%;
+      padding: 10px;
+      box-shadow: 0 0 0 1px var(--color-line);
+    }
+    .hero-trust {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .hero-trust li {
+      padding: 18px 24px 0 0;
+    }
+    .hero-trust li + li {
+      padding-left: 24px;
+      border-left: 1px solid var(--color-line);
+    }
+  }
+</style>

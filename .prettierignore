@@ -1,0 +1,7 @@
+dist
+node_modules
+.astro
+package-lock.json
+src/assets/brand/*.svg
+public/*.svg
+.taste-skill

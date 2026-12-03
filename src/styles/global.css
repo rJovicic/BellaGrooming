@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* Fonts are self-hosted (no third-party requests): Gloock for display, Hanken Grotesk for text.
+   Only the latin and latin-ext subsets are imported (Croatian needs latin-ext). */
+@import "@fontsource/gloock/latin-400.css";
+@import "@fontsource/gloock/latin-ext-400.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+
+/* ------------------------------------------------------------------ tokens */
+@theme {
+  --color-cream: #f7f1e8; /* page ground */
+  --color-ivory: #fcfaf6; /* photo mats, raised */
+  --color-blush: #f0e2da; /* the one alternate band */
+  --color-rose: #c9959a; /* decorative only, never text */
+  --color-berry: #982a58; /* the logo's ring: actions, focus, accents (6.7:1 on cream) */
+  --color-berry-ink: #7a1f45; /* hover/pressed */
+  --color-paw: #d33274; /* the logo's paw: decoration only */
+  --color-cocoa: #2f211c; /* text */
+  --color-cocoa-soft: #6a544b; /* secondary text (6.3:1 on cream) */
+  --color-line: rgb(47 33 28 / 0.14);
+
+  --font-display: "Gloock", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --wrap: 1200px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --header-h: 72px;
+  --section-pad: clamp(72px, 9vw, 120px);
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: calc(var(--header-h) + 8px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    min-height: 100svh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-berry);
+    color: var(--color-cream);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-berry);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ layout */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--wrap) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: var(--section-pad);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: var(--gutter);
+    top: 12px;
+    z-index: 100;
+    padding: 12px 18px;
+    background: var(--color-cocoa);
+    color: var(--color-cream);
+    font-weight: 600;
+    transform: translateY(-160%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* --- type */
+  .t-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.4rem + 5vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+  .t-h2 {
+    font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem);
+    line-height: 1.06;
+  }
+  .t-h3 {
+    font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+    line-height: 1.15;
+  }
+  .t-label {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .t-lead {
+    font-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+  }
+  .muted {
+    color: var(--color-cocoa-soft);
+  }
+
+  /* --- buttons: one solid style + one text link */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 52px;
+    padding: 0 1.6em;
+    border-radius: 2px;
+    background: var(--color-berry);
+    color: var(--color-cream);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    transition:
+      background-color 200ms ease,
+      transform 200ms var(--ease-out-soft);
+  }
+  .btn:hover {
+    background: var(--color-berry-ink);
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+  }
+  .btn .arrow {
+    transition: transform 250ms var(--ease-out-soft);
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-cocoa);
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat;
+    transition:
+      background-size 300ms var(--ease-out-soft),
+      color 200ms ease;
+  }
+  .link:hover {
+    color: var(--color-berry);
+    background-size: 0% 1px;
+    background-position: 100% calc(100% - 10px);
+  }
+  .link .arrow {
+    transition: transform 250ms var(--ease-out-soft);
+  }
+  .link:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* --- photographs: square corners, an ivory mat and a hairline, nothing written on them */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-blush);
+  }
+  .frame > img,
+  .frame > picture > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out-soft);
+  }
+  .mat {
+    background: var(--color-ivory);
+    padding: clamp(8px, 1.1vw, 14px);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  a:hover > .frame > img,
+  button:hover > .frame > img,
+  a:hover .frame > img,
+  button:hover .frame > img,
+  .zoom:hover img {
+    transform: scale(1.03);
+  }
+
+  /* --- the one pattern: a fine blush gingham, used only in the Bellissime band */
+  .gingham {
+    background-color: var(--color-blush);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='14' height='28' fill='%23e9d5cc' fill-opacity='.5'/%3E%3Crect width='28' height='14' fill='%23e9d5cc' fill-opacity='.5'/%3E%3C/svg%3E");
+    background-size: 28px 28px;
+  }
+
+  /* --- stamp edges for the owner's own pets */
+  .stamp {
+    /* perforated edge: a grid of transparent holes, plus a solid centre (technique: T. Afif) */
+    --r: 6px;
+    padding: calc(2.2 * var(--r));
+    background: var(--color-ivory);
+    -webkit-mask:
+      radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) /
+        calc(3 * var(--r)) calc(3 * var(--r)),
+      linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+    mask:
+      radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) /
+        calc(3 * var(--r)) calc(3 * var(--r)),
+      linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+/* ------------------------------------------------------------------ motion helpers */
+/* The hero's parts wait for the entrance; if the script never runs they appear after 1.2s anyway. */
+.js-enter [data-enter-item],
+.js-enter [data-enter-photo] {
+  opacity: 0;
+  animation: enter-fallback 0.6s ease 1.2s forwards;
+}
+@keyframes enter-fallback {
+  to {
+    opacity: 1;
+  }
+}
+/* Before the script runs nothing is hidden; the script adds .js and animates from there. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

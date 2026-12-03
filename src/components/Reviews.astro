@@ -1,0 +1,121 @@
+---
+import { Picture } from "astro:assets";
+import { featured, reviews } from "../content/reviews";
+import { reviewPhoto } from "../content/photos";
+---
+
+<section id="recenzije" class="section" aria-labelledby="recenzije-title">
+  <div class="wrap">
+    <div class="reviews-head">
+      <h2 id="recenzije-title" class="t-h2">
+        Što kažu vlasnici
+      </h2>
+      <p class="muted max-w-[36ch]">Iz recenzija koje su vlasnici ostavili salonu.</p>
+    </div>
+
+    <div class="featured">
+      <figure>
+        <blockquote>
+          <p>„{featured.text}“</p>
+        </blockquote>
+        <figcaption class="t-label muted mt-6">— {featured.about}</figcaption>
+      </figure>
+      <div class="featured-photo">
+        <div class="mat">
+          <div class="frame aspect-[4/5]">
+            <Picture
+              src={reviewPhoto.src}
+              alt={reviewPhoto.alt}
+              formats={["avif", "webp"]}
+              widths={[300, 450, 600]}
+              sizes="(min-width: 1024px) 282px, 60vw"
+              quality={70}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="review-grid">
+      {reviews.map((r) => (
+        <li>
+          <figure>
+            <blockquote>
+              <p>„{r.text}“</p>
+            </blockquote>
+            <figcaption class="t-label muted mt-4">— {r.about}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reviews-head {
+    display: grid;
+    gap: 16px;
+  }
+  .featured {
+    margin-top: clamp(32px, 4vw, 56px);
+    padding-block: clamp(28px, 3vw, 40px);
+    border-block: 1px solid var(--color-line);
+  }
+  .featured {
+    display: grid;
+    gap: 32px;
+  }
+  .featured-photo {
+    max-width: 320px;
+  }
+  .featured p {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    max-width: 40ch;
+  }
+  .review-grid {
+    display: grid;
+    gap: 0;
+  }
+  .review-grid li {
+    padding-block: 28px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .review-grid p {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  @media (min-width: 768px) {
+    .review-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 48px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .featured {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: center;
+    }
+    .featured figure {
+      grid-column: 1 / span 8;
+    }
+    .featured-photo {
+      grid-column: 10 / span 3;
+      max-width: none;
+    }
+    .reviews-head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .review-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+    .review-grid li {
+      border-bottom: 0;
+    }
+  }
+</style>

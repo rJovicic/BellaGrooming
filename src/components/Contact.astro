@@ -1,0 +1,162 @@
+---
+import { Picture } from "astro:assets";
+import Icon from "./Icon.astro";
+import { business, links } from "../content/business";
+import { contactPhoto } from "../content/photos";
+
+const place = business.street
+  ? `${business.street}, ${business.town}`
+  : `${business.town}, ${business.region}`;
+---
+
+<section id="kontakt" class="section" aria-labelledby="kontakt-title" data-contact>
+  <div class="wrap">
+    <h2 id="kontakt-title" class="t-h2">
+      Dogovorite termin
+    </h2>
+    <p class="type-moment mt-4">
+      <a href={business.mapsUrl} target="_blank" rel="noopener">
+        {place}
+      </a>
+    </p>
+
+    <div class="contact-grid mt-12">
+      <div class="contact-panel">
+        <p class="t-lead max-w-[36ch]">
+          Javite se pozivom ili porukom, i zajedno ćemo naći termin koji odgovara vama i vašem
+          ljubimcu.
+        </p>
+
+        <a class="phone mt-8" href={links.tel}>
+          <Icon name="phone" size={26} />
+          <span>{business.phone.display}</span>
+        </a>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn" href={links.whatsapp} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={20} /> Pošalji poruku
+          </a>
+        </div>
+
+        <ul class="channels mt-10">
+          <li>
+            <a href={links.mail}>
+              <Icon name="mail" />
+              <span>{business.email}</span>
+            </a>
+          </li>
+          <li>
+            <a href={business.social.instagram} target="_blank" rel="noopener">
+              <Icon name="instagram" />
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a href={business.social.facebook} target="_blank" rel="noopener">
+              <Icon name="facebook" />
+              <span>Facebook</span>
+            </a>
+          </li>
+          <li>
+            <a href={business.mapsUrl} target="_blank" rel="noopener">
+              <Icon name="pin" />
+              <span>Bella na Google kartama</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-photo">
+        <div class="mat">
+          <div class="frame aspect-[4/5]">
+            <Picture
+              src={contactPhoto.src}
+              alt={contactPhoto.alt}
+              formats={["avif", "webp"]}
+              widths={[400, 600, 900]}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              quality={70}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .type-moment {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1.2rem + 6.5vw, 6.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--color-berry);
+  }
+  .type-moment a {
+    background: linear-gradient(currentColor, currentColor) 0 92% / 0% 2px no-repeat;
+    transition: background-size 400ms var(--ease-out-soft);
+  }
+  .type-moment a:hover {
+    background-size: 100% 2px;
+  }
+  .contact-grid {
+    display: grid;
+    gap: 40px;
+  }
+  .contact-panel {
+    background: var(--color-blush);
+    padding: clamp(24px, 4vw, 48px);
+  }
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .phone:hover {
+    color: var(--color-berry);
+  }
+  .channels {
+    display: grid;
+    border-top: 1px solid var(--color-line);
+  }
+  @media (min-width: 640px) {
+    .channels {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+    }
+  }
+  .channels a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 500;
+    transition: color 200ms ease;
+  }
+  .channels a:hover {
+    color: var(--color-berry);
+  }
+  .channels a span {
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: stretch;
+    }
+    .contact-panel {
+      grid-column: 1 / span 7;
+    }
+    .contact-photo {
+      grid-column: 9 / span 4;
+      align-self: center;
+    }
+  }
+</style>

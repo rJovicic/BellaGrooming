@@ -1,0 +1,65 @@
+---
+/** Small inline icons. Brand marks come from simple-icons (build time only). */
+import { siWhatsapp, siInstagram, siFacebook } from "simple-icons";
+
+interface Props {
+  name:
+    | "phone"
+    | "whatsapp"
+    | "instagram"
+    | "facebook"
+    | "mail"
+    | "pin"
+    | "arrow"
+    | "close"
+    | "prev"
+    | "next";
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: cls } = Astro.props;
+
+const brand: Record<string, string> = {
+  whatsapp: siWhatsapp.path,
+  instagram: siInstagram.path,
+  facebook: siFacebook.path,
+};
+const stroke: Record<string, string> = {
+  phone:
+    "M5 4h3.2l1.6 4.2-2 1.3a11 11 0 0 0 6.7 6.7l1.3-2L20 15.8V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z",
+  mail: "M3.5 6.5h17v11h-17zM4 7l8 6 8-6",
+  pin: "M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 14.9 12 21 12 21Zm0-8.7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  arrow: "M4 12h15m-5.5-5.5L19 12l-5.5 5.5",
+  close: "M6 6l12 12M18 6 6 18",
+  prev: "M15 5l-7 7 7 7",
+  next: "M9 5l7 7-7 7",
+};
+---
+
+{brand[name] ? (
+  <svg
+    class={cls}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d={brand[name]} />
+  </svg>
+) : (
+  <svg
+    class={cls}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d={stroke[name]} />
+  </svg>
+)}

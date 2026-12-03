@@ -1,0 +1,36 @@
+{
+  "name": "bella-grooming",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Bella — salon za njegu ljubimaca, Poreč. Static single-page site (Astro) for GitHub Pages.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource/gloock": "^5.3.0",
+    "astro": "^7.4.14",
+    "motion": "^14.14.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "simple-icons": "^16.39.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

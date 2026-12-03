@@ -1,0 +1,218 @@
+---
+import { Picture, getImage } from "astro:assets";
+import Icon from "./Icon.astro";
+import { gallery } from "../content/photos";
+import { business } from "../content/business";
+
+// Large versions for the lightbox, generated at build time.
+const large = await Promise.all(
+  gallery.map((p) => getImage({ src: p.src, format: "webp", width: 1100, quality: 78 })),
+);
+---
+
+<section id="galerija" class="section pt-0" aria-labelledby="galerija-title">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="galerija-title" class="t-h2">
+        Radovi iz salona
+      </h2>
+      <p class="muted max-w-[38ch]">
+        Svi psi na ovom zidu prošli su kroz Melindine ruke. Novi radovi stižu na{" "}
+        <a class="inline-link" href={business.social.instagram} target="_blank" rel="noopener">
+          Instagram
+        </a>
+        .
+      </p>
+    </div>
+
+    <ul class="wall" data-gallery>
+      {gallery.map((p, i) => (
+        <li>
+          <button
+            type="button"
+            class="wall-item"
+            data-index={i}
+            data-full={large[i]!.src}
+            data-alt={p.alt}
+            data-name={p.name}
+          >
+            <span class="sr-only">Povećaj fotografiju: {p.name}</span>
+            <span class="frame aspect-[4/5] block">
+              <Picture
+                src={p.src}
+                alt={p.alt}
+                formats={["avif", "webp"]}
+                widths={[240, 360, 480, 640]}
+                sizes="(min-width: 1024px) 282px, (min-width: 640px) 31vw, 46vw"
+                quality={68}
+              />
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<dialog class="lightbox" aria-label="Galerija" data-lightbox>
+  <figure class="lb-figure">
+    <img src="" alt="" class="lb-img" data-lb-img />
+    <figcaption class="lb-caption">
+      <span class="font-display text-2xl" data-lb-name></span>
+      <span class="muted text-sm" data-lb-count></span>
+    </figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-close" data-lb-close>
+    <span class="sr-only">Zatvori</span>
+    <Icon name="close" size={26} />
+  </button>
+  <button type="button" class="lb-btn lb-prev" data-lb-prev>
+    <span class="sr-only">Prethodna fotografija</span>
+    <Icon name="prev" size={26} />
+  </button>
+  <button type="button" class="lb-btn lb-next" data-lb-next>
+    <span class="sr-only">Sljedeća fotografija</span>
+    <Icon name="next" size={26} />
+  </button>
+</dialog>
+
+<style>
+  .head-row {
+    display: grid;
+    gap: 16px;
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .inline-link {
+    color: var(--color-cocoa);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .inline-link:hover {
+    color: var(--color-berry);
+  }
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .wall-item {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+    transition: transform 300ms var(--ease-out-soft);
+  }
+  .wall-item:hover {
+    transform: translateY(-2px);
+  }
+  @media (min-width: 640px) {
+    .wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .head-row {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .wall {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  .lightbox::backdrop {
+    background: var(--color-cream);
+  }
+  .lb-figure {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 72px 16px 24px;
+  }
+  .lb-img {
+    max-height: calc(100svh - 170px);
+    width: auto;
+    max-width: min(100%, 880px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--color-blush);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .lb-caption {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .lb-btn {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--color-ivory);
+    box-shadow: 0 0 0 1px var(--color-line);
+    transition:
+      background-color 200ms ease,
+      transform 200ms var(--ease-out-soft);
+  }
+  .lb-btn:hover {
+    background: var(--color-blush);
+  }
+  .lb-btn:active {
+    transform: scale(0.96);
+  }
+  .lb-close {
+    top: 12px;
+    right: 12px;
+  }
+  .lb-prev,
+  .lb-next {
+    bottom: 20px;
+  }
+  .lb-prev {
+    left: calc(50% - 64px);
+  }
+  .lb-next {
+    right: calc(50% - 64px);
+  }
+  @media (min-width: 1024px) {
+    .lb-prev,
+    .lb-next {
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+    .lb-prev:active,
+    .lb-next:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    .lb-prev {
+      left: 32px;
+    }
+    .lb-next {
+      right: 32px;
+    }
+    .lb-close {
+      top: 24px;
+      right: 32px;
+    }
+  }
+</style>

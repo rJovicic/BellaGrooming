@@ -1,0 +1,105 @@
+---
+import "../styles/global.css";
+import gloockLatin from "@fontsource/gloock/files/gloock-latin-400-normal.woff2?url";
+import { business } from "../content/business";
+import ogImage from "../assets/social/og.jpg";
+import { getImage } from "astro:assets";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+// Canonical comes from astro.config (SITE_URL + BASE_PATH), never a hard-coded host.
+const canonical = new URL(base, Astro.site).href;
+const og = await getImage({ src: ogImage, format: "jpg", width: 1200, height: 630, quality: 82 });
+const ogUrl = new URL(og.src, Astro.site).href;
+const asset = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
+
+// Structured data: only facts that are verified. Address and hours are added
+// automatically once they are filled in src/content/business.ts.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${canonical}#salon`,
+  name: `${business.name} – ${business.tagline}`,
+  alternateName: business.legalName,
+  description,
+  url: canonical,
+  image: ogUrl,
+  telephone: business.phone.e164,
+  email: business.email,
+  founder: { "@type": "Person", name: business.owner },
+  areaServed: { "@type": "City", name: business.town },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: business.town,
+    addressRegion: business.region,
+    addressCountry: "HR",
+    ...(business.street ? { streetAddress: business.street } : {}),
+  },
+  hasMap: business.mapsUrl,
+  sameAs: [business.social.instagram, business.social.facebook],
+  ...(business.hours ? { openingHours: business.hours } : {}),
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: business.phone.e164,
+    contactType: "reservations",
+    availableLanguage: ["hr"],
+  },
+};
+---
+
+<!doctype html>
+<html lang="hr" data-type="place">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      // Hide the hero's parts until the entrance runs (never under reduced motion; a CSS fallback reveals them).
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("js-enter");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f7f1e8" />
+    <meta name="page-type" content="place" />
+    <meta name="page-kind" content="place" />
+    <meta name="site-kind" content="other" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
+    <link rel="sitemap" href={asset("sitemap-index.xml")} />
+    <link rel="preload" href={gloockLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hr_HR" />
+    <meta property="og:site_name" content={`${business.name} – ${business.tagline}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bella, salon za njegu ljubimaca u Poreču: smeđi kovrčavi pas nakon šišanja"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#sadrzaj">
+      Preskoči na sadržaj
+    </a>
+    <slot />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
