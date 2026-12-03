@@ -12,13 +12,13 @@ import { heroCopy, trust } from "../content/copy";
       <p class="t-label text-berry" data-enter-item>
         {heroCopy.eyebrow}
       </p>
-      <h1 id="hero-title" class="t-display mt-5" data-enter-item>
+      <h1 id="hero-title" class="t-display mt-4 lg:mt-5" data-enter-item>
         {heroCopy.title}
       </h1>
-      <p class="t-lead muted mt-6 max-w-[34ch]" data-enter-item>
+      <p class="t-lead muted mt-4 max-w-[34ch] lg:mt-6" data-enter-item>
         {heroCopy.lead}
       </p>
-      <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3" data-enter-item>
+      <div class="hero-actions" data-enter-item>
         <a class="btn" href="#kontakt">
           {heroCopy.primary} <Icon name="arrow" size={18} class="arrow" />
         </a>
@@ -30,13 +30,13 @@ import { heroCopy, trust } from "../content/copy";
 
     <div class="hero-photo">
       <div class="mat" data-enter-photo>
-        <div class="frame aspect-[4/5]">
+        <div class="frame hero-frame">
           <Picture
             src={hero.src}
             alt={hero.alt}
             formats={["avif", "webp"]}
             widths={[420, 640, 860, 1080]}
-            sizes="(min-width: 1024px) 470px, (min-width: 640px) 60vw, 100vw"
+            sizes="(min-width: 1024px) 470px, 100vw"
             loading="eager"
             fetchpriority="high"
             quality={70}
@@ -54,7 +54,7 @@ import { heroCopy, trust } from "../content/copy";
       />
     </div>
 
-    <ul class="hero-trust" aria-label="Zašto Bella" data-enter-item>
+    <ul class="trust trust--in-hero" aria-label="Zašto Bella" data-enter-item>
       {trust.map((item) => (
         <li>{item}</li>
       ))}
@@ -62,53 +62,135 @@ import { heroCopy, trust } from "../content/copy";
   </div>
 </section>
 
+<!-- On phones and tablets the same four qualities follow the hero instead of crowding it. -->
+<div class="wrap trust-below">
+  <ul class="trust" aria-label="Zašto Bella">
+    {trust.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+</div>
+
 <style>
+  /* Phones and tablets: words on top, the photograph fills what is left of one screen. */
   .hero {
-    padding-block: clamp(24px, 4vw, 48px) clamp(40px, 5vw, 56px);
+    display: flex;
+    flex-direction: column;
+    padding-block: 20px 24px;
   }
   .hero-grid {
-    display: grid;
-    gap: 40px;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 24px;
+    margin-top: 28px;
   }
   .hero-photo {
     position: relative;
+    display: flex;
+    aspect-ratio: 4 / 3;
+  }
+  .hero-photo .mat {
+    flex: 1;
+    display: flex;
+  }
+  .hero-frame {
+    flex: 1;
+    min-height: 0;
+  }
+  .hero-frame :global(img) {
+    object-position: 50% 28%;
   }
   .hero-seal {
     display: none;
   }
-  .hero-trust {
+  @media (min-height: 640px) {
+    .hero {
+      min-height: calc(100svh - var(--header-h));
+    }
+    .hero-photo {
+      flex: 1 1 0;
+      min-height: 180px;
+      aspect-ratio: auto;
+    }
+  }
+  @media (min-width: 768px) {
+    .hero {
+      padding-block: 32px 40px;
+    }
+    .hero-grid {
+      gap: 40px;
+    }
+  }
+
+  /* The four qualities: no bullets, a short berry rule above each, text on the column edge. */
+  .trust {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-top: 1px solid var(--color-line);
+    gap: 20px 24px;
     font-size: 0.9375rem;
     font-weight: 500;
+    line-height: 1.35;
   }
-  .hero-trust li {
-    padding: 16px 12px 0 0;
+  .trust li::before {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin-bottom: 10px;
+    background: var(--color-paw);
   }
+  .trust--in-hero {
+    display: none;
+  }
+  .trust-below {
+    padding-top: 40px;
+  }
+  @media (min-width: 768px) {
+    .trust {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   @media (min-width: 1024px) {
     .hero {
       min-height: calc(100svh - var(--header-h));
-      display: flex;
-      align-items: stretch;
+      padding-block: clamp(24px, 4vw, 48px);
     }
     .hero-grid {
+      display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       grid-template-rows: 1fr auto;
       column-gap: 24px;
-      row-gap: 36px;
+      row-gap: 32px;
     }
     .hero-text {
       grid-column: 1 / span 6;
       align-self: center;
     }
+    .hero-actions {
+      margin-top: 36px;
+      gap: 8px 32px;
+    }
     .hero-photo {
       grid-column: 8 / span 5;
       grid-row: 1;
       align-self: center;
-      max-width: min(100%, calc((100svh - var(--header-h) - 190px) * 0.8 + 28px));
       justify-self: end;
       width: 100%;
+      aspect-ratio: auto;
+      min-height: 0;
+      max-width: min(100%, calc((100svh - var(--header-h) - 190px) * 0.8 + 28px));
+    }
+    .hero-frame {
+      aspect-ratio: 4 / 5;
     }
     .hero-seal {
       display: block;
@@ -122,16 +204,14 @@ import { heroCopy, trust } from "../content/copy";
       padding: 10px;
       box-shadow: 0 0 0 1px var(--color-line);
     }
-    .hero-trust {
+    .trust--in-hero {
+      display: grid;
       grid-column: 1 / -1;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 8px;
     }
-    .hero-trust li {
-      padding: 18px 24px 0 0;
-    }
-    .hero-trust li + li {
-      padding-left: 24px;
-      border-left: 1px solid var(--color-line);
+    .trust-below {
+      display: none;
     }
   }
 </style>

@@ -124,12 +124,6 @@ const place = business.street
     display: grid;
     border-top: 1px solid var(--color-line);
   }
-  @media (min-width: 640px) {
-    .channels {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 24px;
-    }
-  }
   .channels a {
     display: flex;
     align-items: center;
@@ -149,14 +143,17 @@ const place = business.street
     .contact-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: 24px;
-      align-items: stretch;
+      align-items: start;
     }
     .contact-panel {
-      grid-column: 1 / span 7;
+      grid-column: 1 / span 6;
     }
     .contact-photo {
-      grid-column: 9 / span 4;
-      align-self: center;
+      grid-column: 7 / -1;
+    }
+    .contact-photo > .mat {
+      max-width: 400px;
+      margin-left: auto;
     }
   }
 </style>

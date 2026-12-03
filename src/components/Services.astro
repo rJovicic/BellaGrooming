@@ -8,21 +8,6 @@ import { links } from "../content/business";
 
 <section id="usluge" class="section" aria-labelledby="usluge-title">
   <div class="wrap services-grid">
-    <div class="services-tall">
-      <div class="mat">
-        <div class="frame aspect-[4/5]">
-          <Picture
-            src={services.tall.src}
-            alt={services.tall.alt}
-            formats={["avif", "webp"]}
-            widths={[400, 600, 800, 1100]}
-            sizes="(min-width: 1024px) 560px, 100vw"
-            quality={70}
-          />
-        </div>
-      </div>
-    </div>
-
     <div class="services-text">
       <h2 id="usluge-title" class="t-h2">
         Usluge salona
@@ -38,7 +23,7 @@ import { links } from "../content/business";
             </span>
             <div>
               <h3 class="service-name">{s.name}</h3>
-              <p class="muted mt-1">{s.text}</p>
+              <p class="muted mt-2">{s.text}</p>
             </div>
           </li>
         ))}
@@ -48,6 +33,21 @@ import { links } from "../content/business";
         Pošalji poruku na WhatsApp <Icon name="arrow" size={18} class="arrow" />
       </a>
     </div>
+
+    <div class="services-tall">
+      <div class="mat">
+        <div class="frame aspect-[4/5]">
+          <Picture
+            src={services.tall.src}
+            alt={services.tall.alt}
+            formats={["avif", "webp"]}
+            widths={[400, 600, 800, 1100]}
+            sizes="(min-width: 1024px) 480px, 100vw"
+            quality={70}
+          />
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -55,9 +55,6 @@ import { links } from "../content/business";
   .services-grid {
     display: grid;
     gap: 40px;
-  }
-  .services-text {
-    order: -1; /* on a phone the words come first */
   }
   .service-list li {
     display: grid;
@@ -73,27 +70,29 @@ import { links } from "../content/business";
     font-family: var(--font-display);
     color: var(--color-berry);
     font-size: 1.125rem;
-    line-height: 1.6;
+    line-height: 1.15;
+    padding-top: 0.45em;
   }
   .service-name {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 1.0625rem;
-    letter-spacing: 0;
+    font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+    line-height: 1.15;
   }
   @media (min-width: 1024px) {
     .services-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: 24px;
       row-gap: 0;
-      align-items: center;
-    }
-    .services-tall {
-      grid-column: 1 / span 6;
+      align-items: start;
     }
     .services-text {
-      grid-column: 8 / span 5;
-      order: 0;
+      grid-column: 1 / span 6;
+    }
+    .services-tall {
+      grid-column: 7 / -1;
+    }
+    .services-tall > .mat {
+      max-width: 480px;
+      margin-left: auto;
     }
   }
 </style>

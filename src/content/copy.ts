@@ -5,7 +5,7 @@
  */
 
 export const heroCopy = {
-  eyebrow: "Salon za njegu ljubimaca · Poreč",
+  eyebrow: "Šišanje i njega pasa i mačaka · Poreč",
   title: "Svaka šapica zaslužuje malo Bella njege.",
   lead: "Pažljiva njega, uredne frizurice i puno ljubavi za vaše četveronožne prijatelje.",
   primary: "Dogovori termin",

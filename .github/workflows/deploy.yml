@@ -1,0 +1,55 @@
+# Builds the site and publishes it to GitHub Pages.
+# Runs on every push to main, or by hand from the Actions tab.
+# One-time setup (repo owner): Settings → Pages → Build and deployment → Source: "GitHub Actions".
+#
+# Where the site lives is set by two optional repository variables
+# (Settings → Secrets and variables → Actions → Variables):
+#   SITE_URL   default https://rjovicic.github.io     (custom domain later: https://www.example.hr)
+#   BASE_PATH  default /BellaGrooming/                (custom domain later: /)
+# No code change is needed to move to a custom domain. See docs/CUSTOM-DOMAIN.md.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://rjovicic.github.io' }}
+      BASE_PATH: ${{ vars.BASE_PATH || '/BellaGrooming/' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -16,7 +16,7 @@
   --color-berry-ink: #7a1f45; /* hover/pressed */
   --color-paw: #d33274; /* the logo's paw: decoration only */
   --color-cocoa: #2f211c; /* text */
-  --color-cocoa-soft: #6a544b; /* secondary text (6.3:1 on cream) */
+  --color-cocoa-soft: #5c463e; /* secondary text (7.6:1 on cream) */
   --color-line: rgb(47 33 28 / 0.14);
 
   --font-display: "Gloock", "Iowan Old Style", Georgia, serif;
@@ -44,11 +44,6 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     scroll-padding-top: calc(var(--header-h) + 8px);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
   }
   body {
     font-size: 1.0625rem;
@@ -85,16 +80,14 @@
 /* ------------------------------------------------------------------ layout */
 @layer components {
   .wrap {
-    width: 100%;
-    max-width: calc(var(--wrap) + 2 * var(--gutter));
+    /* the content column: margins (not padding) so its box is exactly the text edges */
+    width: min(var(--wrap), 100% - 2 * var(--gutter));
     margin-inline: auto;
-    padding-inline: var(--gutter);
   }
 
   .section {
     padding-block: var(--section-pad);
   }
-
   .skip-link {
     position: fixed;
     left: var(--gutter);
@@ -252,8 +245,8 @@
 
 /* ------------------------------------------------------------------ motion helpers */
 /* The hero's parts wait for the entrance; if the script never runs they appear after 1.2s anyway. */
-.js-enter [data-enter-item],
-.js-enter [data-enter-photo] {
+.m-enter [data-enter-item],
+.m-enter [data-enter-photo] {
   opacity: 0;
   animation: enter-fallback 0.6s ease 1.2s forwards;
 }

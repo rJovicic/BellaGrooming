@@ -50,8 +50,6 @@ import { bellissime } from "../content/copy";
     display: grid;
     gap: 20px;
     margin-top: clamp(56px, 7vw, 96px);
-    padding-top: clamp(32px, 4vw, 48px);
-    border-top: 1px solid var(--color-line);
   }
   .name-quote {
     font-family: var(--font-display);
@@ -61,6 +59,7 @@ import { bellissime } from "../content/copy";
     color: var(--color-berry);
   }
   .name-text {
+    padding-top: 0.6em;
     font-size: 1.125rem;
     line-height: 1.65;
     max-width: 52ch;
@@ -75,13 +74,15 @@ import { bellissime } from "../content/copy";
     .name-story {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: 24px;
-      align-items: end;
+      align-items: start;
     }
     .name-story blockquote {
-      grid-column: 1 / span 7;
+      grid-column: 1 / span 6;
     }
     .name-text {
-      grid-column: 8 / span 5;
+      grid-column: 7 / -1;
+      max-width: none;
+      padding-top: 0;
     }
   }
 </style>

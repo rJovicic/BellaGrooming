@@ -253,7 +253,22 @@ function actionBar() {
   ).observe(contact);
 }
 
+/* ---------------------------------------------------------------- in-page links */
+/* Smooth scrolling for clicked anchors only; keyboard focus moves at once (no CSS scroll-behavior). */
+function anchors() {
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!a || a.hasAttribute("data-menu-link") || a.classList.contains("skip-link")) return;
+    const target = a.hash.length > 1 ? document.querySelector<HTMLElement>(a.hash) : null;
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    history.pushState(null, "", a.hash);
+  });
+}
+
 heroEnter();
+anchors();
 pictureDevelops();
 header();
 menu();

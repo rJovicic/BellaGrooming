@@ -1,0 +1,303 @@
+/**
+ * Browser QA for the built site, served under its real base path.
+ *   npm run build && npm run qa
+ * Checks: failed requests, console errors, overflow, axe (WCAG 2.2 AA + best practice) at 1440 and 390,
+ * contact hrefs, canonical/OG/JSON-LD/robots, mobile menu, phone action bar, lightbox keyboard flow,
+ * reduced motion, no-JS fallback and the skip link. Exits 1 on any failure.
+ * Uses the Playwright Chromium on this machine (PW_CHROMIUM=/path/to/chrome to override).
+ */
+import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+const raw = process.env.BASE_PATH ?? "/BellaGrooming/";
+const BASE = raw === "/" ? "/" : `/${raw.replace(/^\/+|\/+$/g, "")}/`;
+const SITE = (process.env.SITE_URL || "https://rjovicic.github.io").replace(/\/+$/, "");
+const root = "dist";
+const types = {
+  ".html": "text/html",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".svg": "image/svg+xml",
+  ".avif": "image/avif",
+  ".webp": "image/webp",
+  ".woff2": "font/woff2",
+  ".jpg": "image/jpeg",
+  ".png": "image/png",
+  ".xml": "application/xml",
+  ".txt": "text/plain",
+};
+const srv = http
+  .createServer((q, r) => {
+    let p = decodeURIComponent(q.url.split("?")[0]);
+    if (!p.startsWith(BASE)) {
+      r.writeHead(404);
+      return r.end("outside base");
+    }
+    p = p.slice(BASE.length - 1);
+    if (p.endsWith("/")) p += "index.html";
+    const f = path.join(root, p);
+    if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) {
+      r.writeHead(404);
+      return r.end();
+    }
+    r.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" });
+    fs.createReadStream(f).pipe(r);
+  })
+  .listen(4410);
+const URL0 = "http://127.0.0.1:4410" + BASE;
+const results = [];
+const ok = (name, pass, info = "") => {
+  results.push({ name, pass, info });
+  console.log(`${pass ? "PASS" : "FAIL"}  ${name}${info ? "  — " + info : ""}`);
+};
+const b = await chromium.launch(
+  process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
+);
+
+// 1. every local request resolves under the subpath (no 404s), no console errors
+for (const vp of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  const ctx0 = await b.newContext({ viewport: vp });
+  const pg = await ctx0.newPage();
+  const bad = [];
+  const errs = [];
+  pg.on("response", (r) => {
+    if (r.url().startsWith("http://127.0.0.1") && r.status() >= 400)
+      bad.push(r.status() + " " + r.url());
+  });
+  pg.on("console", (m) => {
+    if (m.type() === "error") errs.push(m.text());
+  });
+  pg.on("pageerror", (e) => errs.push(String(e)));
+  await pg.goto(URL0, { waitUntil: "networkidle" });
+  await pg.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 400) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 30));
+    }
+  });
+  await pg.waitForLoadState("networkidle");
+  ok(`no failed requests @${vp.width}`, !bad.length, bad.slice(0, 5).join(", "));
+  ok(`no console errors @${vp.width}`, !errs.length, errs.slice(0, 3).join(" | "));
+  // horizontal overflow
+  const ov = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  ok(`no horizontal overflow @${vp.width}`, ov <= 0, `${ov}px`);
+  // axe
+  await pg.evaluate(() => scrollTo(0, 0));
+  await pg.waitForTimeout(1500);
+  const axe = await new AxeBuilder({ page: pg })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+    .analyze();
+  ok(
+    `axe @${vp.width}: 0 violations`,
+    axe.violations.length === 0,
+    axe.violations.map((v) => `${v.id}(${v.nodes.length}): ${v.nodes[0].target}`).join("; "),
+  );
+  await ctx0.close();
+}
+
+// 2. hrefs
+{
+  const pg = await b.newPage();
+  await pg.goto(URL0);
+  const hrefs = await pg.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")));
+  ok("tel link", hrefs.includes("tel:+385976730118"));
+  ok(
+    "whatsapp link",
+    hrefs.some((h) => h.startsWith("https://wa.me/385976730118?text=")),
+  );
+  ok("mailto link", hrefs.includes("mailto:groomingsalonbella@gmail.com"));
+  ok(
+    "instagram/facebook/maps",
+    [
+      "instagram.com/bella_groomingsalonporec",
+      "facebook.com/bellagroomingsalon",
+      "share.google/",
+    ].every((s) => hrefs.some((h) => h.includes(s))),
+  );
+  const ids = await pg.$$eval("[id]", (e) => e.map((x) => x.id));
+  const anchors = hrefs.filter((h) => h.startsWith("#"));
+  const missing = anchors.filter((h) => h.length > 1 && !ids.includes(h.slice(1)));
+  ok("in-page anchors resolve", !missing.length, missing.join(","));
+  const ext = await pg.$$eval(
+    'a[target="_blank"]',
+    (as) => as.filter((a) => !/noopener/.test(a.rel)).length,
+  );
+  ok("external links rel=noopener", ext === 0);
+  const head = await pg.evaluate(() => ({
+    canon: document.querySelector("link[rel=canonical]").href,
+    og: document.querySelector('meta[property="og:image"]').content,
+    ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
+  }));
+  ok("canonical under subpath", head.canon === SITE + BASE, head.canon);
+  ok(
+    "og:image absolute + reachable",
+    head.og.startsWith(SITE + BASE) &&
+      fs.existsSync(path.join(root, head.og.slice((SITE + BASE).length))),
+    head.og,
+  );
+  ok(
+    "JSON-LD has no unverified street/hours",
+    !head.ld.address.streetAddress && !head.ld.openingHours,
+  );
+  await pg.close();
+}
+for (const f of ["robots.txt", "sitemap-index.xml", "favicon.svg", "apple-touch-icon.png"])
+  ok(`dist/${f} exists`, fs.existsSync(path.join(root, f)));
+ok(
+  "robots points at subpath sitemap",
+  fs
+    .readFileSync(path.join(root, "robots.txt"), "utf8")
+    .includes(SITE + BASE + "sitemap-index.xml"),
+);
+
+// 3. mobile menu: open, focus trapped, Esc closes, link navigates
+{
+  const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+  await pg.goto(URL0);
+  await pg.waitForTimeout(500);
+  await pg.click("[data-menu-open]");
+  ok("menu opens as modal", await pg.evaluate(() => document.querySelector("[data-menu]").open));
+  ok(
+    "menu button aria-expanded=true",
+    (await pg.getAttribute("[data-menu-open]", "aria-expanded")) === "true",
+  );
+  await pg.keyboard.press("Escape");
+  ok("Esc closes menu", !(await pg.evaluate(() => document.querySelector("[data-menu]").open)));
+  await pg.click("[data-menu-open]");
+  await pg.waitForTimeout(300);
+  await pg.click('[data-menu-link][href="#kontakt"]');
+  await pg.waitForTimeout(2500);
+  const top = await pg.evaluate(
+    () => document.querySelector("#kontakt").getBoundingClientRect().top,
+  );
+  ok("menu link scrolls to #kontakt", Math.abs(top) < 120, `top ${Math.round(top)}`);
+  // action bar visible mid-page, hidden at contact
+  await pg.evaluate(() => scrollTo(0, document.querySelector("#galerija").offsetTop));
+  await pg.waitForTimeout(600);
+  ok(
+    "phone action bar shows mid-page",
+    await pg.evaluate(() =>
+      document.querySelector("[data-actionbar]").hasAttribute("data-visible"),
+    ),
+  );
+  await pg.evaluate(() => scrollTo(0, 0));
+  await pg.waitForTimeout(600);
+  ok(
+    "phone action bar hidden on hero",
+    !(await pg.evaluate(() =>
+      document.querySelector("[data-actionbar]").hasAttribute("data-visible"),
+    )),
+  );
+  await pg.close();
+}
+
+// 4. lightbox: keyboard open, arrows, Esc, focus return
+{
+  const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await pg.goto(URL0);
+  await pg.waitForTimeout(500);
+  const first = pg.locator("[data-gallery] [data-index]").first();
+  await first.focus();
+  await pg.keyboard.press("Enter");
+  await pg.waitForTimeout(400);
+  ok(
+    "lightbox opens from keyboard",
+    await pg.evaluate(() => document.querySelector("[data-lightbox]").open),
+  );
+  const n1 = await pg.textContent("[data-lb-name]");
+  await pg.keyboard.press("ArrowRight");
+  await pg.waitForTimeout(300);
+  const n2 = await pg.textContent("[data-lb-name]");
+  ok("ArrowRight shows next", n1 !== n2, `${n1} → ${n2}`);
+  await pg.keyboard.press("ArrowLeft");
+  await pg.keyboard.press("ArrowLeft");
+  await pg.waitForTimeout(300);
+  ok("wraps around backwards", (await pg.textContent("[data-lb-count]")).startsWith("12 /"));
+  const loaded = await pg.evaluate(() => {
+    const i = document.querySelector("[data-lb-img]");
+    return new Promise((r) =>
+      i.complete ? r(i.naturalWidth) : (i.onload = () => r(i.naturalWidth)),
+    );
+  });
+  ok("lightbox image loads", loaded > 0, `${loaded}px`);
+  await pg.keyboard.press("Escape");
+  await pg.waitForTimeout(200);
+  ok(
+    "Esc closes, focus returns to opener",
+    await pg.evaluate(
+      () =>
+        !document.querySelector("[data-lightbox]").open &&
+        document.activeElement?.matches("[data-gallery] [data-index]"),
+    ),
+  );
+  await pg.close();
+}
+
+// 5. reduced motion: hero visible immediately, nothing hidden, Melinda not greyed
+{
+  const ctx = await b.newContext({
+    reducedMotion: "reduce",
+    viewport: { width: 1440, height: 900 },
+  });
+  const pg = await ctx.newPage();
+  await pg.goto(URL0);
+  await pg.waitForTimeout(150);
+  const op = await pg.$$eval("[data-enter-item],[data-enter-photo]", (els) =>
+    els.map((e) => getComputedStyle(e).opacity),
+  );
+  ok(
+    "reduced motion: hero shown at once",
+    op.every((o) => o === "1"),
+    op.join(","),
+  );
+  ok(
+    "reduced motion: no js-enter class",
+    !(await pg.evaluate(() => document.documentElement.classList.contains("js-enter"))),
+  );
+  await pg.evaluate(() => document.querySelector("#o-meni").scrollIntoView());
+  await pg.waitForTimeout(300);
+  ok(
+    "reduced motion: portrait not filtered",
+    (await pg.$eval("[data-develop] img", (i) => getComputedStyle(i).filter)) === "none",
+  );
+  await ctx.close();
+}
+
+// 6. no-JS: content visible after fallback
+{
+  const ctx = await b.newContext({ javaScriptEnabled: false });
+  const pg = await ctx.newPage();
+  await pg.goto(URL0);
+  await pg.waitForTimeout(2200);
+  const op = await pg.$$eval("[data-enter-item]", (els) =>
+    els.map((e) => getComputedStyle(e).opacity),
+  );
+  ok(
+    "no-JS: hero visible",
+    op.every((o) => o === "1"),
+  );
+  await ctx.close();
+}
+
+// 7. keyboard: skip link first, visible on focus
+{
+  const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await pg.goto(URL0);
+  await pg.keyboard.press("Tab");
+  const s = await pg.evaluate(() => ({
+    cls: document.activeElement.className,
+    top: document.activeElement.getBoundingClientRect().top,
+  }));
+  ok("first Tab = visible skip link", s.cls.includes("skip-link") && s.top >= 0, JSON.stringify(s));
+  await pg.close();
+}
+await b.close();
+srv.close();
+const passed = results.filter((r) => r.pass).length;
+console.log(`\n${passed}/${results.length} passed`);
+process.exit(passed === results.length ? 0 : 1);

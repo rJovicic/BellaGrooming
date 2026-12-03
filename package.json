@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "Bella — salon za njegu ljubimaca, Poreč. Static single-page site (Astro) for GitHub Pages.",
+  "description": "Bella \u2014 salon za njegu ljubimaca, Pore\u010d. Static single-page site (Astro) for GitHub Pages.",
   "engines": {
     "node": ">=22"
   },
@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "qa": "node tests/qa.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
