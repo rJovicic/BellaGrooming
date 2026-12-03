@@ -1,10 +1,52 @@
 # Bella — što još trebamo od vlasnice salona
 
-This list is for Melinda. It is written in Croatian so it can be sent to her as it is.
+This list is for Melinda. The letter below is written in Croatian so it can be sent to her as it is.
 
-Everything on the site comes from material she supplied: the ZIP with photos, certificates, reviews, the logo and `Kontakt.png`, plus the text `Text_bella.docx`. Nothing has been made up.
+Everything on the site comes from material she supplied: the ZIP with photos, certificates, reviews, the logo and `Kontakt.png`, plus the text `Text_bella.docx`. Nothing has been made up. The short connecting texts listed below were written for the site from those facts. They still need her approval.
 
-The points below are still open. Each one says what the site does until she answers.
+## Status for reviewers (English)
+
+As of the final-review preparation, **no item below has been confirmed by the owner.** None of them is marked approved. The numbers refer to the Croatian letter.
+
+### Deploy blockers: must not go live without her written OK
+
+| What                                                | Where on the site                                                                                                                                    | If she says no                                           |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dog photos with names (16 dogs, item 9)             | Cover: Cherry. Services: Kiki. Lookbook: Hugo, Kony, Pom, Lily, Budy, Snow, Oli, Toby, Pipo, Santos, Foxy Blue, Tedy. Reviews: Mila. Contact: Benito | Remove the photo or the name in `src/content/photos.ts`  |
+| Her portrait, name and certificate images (item 10) | "Ja sam Melinda"                                                                                                                                     | Remove from `src/components/About.astro`                 |
+| Grom, Loki and Mica (item 10)                       | "Upoznajte moje Bellissime"                                                                                                                          | Remove from `src/content/copy.ts`                        |
+| 5 reviews: source and the authors' consent (item 8) | "Što kažu vlasnici"                                                                                                                                  | `reviewsEnabled = false` in `src/content/reviews.ts`     |
+| The cut-out treatment of Cherry (item 15)           | Cover                                                                                                                                                | Swap the cover photo (`hero` in `src/content/photos.ts`) |
+| "Izrada weba: AURI DIGITAL" (item 17)               | Footer                                                                                                                                               | Remove the line in `src/components/Footer.astro`         |
+
+### Missing information: the site works without it today
+
+| What                                        | Item | Current behaviour                                                                                                                                                      |
+| ------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Street address of the salon                 | 1    | Shows "Poreč, Istra" only. The register address (Pietra Kandlera 9) is **not** published, because it may be the registered seat of the business rather than the salon. |
+| Full Google Maps profile link               | 2    | Uses the short `share.google/…` link she supplied                                                                                                                      |
+| Opening hours                               | 3    | Not shown; "termin se dogovara pozivom ili porukom"                                                                                                                    |
+| Price list or price policy                  | 4    | No prices; "Cijenu i termin dogovaramo pozivom ili porukom"                                                                                                            |
+| Is the services list complete?              | 5    | Four services, taken from the reviews and posts                                                                                                                        |
+| Is cat grooming a regular service?          | 6    | Listed as "Njega mačaka" (cats appear in the reviews)                                                                                                                  |
+| Limits: size, breed, behaviour, vaccination | 7    | Nothing stated                                                                                                                                                         |
+
+### Texts needing her approval
+
+| Text                                                                                               | Item |
+| -------------------------------------------------------------------------------------------------- | ---- |
+| Her own text from `Text_bella.docx`, lightly edited (present tense, emojis removed)                | 14   |
+| Cover headline and lead ("Svaka šapica zaslužuje malo _Bella_ njege." …) and the three cover lines | 16   |
+| Services word field, the four service descriptions, "Kako do termina" steps                        | 16   |
+| Bellissime cards (who / role, all taken from her text)                                             | 16   |
+| Footer line "Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom."        | 16   |
+
+### Nice to have: not blocking
+
+- Original photos without the logo overlay (item 11).
+- Before/after photos (item 12).
+- A vector logo (item 13).
+- Her own domain (item 18). It must be registered in **her** name; see `docs/CUSTOM-DOMAIN.md`.
 
 ---
 
@@ -27,7 +69,7 @@ Pozdrav Melinda! Web je gotov i spreman. Prije objave trebamo samo nekoliko potv
 
 ## Recenzije
 
-8. Na webu su **5 recenzija**, prepisanih doslovno iz vaših grafika „Recenzija“: o Mili, dvije dugodlake mace, Tesi, kraljevskom pudlu i maltezeru.
+8. Na webu je **5 recenzija**, prepisanih doslovno iz vaših grafika „Recenzija“: o Mili, dvije dugodlake mace, Tesi, kraljevskom pudlu i maltezeru.
    - Odakle su (Google, Facebook, poruke)?
    - Imamo li dopuštenje autora da ih objavimo?
 
@@ -36,7 +78,7 @@ Pozdrav Melinda! Web je gotov i spreman. Prije objave trebamo samo nekoliko potv
 ## Fotografije i imena
 
 9. **Dopuštenje vlasnika** da se na webu prikazuju fotografije njihovih ljubimaca s imenima: Hugo, Kiki, Mila, Benito, Cherry, Kony, Pom, Lily, Budy, Snow, Oli, Toby, Foxy Blue, Pipo, Tedy i Santos.
-10. **Vaša fotografija i ime** u sekciji „Ja sam Melinda“, te Grom, Loki i Mica u sekciji „Upoznajte moje Bellissime“. Je li to u redu?
+10. **Vaša fotografija i ime** u sekciji „Ja sam Melinda“ (s fotografijama vaših certifikata), te Grom, Loki i Mica u sekciji „Upoznajte moje Bellissime“. Je li to u redu?
 11. **Originalne fotografije bez logotipa i ružičaste trake s imenom.** Sve fotografije u ZIP-u imaju ugrađen logotip i natpis. Logotip smo računalno uklonili i odrezali traku. Originali bi dali još ljepši rezultat. Posebno:
     - **Maya i Foxy Blue:** logotip prekriva Mayino uho pa je Maya izostavljena.
     - **Santos:** rub stalka je malo neravan nakon uklanjanja logotipa.
@@ -51,12 +93,17 @@ Pozdrav Melinda! Web je gotov i spreman. Prije objave trebamo samo nekoliko potv
 
     Molimo da ga pročitate i potvrdite.
 
-14a. **Novi kratki tekstovi u redizajnu.** Molimo potvrdite: - **„Kako do termina“:** Javite se (poziv ili WhatsApp) → Dogovorimo termin → Ljubimac dolazi na svoj termin, „bez žurbe i gužve“. - **Riječi u sekciji usluga:** „ošišani · okupani · raščešljani · mirisni · uredni nokti · čiste uši“. - **Kartice Bellissima:** Grom – sibirski haski, glavni zaštitar i najveća maza; Loki – spašeni mačak, Head of Chaos & Charm; Mica – spašena maca, šefica nježnosti (sve iz vašeg teksta).
-14b. **Naslovnica:** Cherry je na naslovnici „izrezana“ iz svoje fotografije (bijeli zid je uklonjen, ništa na psu nije mijenjano). Je li to u redu vama i Cherryinim vlasnicima?
+15. **Naslovnica:** Cherry je na naslovnici „izrezana“ iz svoje fotografije (bijeli zid je uklonjen, ništa na psu nije mijenjano). Je li to u redu vama i Cherryinim vlasnicima?
+16. **Kratki tekstovi napisani za web.** Molimo potvrdite:
+    - **Naslovnica:** „Svaka šapica zaslužuje malo Bella njege.“ i „Pažljiva njega, uredne frizurice i puno ljubavi za vaše četveronožne prijatelje.“ Uz to tri kratka naslova: „Šišanje, kupanje, nokti i uši“, „Dobrodošle su i mace“, „Upoznajte Melindu“.
+    - **Riječi u sekciji usluga:** „ošišani · okupani · raščešljani · mirisni · uredni nokti · čiste uši“, i kratki opisi četiriju usluga.
+    - **„Kako do termina“:** Javite se (poziv ili WhatsApp) → Dogovorimo termin → Ljubimac dolazi na svoj termin, „bez žurbe i gužve“.
+    - **Kartice Bellissima:** Grom – sibirski haski, glavni zaštitar i najveća maza; Loki – spašeni mačak, Head of Chaos & Charm; Mica – spašena maca, šefica nježnosti (sve iz vašeg teksta).
+    - **Podnožje:** „Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom.“
 
 ## Ostalo
 
-15. U podnožju piše diskretno **„Izrada weba: AURI DIGITAL“**. Je li to u redu?
-16. **Vlastita domena** (npr. bellagrooming.hr). Kad je budete htjeli, registrira se **na vaše ime**. Godišnji trošak je nekoliko desetaka eura; sve ostalo ostaje besplatno. Upute su u `docs/CUSTOM-DOMAIN.md`.
+17. U podnožju piše diskretno **„Izrada weba: AURI DIGITAL“**. Je li to u redu?
+18. **Vlastita domena** (npr. bellagrooming.hr). Kad je budete htjeli, registrira se **na vaše ime**. Godišnji trošak je nekoliko desetaka eura; sve ostalo ostaje besplatno. Upute su u `docs/CUSTOM-DOMAIN.md`.
 
 Hvala! 🐾

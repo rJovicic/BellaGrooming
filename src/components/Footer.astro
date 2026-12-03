@@ -6,6 +6,9 @@
 import logoScript from "../assets/brand/bella-wordmark.svg?url";
 import { business, links } from "../content/business";
 
+// The address may break after its "@" on narrow screens, never inside a word (a fixed string, not user input).
+const mailHtml = business.email.replace("@", "@<wbr>");
+
 const year = new Date().getFullYear();
 ---
 
@@ -28,9 +31,7 @@ const year = new Date().getFullYear();
           </a>
         </li>
         <li>
-          <a class="f-link f-mail" href={links.mail}>
-            {business.email}
-          </a>
+          <a class="f-link f-mail" href={links.mail} set:html={mailHtml} />
         </li>
       </ul>
     </div>

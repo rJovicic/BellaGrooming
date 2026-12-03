@@ -308,6 +308,53 @@ ok(
   await pg.close();
 }
 
+// 7b. every focus ring stands off its ground (WCAG 1.4.11: 3:1), at desktop and phone widths.
+// The ring colour is compared with the nearest opaque background behind the focused element.
+for (const vp of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  const pg = await b.newPage({ viewport: vp });
+  await pg.goto(URL0, { waitUntil: "networkidle" });
+  const seen = new Set();
+  const weak = [];
+  for (let i = 0; i < 80; i++) {
+    await pg.keyboard.press("Tab");
+    const r = await pg.evaluate(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body) return null;
+      const lum = (c) => {
+        const m = c.match(/[\d.]+/g).map(Number);
+        if (m.length > 3 && m[3] === 0) return null;
+        const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]);
+      };
+      const s = getComputedStyle(e);
+      let p = e.parentElement;
+      let bg = null;
+      while (p && bg === null) {
+        bg = lum(getComputedStyle(p).backgroundColor);
+        p = p.parentElement;
+      }
+      bg ??= lum(getComputedStyle(document.documentElement).backgroundColor);
+      const ring = s.outlineStyle === "none" ? null : lum(s.outlineColor);
+      const [hi, lo] = ring === null ? [1, 1] : [ring, bg].sort((x, y) => y - x);
+      const label = `${e.className || e.tagName} ${(e.textContent || e.getAttribute("aria-label") || "").trim().slice(0, 24)}`;
+      return { label, ratio: +((hi + 0.05) / (lo + 0.05)).toFixed(2) };
+    });
+    if (!r) continue;
+    if (seen.has(r.label)) break;
+    seen.add(r.label);
+    if (r.ratio < 3) weak.push(`${r.label} (${r.ratio}:1)`);
+  }
+  ok(
+    `focus rings visible on their ground @${vp.width}`,
+    seen.size > 20 && !weak.length,
+    weak.join("; ") || `${seen.size} stops`,
+  );
+  await pg.close();
+}
+
 // 8. redesign content: cover, lookbook credits, name story, the portrait develops on a phone
 {
   const pg = await b.newPage({ viewport: { width: 390, height: 844 } });

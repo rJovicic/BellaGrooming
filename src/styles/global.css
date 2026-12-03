@@ -65,8 +65,7 @@
   /* The italic is Bella's warm voice inside a headline: "malo *Bella* njege". */
   h1 em,
   h2 em,
-  h3 em,
-  .t-italic {
+  h3 em {
     font-style: italic;
     font-weight: 400;
   }
@@ -122,6 +121,7 @@
   }
   .skip-link:focus-visible {
     transform: none;
+    outline-color: var(--color-ink);
   }
 
   /* A small all-caps label above a headline, like a magazine's section name. */
@@ -141,19 +141,10 @@
     height: 1px;
     background: currentColor;
   }
-  .t-display {
-    font-size: clamp(2.5rem, 1.35rem + 4.3vw, 5rem);
-    line-height: 1;
-    letter-spacing: -0.025em;
-  }
   .t-h2 {
     font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
     line-height: 1;
     letter-spacing: -0.025em;
-  }
-  .t-h3 {
-    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
-    line-height: 1.1;
   }
   .t-lead {
     font-size: clamp(1.125rem, 1.03rem + 0.35vw, 1.3125rem);
@@ -197,6 +188,13 @@
   }
   .ground-cherry .btn:hover {
     background: var(--color-blush);
+  }
+  /* The focus ring takes the ground's ink, not the label's colour, so it stands off the button. */
+  .btn:focus-visible {
+    outline-color: var(--color-cherry);
+  }
+  .ground-cherry .btn:focus-visible {
+    outline-color: var(--color-paper);
   }
   .btn .arrow,
   .link .arrow {

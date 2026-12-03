@@ -1,7 +1,8 @@
 # Bella — redesign handoff
 
 **Branch:** `claude/tender-ride-8vjyts` (not merged, no pull request, not deployed).
-**Redesign commit:** `9471fd2` plus the docs commit that adds this file. The previous design is `72ceeda`.
+**Commits:** `9471fd2` redesign, `98d33ea` docs, then the final-review pass described in §11. The previous design is `72ceeda`.
+**Status:** Direction A (Fashion Editorial) is the approved concept. The branch is technically ready for final review. Publishing is blocked only by the owner approvals in §11.4.
 
 ## 1. Why a redesign
 
@@ -120,11 +121,12 @@ The old components were also deleted from the codebase: `.gingham`, `.stamp`, `.
 
 - **Nothing invented.** No service, price, hour, address, qualification, award, testimonial or before/after was added.
 - **Reviews** are the five transcribed word for word, as before.
-- **New short copy** is built only from existing facts and is flagged for the owner in `docs/OWNER-CHECKLIST.md` (items 14a and 14b):
-  - the cover lines;
-  - the service word field;
+- **New short copy** is built only from existing facts and is flagged for the owner in `docs/OWNER-CHECKLIST.md` (items 15 and 16):
+  - the cover headline, lead and cover lines;
+  - the service word field and service descriptions;
   - the three booking steps;
-  - the Bellissime card labels.
+  - the Bellissime card labels;
+  - the footer line.
 - **The owner's story is complete.** It was not shortened to fit a screen.
 
 ## 7. Files changed
@@ -157,7 +159,7 @@ The technical result and the visual result are judged separately.
 **Technical**
 
 - `npm run check`: 0 errors, 0 warnings, 0 hints; Prettier clean.
-- `npm run build` + `npm run qa` on the GitHub Pages build (`/BellaGrooming/`): **43/43**.
+- `npm run build` + `npm run qa` on the GitHub Pages build (`/BellaGrooming/`): **43/43** at the redesign commit (45/45 after §11).
   - The suite covers:
     - failed requests and console errors at 1440 and 390;
     - horizontal overflow;
@@ -174,7 +176,7 @@ The technical result and the visual result are judged separately.
     - all 12 lookbook photos are named;
     - the name-story quote is present;
     - the portrait finishes developing on a phone.
-- The same build and QA with `SITE_URL=https://example.hr BASE_PATH=/`: **43/43**.
+- The same build and QA with `SITE_URL=https://example.hr BASE_PATH=/`: **43/43** (45/45 after §11).
 - Lighthouse 12, on `astro preview`:
 
   | Mode    | Performance | Accessibility | Best practices | SEO | LCP                        | CLS |
@@ -199,7 +201,7 @@ Fixes made after looking:
 
 ## 9. Honest limitations
 
-- **Performance cost of the fonts.** Mobile performance is 93, down from 98 before the redesign. The cost is Bodoni Moda with its optical-size axis: about 150 KB across four files for the latin and latin-ext ranges. That axis is what gives the masthead its hairlines. The `wght`-only files would save about 70 KB but flatten the look. A custom subset of the characters the site actually uses is the next step if a 95+ score matters more.
+- **Performance cost of the fonts.** Mobile performance is 92–93, down from 98 before the redesign. The cost is Bodoni Moda with its optical-size axis: about 150 KB across four files for the latin and latin-ext ranges. That axis is what gives the masthead its hairlines. The `wght`-only files would save about 70 KB but flatten the look. A custom subset was measured in §11.2: it gains at most 1 point, so it was not adopted.
 - **The photos stay phone photos.** The lookbook frames are moderate in size for that reason. Originals without the watermark, or a short shoot against the same wall, would lift the whole site more than any design change.
 - **Only one cover star.** Cherry is the only cut-out that works. White dogs cannot be cut out from a white wall with this method. A new cover means a new photo of a warm or dark coat with the whole head in frame.
 - **The lookbook placement is hand-set.** Changing the number of photos means editing the `spread` table in `Gallery.astro`; the README explains how.
@@ -207,14 +209,124 @@ Fixes made after looking:
 
 ## 10. Next steps
 
+_Superseded by §11.5 (remaining tasks and blockers). Kept for the record._
+
 1. **Review the branch and judge the visual direction.** Preview locally (`npm ci && npm run build && npm run preview`), or look at the screenshots in `qa-output/look/` after `node qa-output/look.mjs` (local only; `qa-output/` is git-ignored).
 2. **Owner confirmations** in `docs/OWNER-CHECKLIST.md`, especially:
-   - 14a: the new short copy;
-   - 14b: the cover cut-out;
+   - 16: the new short copy;
+   - 15: the cover cut-out;
    - review permissions;
    - photo permissions.
 3. **Merge and deployment only with explicit approval.** After approval, merging to `main` deploys through the existing `.github/workflows/deploy.yml`. Nothing about the Pages set-up changed.
 4. **Optional:**
-   - font subsetting for mobile performance;
+   - font subsetting for mobile performance (measured in §11.2, not worth it);
    - original photos without overlays;
    - a second cut-out cover star for variety.
+
+## 11. Final review preparation
+
+Direction A is approved. This pass made the branch review-ready without new creative decisions. Only objective defects were fixed.
+
+### 11.1 Audit: what was inspected and what was fixed
+
+**Inspected:**
+
+- metadata and SEO (title, description, canonical, OG, JSON-LD, robots, sitemap) in both builds;
+- every local URL in the built HTML, including the lazy `srcset` variants a browser test never requests: 278 references per build, 0 missing;
+- keyboard focus on every stop (39 at 1440, 37 at 390), with the ring's contrast against its ground;
+- responsive layout at 320, 360, 390, 768, 820, 1024, 1440 and 1920:
+  - page overflow;
+  - element overflow and clipping;
+  - target sizes;
+  - a screenshot of every section;
+- dependencies, unused CSS and leftover markup;
+- the GitHub Pages workflow;
+- the owner checklist against what the site actually publishes.
+
+**Fixed:**
+
+| Issue                                                                                                                                                                                                 | Why it mattered                                                                               | Fix                                                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Focus ring on solid buttons was the label's colour: paper on a blush ground (1.14:1), cherry on a cherry ground (1:1). The phone action bar's WhatsApp button and the skip link had the same problem. | WCAG 1.4.11 / 2.4.7: keyboard users could not see where they were on the main calls to action | The ring takes the ground's ink: cherry on light grounds, paper on cherry. A new QA check fails if any ring drops below 3:1 at 1440 or 390. |
+| The email broke mid-word, e.g. "gmail.co / m" at 320 and "gmai / l.com" at 1024 (Contact and footer)                                                                                                  | A broken address looks like a typo                                                            | A `<wbr>` after the "@" means it wraps only as "groomingsalonbella@ / gmail.com". The rendered text and the `mailto:` are unchanged.        |
+| `og:image:alt` described the old cover dog ("smeđi kovrčavi pas")                                                                                                                                     | The share image now shows Cherry                                                              | It now describes Cherry                                                                                                                     |
+| `data-type` and `page-type` / `page-kind` / `site-kind` meta tags                                                                                                                                     | Leftovers from the design tool's checker; no browser or search engine reads them              | Removed                                                                                                                                     |
+| `.t-display`, `.t-h3`, `.t-italic`                                                                                                                                                                    | Unused CSS                                                                                    | Removed                                                                                                                                     |
+
+**Checked and deliberately left alone:**
+
+- The About pull quote stepping over the portrait's edge at desktop widths is designed that way (negative margin, z-index), not a collision.
+- The portrait bleeding off the left edge is intentional and is clipped by its section.
+- The inline Instagram link inside the lookbook intro is smaller than 24 px tall. Links inside a sentence are exempt from WCAG 2.5.8.
+- **`.nojekyll`:** not added. The deploy workflow uploads `dist` as a Pages artifact, so Jekyll never runs and the `_assets` folder is served as is. The file would only matter for a branch-based Pages source, which this project does not use and which would not work anyway (the branch holds source, not the build).
+- **Dependencies:** all used. `simple-icons` is build-time only. `src/assets/photos/cherry.jpg` is the master that `scripts/make-posters.py` cuts the cover from, so it stays.
+- **CI** builds both base paths but does not run the browser QA. That is acceptable for a one-page site; run `npm run qa` locally before merging.
+- **GitHub Pages settings** (Source: GitHub Actions, repository variables) cannot be read from this environment. Confirm them in the repository settings before the first deploy, as described in `docs/DEPLOYMENT.md`.
+
+### 11.2 Performance: what was measured
+
+Lighthouse 12 mobile on `astro preview`, 3 runs each. LCP is the "Bella" masthead text. Its time is almost entirely render delay waiting for the fonts, not image bytes. Observed on an unthrottled run, FCP and LCP are about 0.2 s; the 2.3 s and 2.9 s below are Lighthouse's simulation of a slow 4G phone.
+
+| Experiment                                                                                                                                                                                                                 | Score        | FCP       | LCP       | Kept?                                                                                                                                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Baseline (`98d33ea`)                                                                                                                                                                                                       | 93 / 93 / 93 | 2.3 s     | 2.9 s     | —                                                                                                                                                                                                                                                   |
+| Image `widths` tuned (cover 600w, Kiki 640w) and `fetchpriority` removed from the cover image                                                                                                                              | 91 / 91 / 92 | 2.3–2.4 s | 3.0–3.1 s | **No.** The emulated phone still picked the 720w file; without `fetchpriority` LCP got slightly worse.                                                                                                                                              |
+| Fonts subset to the characters in use (Basic Latin + Latin-1 + Latin Ext-A + typographic punctuation + €) and the `wght` axis limited to 400–600 (the weights in use), `opsz` untouched. Fonts went from 221 KB to 172 KB. | 93 / 93 / 94 | 2.1 s     | 2.8 s     | **No.** It gains at most 1 point and 0.1 s of LCP, below the bar of 2 points or 150 ms. It would mean replacing the Fontsource packages with a hand-maintained font pipeline, and any glyph outside the subset would silently fall back to Georgia. |
+
+**Final (this commit):**
+
+| Mode    | Performance | Accessibility | Best practices | SEO | FCP   | LCP   | TBT     | CLS |
+| ------- | ----------- | ------------- | -------------- | --- | ----- | ----- | ------- | --- |
+| Mobile  | 92–93       | 100           | 100            | 100 | 2.3 s | 2.9 s | 0–40 ms | 0   |
+| Desktop | 100         | 100           | 100            | 100 | 0.5 s | 0.6 s | 0 ms    | 0   |
+
+Mobile ran 6 times: 92, 92, 92, 93, plus two outliers at 99 and 100 that the simulation produced on the same build. Bodoni Moda with its optical sizes stays, as the brief requires; the remaining gap to 95+ is its weight.
+
+### 11.3 Test results (this commit)
+
+- `npm run check`: 0 errors, 0 warnings, 0 hints; Prettier clean.
+- GitHub Pages build (`/BellaGrooming/`) + `npm run qa`: **45/45**. Canonical `https://rjovicic.github.io/BellaGrooming/`.
+- Root build (`SITE_URL=https://example.hr BASE_PATH=/`) + `npm run qa`: **45/45**. Canonical `https://example.hr/`.
+- Referenced local assets: 278 per build, 0 missing.
+- New QA checks: focus rings visible on their ground at 1440 and 390.
+
+### 11.4 Owner approvals still open
+
+None are confirmed. The full list, in an English table and a Croatian letter, is in `docs/OWNER-CHECKLIST.md`.
+
+**Deploy blockers**, which must not go live without her written OK:
+
+- the photos and names of 16 dogs;
+- her portrait, name and certificates;
+- Grom, Loki and Mica;
+- the 5 reviews (source and the authors' consent);
+- the Cherry cut-out on the cover;
+- the AURI DIGITAL credit.
+
+**Missing information**, which the site already handles gracefully:
+
+- street address;
+- full Google Maps link;
+- opening hours;
+- price policy;
+- the services list, cats, and any limits.
+
+**Texts to approve:**
+
+- her edited story;
+- the short copy written for the site (cover, word field, service descriptions, booking steps, Bellissime labels, footer line).
+
+### 11.5 Remaining tasks and blockers
+
+1. **Reviewer:** review the branch (`npm ci && npm run build && npm run preview`).
+2. **Owner (blocking):** send `docs/OWNER-CHECKLIST.md` to Melinda and record her answers. For each "no", apply the switch named in its table row.
+3. **Owner (non-blocking):**
+   - the address and hours go in `src/content/business.ts`; they then appear on the page and in the JSON-LD automatically;
+   - original photos without the logo overlay;
+   - a vector logo.
+4. **Repository owner, at go-live only and with explicit approval:**
+   - check Settings → Pages → Source is "GitHub Actions";
+   - merge to `main`, which deploys through `.github/workflows/deploy.yml`.
+5. **Later, optional:**
+   - her own domain, registered in her name (`docs/CUSTOM-DOMAIN.md`);
+   - a second cover star.

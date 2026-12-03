@@ -9,6 +9,9 @@ import Icon from "./Icon.astro";
 import { business, links } from "../content/business";
 import { contactPhoto } from "../content/photos";
 
+// The address may break after its "@" on narrow screens, never inside a word (a fixed string, not user input).
+const mailHtml = business.email.replace("@", "@<wbr>");
+
 const place = business.street
   ? `${business.street}, ${business.town}`
   : `${business.town}, ${business.region}`;
@@ -46,7 +49,7 @@ const place = business.street
         <li>
           <a href={links.mail}>
             <Icon name="mail" />
-            <span>{business.email}</span>
+            <span set:html={mailHtml} />
           </a>
         </li>
         <li>
