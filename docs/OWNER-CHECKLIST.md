@@ -51,6 +51,9 @@ Pozdrav Melinda! Web je gotov i spreman. Prije objave trebamo samo nekoliko potv
 
     Molimo da ga pročitate i potvrdite.
 
+14a. **Novi kratki tekstovi u redizajnu.** Molimo potvrdite: - **„Kako do termina“:** Javite se (poziv ili WhatsApp) → Dogovorimo termin → Ljubimac dolazi na svoj termin, „bez žurbe i gužve“. - **Riječi u sekciji usluga:** „ošišani · okupani · raščešljani · mirisni · uredni nokti · čiste uši“. - **Kartice Bellissima:** Grom – sibirski haski, glavni zaštitar i najveća maza; Loki – spašeni mačak, Head of Chaos & Charm; Mica – spašena maca, šefica nježnosti (sve iz vašeg teksta).
+14b. **Naslovnica:** Cherry je na naslovnici „izrezana“ iz svoje fotografije (bijeli zid je uklonjen, ništa na psu nije mijenjano). Je li to u redu vama i Cherryinim vlasnicima?
+
 ## Ostalo
 
 15. U podnožju piše diskretno **„Izrada weba: AURI DIGITAL“**. Je li to u redu?
