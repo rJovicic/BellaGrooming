@@ -2,7 +2,7 @@
 
 **Branch:** `claude/tender-ride-8vjyts` (not merged, no pull request, not deployed).
 **Commits:** `9471fd2` redesign, `98d33ea` docs, then the final-review pass described in §11. The previous design is `72ceeda`.
-**Status:** Direction A (Fashion Editorial) is the approved concept. The branch is technically ready for final review. Publishing is blocked only by the owner approvals in §11.4.
+**Status:** Direction A (Fashion Editorial) is approved and **live at https://rjovicic.github.io/BellaGrooming/**, deployed from `5153f0b` on 2026-12-03 at the repository owner's request. The owner approvals in §11.4 are still open. The site was published before them by decision; Melinda reviews on the live site, and anything she declines is switched off afterwards.
 
 ## 1. Why a redesign
 
@@ -319,14 +319,17 @@ None are confirmed. The full list, in an English table and a Croatian letter, is
 ### 11.5 Remaining tasks and blockers
 
 1. **Reviewer:** review the branch (`npm ci && npm run build && npm run preview`).
-2. **Owner (blocking):** send `docs/OWNER-CHECKLIST.md` to Melinda and record her answers. For each "no", apply the switch named in its table row.
+2. **Owner (open, site already live):** send Melinda the live link together with `docs/OWNER-CHECKLIST.md` and record her answers. For each "no", apply the switch named in its table row, then redeploy.
 3. **Owner (non-blocking):**
    - the address and hours go in `src/content/business.ts`; they then appear on the page and in the JSON-LD automatically;
    - original photos without the logo overlay;
    - a vector logo.
-4. **Repository owner, at go-live only and with explicit approval:**
-   - check Settings → Pages → Source is "GitHub Actions";
-   - merge to `main`, which deploys through `.github/workflows/deploy.yml`.
+4. **Deployment state:**
+   - GitHub Pages is on (Source: GitHub Actions).
+   - The live deploy ran via **Actions → Deploy to GitHub Pages → Run workflow** on `claude/tender-ride-8vjyts`, which is the repository's default branch. The `github-pages` environment only accepts deploys from that branch.
+   - A `main` branch now exists at the same commit (`5153f0b`). Its push-triggered deploy was rejected by that environment rule.
+   - **To redeploy today:** run the workflow by hand on `claude/tender-ride-8vjyts`.
+   - **To make `main` the production branch, as the workflow intends:** in Settings → General, set the default branch to `main`, and in Settings → Environments → `github-pages`, allow `main`. After that, every push to `main` deploys by itself.
 5. **Later, optional:**
    - her own domain, registered in her name (`docs/CUSTOM-DOMAIN.md`);
    - a second cover star.
