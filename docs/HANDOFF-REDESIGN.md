@@ -401,3 +401,13 @@ Deploy blockers:
 3. **Apply her answers:** use each row's switch, or replace the text. Then run `npm run check && npm run build && npm run qa`.
 4. **You:** review the final page on a real phone (`npm run preview -- --host`).
 5. **You:** approve the deploy explicitly, then follow 12.4.
+
+### 12.9 Owner approval stage
+
+- **The site is frozen** at `d6f5cea`. No design, copy or code changes until Melinda answers.
+- **The message to send her** (friendly, numbered so she can answer item by item) and the **internal tracking tables** are in `docs/OWNER-APPROVAL.md`.
+- **Every status stays _Unconfirmed_** until she answers explicitly.
+- **Launch-blocking:** items 1–5 (photos and names, her portrait and pets, reviews, the AURI credit, all copy).
+- **Not blocking:**
+  - the two questions only she can answer (the first visit, and whether owners can stay);
+  - the business details (address, hours, limits).

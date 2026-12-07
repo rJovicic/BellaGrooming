@@ -1,5 +1,7 @@
 # Bella — što još trebamo od vlasnice salona
 
+> **Approval stage:** the message to send Melinda and the answer-tracking tables are in [`OWNER-APPROVAL.md`](OWNER-APPROVAL.md). The Croatian letter below is kept for reference (optional business details); send the new message instead.
+
 This list is for Melinda. The letter below is written in Croatian so it can be sent to her as it is.
 
 Everything on the site comes from material she supplied: the ZIP with photos, certificates, reviews, the logo and `Kontakt.png`, plus the text `Text_bella.docx`. Nothing has been made up. The short connecting texts listed below were written for the site from those facts. They still need her approval.
