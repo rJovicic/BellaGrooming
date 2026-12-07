@@ -72,6 +72,7 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
                   data-full={large[i]!.src}
                   data-alt={p.alt}
                   data-name={p.name}
+                  aria-label={`${p.alt}: povećaj fotografiju`}
                 >
                   <span class="photo guest-photo">
                     <Picture
@@ -84,7 +85,6 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
                     />
                   </span>
                   <span class="tag">{p.name}</span>
-                  <span class="sr-only">: povećaj fotografiju</span>
                 </button>
               </li>
             );
@@ -105,7 +105,7 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
       decoding="async"
       data-lb-img
     />
-    <figcaption class="lb-caption">
+    <figcaption class="lb-caption" aria-live="polite">
       <span class="lb-name" data-lb-name></span>
       <span class="lb-count" data-lb-count></span>
     </figcaption>

@@ -52,7 +52,7 @@ export const business = {
 export const links = {
   tel: `tel:${business.phone.e164}`,
   whatsapp: `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(
-    "Pozdrav! Želio/željela bih dogovoriti termin za svog ljubimca.",
+    "Pozdrav Melinda! Molim termin za njegu ljubimca.",
   )}`,
   mail: `mailto:${business.email}`,
 };

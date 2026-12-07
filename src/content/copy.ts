@@ -8,7 +8,7 @@
 export const heroCopy = {
   title: ["Malo njege.", "Puno ljubavi."],
   lead: "Bella je mali salon za njegu pasa i mačaka u Poreču. Melinda se brine o svakom ljubimcu, mirno i bez žurbe, i vraća vam ga urednog i mirisnog.",
-  primary: "Dogovori termin na WhatsAppu",
+  primary: "Dogovorite termin na WhatsAppu",
 };
 
 /** "Njega kod Melinde": written for the site from Melinda's text and the reviews. [OWNER] to approve. */
@@ -72,7 +72,7 @@ export const serviceList = [
 ];
 
 export const aboutCopy = {
-  title: "Ja sam Melinda",
+  title: "Bok, ja sam Melinda.",
   paragraphs: [
     "Moj svijet oduvijek su činile životinje. Uz njih sam odrasla, one su bile moj mir, moja radost i moje sigurno mjesto.",
     "Još kao dijete obećala sam si da ću jednoga dana imati psa. To obećanje ostvarilo se kad je u moj život stigao Grom, sibirski haski koji mi je promijenio srce i dom. Deset godina kasnije pridružile su nam se spašene mace, Loki i Mica.",
