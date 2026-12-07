@@ -17,6 +17,15 @@ folder with the same names and run with --clean to skip the inpainting.
 
 Usage:
   python3 scripts/prepare-photos.py <source-dir> [--clean]
+  python3 scripts/prepare-photos.py --originals <icloud-dir>
+
+--originals (current pipeline, Dec 2026): the owner's own camera originals
+(iCloud export, 9:16, no watermark, no name tab). Each named dog is cropped
+to a 3:4 master from a hand-set box around the whole dog. Nothing is painted,
+retouched or colour-graded; only cropping, auto-orientation and re-encoding.
+The 3:4 masters are taller than every slot on the page, so each slot's own
+CSS aspect-ratio + object-position picks the final framing.
+See docs/PHOTO-INVENTORY.md for which archive file is which dog.
 
 Requires: opencv-python-headless, numpy, pillow (not project dependencies).
 """
@@ -73,6 +82,55 @@ MASK_REFERENCE = "hugo"  # plain wall behind the watermark
 BOTTOM = {"mila": 1440}
 
 
+# name -> (original file in the iCloud export, crop width as a share of the
+# photo's width, crop centre x, crop centre y — both 0..1 of the photo).
+# Names are confirmed by matching each original to the salon's own named post.
+ORIGINALS: dict[str, tuple[str, float, float, float]] = {
+    "cherry": ("6629bc20-d536-4330-8e26-b71669051037.jpg", 1.0, 0.5, 0.56),
+    "kiki": ("47bba648-9033-4144-9701-ef46b3b230bd.jpg", 1.0, 0.5, 0.57),
+    "mila": ("d8fa2e47-beab-460d-9a3e-d8c969af30da.jpg", 1.0, 0.5, 0.42),
+    "benito": ("53633535-7635-41e6-8f6a-8a03d065b758.jpg", 1.0, 0.5, 0.53),
+    "hugo": ("e5db3d51-dae9-48f8-9970-b9ae0301b2d1.jpg", 1.0, 0.5, 0.49),
+    "kony": ("460fc64d-ca13-48a4-a8d8-0152939c6dfb.jpg", 0.8, 0.58, 0.5),
+    "santos": ("b41120bc-1fb9-4525-9115-1848050c9b10.jpg", 0.95, 0.45, 0.44),
+    "lily": ("dd1acfb0-32b0-4c8f-afeb-8f3667888118.jpg", 0.9, 0.55, 0.42),
+    "pom": ("5b844363-fef1-4597-8c0f-3969e71da877.jpg", 1.0, 0.5, 0.48),
+    "tedy": ("344f3793-1c73-4ca4-b260-02f6a437b2f3.jpg", 0.85, 0.5, 0.5),
+    "budy": ("30001f2c-6210-46fd-aba7-d81d798674c0.jpg", 1.0, 0.5, 0.5),
+    "snow": ("10fc70dc-2908-4f6f-b8fa-a1220ca6cbb3.jpg", 1.0, 0.5, 0.44),
+    "oli": ("04579144-801c-48bd-9ccd-9d9429f12081.jpg", 1.0, 0.5, 0.5),
+    "toby": ("9986c80a-fe84-4b1e-9ac6-b28eb49e4f41.jpg", 1.0, 0.5, 0.47),
+    "pipo": ("1efcbcbf-6b8b-4b70-8d93-9b7f9b61982e.jpg", 0.85, 0.55, 0.52),
+    # Foxy Blue is the right-hand dog of a two-dog photo.
+    "foxy-blue": ("f26e0156-a0e2-44a9-8f66-4b1041da4555.jpg", 0.52, 0.74, 0.56),
+}
+ORIGINAL_RATIO = 3 / 4  # width / height of the masters
+
+
+def crop_original(img: np.ndarray, wf: float, cx: float, cy: float) -> np.ndarray:
+    h, w = img.shape[:2]
+    cw = int(round(w * wf))
+    ch = int(round(cw / ORIGINAL_RATIO))
+    if ch > h:
+        ch = h
+        cw = int(round(h * ORIGINAL_RATIO))
+    x = min(max(int(round(w * cx - cw / 2)), 0), w - cw)
+    y = min(max(int(round(h * cy - ch / 2)), 0), h - ch)
+    return img[y : y + ch, x : x + cw]
+
+
+def run_originals(src: Path) -> None:
+    for name, (file, wf, cx, cy) in ORIGINALS.items():
+        img = cv2.imread(str(src / file), cv2.IMREAD_COLOR)  # applies EXIF orientation
+        if img is None:
+            print(f"skip {name}: {file} not found")
+            continue
+        img = crop_original(img, wf, cx, cy)
+        # cv2.imwrite writes no EXIF, so metadata (incl. GPS) is stripped by construction.
+        cv2.imwrite(str(OUT / f"{name}.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+        print(f"{name}: {img.shape[1]}x{img.shape[0]}")
+
+
 def logo_mask(src: Path) -> np.ndarray:
     """Exact shape of the watermark, taken from a photo where it sits on a plain wall.
 
@@ -113,6 +171,10 @@ def crop_portrait(img: np.ndarray, s: float, name: str, focus: float, clean: boo
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    OUT.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1] == "--originals":
+        run_originals(Path(sys.argv[2]))
+        return
     src = Path(sys.argv[1])
     clean = "--clean" in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)

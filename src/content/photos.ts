@@ -1,7 +1,13 @@
 /**
- * Salon photographs ([ZIP], prepared by scripts/prepare-photos.py).
- * Dog names are the ones written on the salon's own posts. Alt text describes
- * what is visible; breeds are not named because they are not confirmed.
+ * Salon photographs, approved by the owner for the website.
+ * The 16 named dogs are cropped from the owner's own camera originals
+ * (iCloud export, Dec 2026) by `scripts/prepare-photos.py --originals`:
+ * crop + re-encode only, no retouching. Each name is the one on the salon's
+ * own post of that exact photo (matched image-to-image, see
+ * docs/PHOTO-INVENTORY.md). Melinda, Grom, Loki, Mica and the certificates
+ * are not in that export and keep their earlier, owner-supplied files.
+ * Alt text describes what is visible; breeds are not named because they are
+ * not confirmed.
  */
 import type { ImageMetadata } from "astro";
 
