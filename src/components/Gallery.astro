@@ -54,6 +54,9 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
       </p>
     </div>
 
+    <p class="soft swipe-hint" aria-hidden="true">
+      Povucite policu za još gostiju
+    </p>
     <div class="counter" data-gallery>
       {shelves.map((shelf, s) => (
         <ul class="shelf" role="list" aria-label={shelfNames[s]}>
@@ -76,7 +79,7 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
                       alt={p.alt}
                       formats={["avif", "webp"]}
                       widths={[240, 360, 480, 640, 900]}
-                      sizes={`(min-width: 760px) ${Math.round(grow * 260)}px, ${Math.round(grow * 170)}px`}
+                      sizes={`(min-width: 760px) ${Math.round(grow * 260)}px, ${Math.round(grow * 150)}px`}
                       quality={68}
                     />
                   </span>
@@ -89,9 +92,6 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
         </ul>
       ))}
     </div>
-    <p class="soft swipe-hint" aria-hidden="true">
-      Povucite policu za još gostiju
-    </p>
   </div>
 </section>
 
@@ -161,8 +161,9 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
   .shelf::-webkit-scrollbar {
     display: none;
   }
+  /* Phones: sized to the screen so every shelf shows a sliver of its next photo (the swipe cue). */
   .shelf li {
-    flex: 0 0 calc(var(--grow) * 150px);
+    flex: 0 0 calc(var(--grow) * clamp(120px, 35vw, 150px));
     scroll-snap-align: start;
   }
   .guest {
@@ -203,7 +204,8 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
     border-radius: 14px 14px 0 0;
   }
   .swipe-hint {
-    margin-top: 16px;
+    margin-top: 28px;
+    margin-bottom: -16px;
     font-size: 0.9rem;
   }
 

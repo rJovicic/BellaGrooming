@@ -9,3 +9,6 @@ qa-output/
 .env
 .env.*
 __pycache__/
+.claude/settings.local.json
+.impeccable/hook.cache.json
+.impeccable/live/

@@ -39,7 +39,7 @@ import { reviewsEnabled, featured, reviews } from "../content/reviews";
   </div>
 
   {reviewsEnabled && (
-    <div class="wrap reviews" aria-labelledby="recenzije-title">
+    <section class="wrap reviews" aria-labelledby="recenzije-title">
       <h2 id="recenzije-title" class="t-h3 reviews-title">
         {copy.reviewsTitle}
       </h2>
@@ -70,7 +70,7 @@ import { reviewsEnabled, featured, reviews } from "../content/reviews";
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   )}
 </section>
 

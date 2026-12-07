@@ -6,3 +6,5 @@ src/assets/brand/*.svg
 public/*.svg
 .taste-skill
 .impeccable/questions/
+.impeccable/hook.cache.json
+.impeccable/live/

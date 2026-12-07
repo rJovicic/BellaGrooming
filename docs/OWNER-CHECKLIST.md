@@ -6,42 +6,43 @@ Everything on the site comes from material she supplied: the ZIP with photos, ce
 
 ## Status for reviewers (English)
 
-As of the final-review preparation, **no item below has been confirmed by the owner.** None of them is marked approved. The numbers refer to the Croatian letter.
+As of the pre-launch preparation (7 Dec 2026), **no item below has been confirmed by the owner.** Every row is marked _Unconfirmed_; change a row only when Melinda's written confirmation exists, and note where it is kept (message, e-mail, date). The numbers refer to the Croatian letter.
 
 ### Deploy blockers: must not go live without her written OK
 
-| What                                                | Where on the site                                                                                                                                            | If she says no                                          |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| Dog photos with names (16 dogs, item 9)             | Hero: Cherry. Gallery: Hugo, Kony, Santos, Lily, Pom, Tedy, Budy, Snow, Oli, Toby, Pipo, Foxy Blue. Services: Kiki. Reviews: Mila. "Njega bez žurbe": Benito | Remove the photo or the name in `src/content/photos.ts` |
-| Her portrait, name and certificate images (item 10) | "Bok, ja sam Melinda"                                                                                                                                        | Remove from `src/components/About.astro`                |
-| Grom, Loki and Mica (item 10)                       | "Upoznajte moje Bellissime"                                                                                                                                  | Remove from `src/content/copy.ts`                       |
-| 5 reviews: source and the authors' consent (item 8) | "Što kažu vlasnici" (inside "Njega bez žurbe")                                                                                                               | `reviewsEnabled = false` in `src/content/reviews.ts`    |
-| "Izrada weba: AURI DIGITAL" (item 17)               | Footer                                                                                                                                                       | Remove the line in `src/components/Footer.astro`        |
+| What                                                | Where on the site                                                                                                                                            | If she says no                                          | Status      |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------- |
+| Dog photos with names (16 dogs, item 9)             | Hero: Cherry. Gallery: Hugo, Kony, Santos, Lily, Pom, Tedy, Budy, Snow, Oli, Toby, Pipo, Foxy Blue. Services: Kiki. Reviews: Mila. "Njega bez žurbe": Benito | Remove the photo or the name in `src/content/photos.ts` | Unconfirmed |
+| Her portrait, name and certificate images (item 10) | "Bok, ja sam Melinda"                                                                                                                                        | Remove from `src/components/About.astro`                | Unconfirmed |
+| Grom, Loki and Mica (item 10)                       | "Upoznajte moje Bellissime"                                                                                                                                  | Remove from `src/content/copy.ts`                       | Unconfirmed |
+| 5 reviews: source and the authors' consent (item 8) | "Što kažu vlasnici" (inside "Njega bez žurbe")                                                                                                               | `reviewsEnabled = false` in `src/content/reviews.ts`    | Unconfirmed |
+| "Izrada weba: AURI DIGITAL" (item 17)               | Footer                                                                                                                                                       | Remove the line in `src/components/Footer.astro`        | Unconfirmed |
 
 ### Missing information: the site works without it today
 
-| What                                        | Item | Current behaviour                                                                                                                                                      |
-| ------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Street address of the salon                 | 1    | Shows "Poreč, Istra" only. The register address (Pietra Kandlera 9) is **not** published, because it may be the registered seat of the business rather than the salon. |
-| Full Google Maps profile link               | 2    | Uses the short `share.google/…` link she supplied                                                                                                                      |
-| Opening hours                               | 3    | Not shown; "termin se dogovara pozivom ili porukom"                                                                                                                    |
-| Price list or price policy                  | 4    | No prices; "Cijenu i termin dogovaramo pozivom ili porukom"                                                                                                            |
-| Is the services list complete?              | 5    | Four services, taken from the reviews and posts                                                                                                                        |
-| Is cat grooming a regular service?          | 6    | Listed as "Njega mačaka" (cats appear in the reviews)                                                                                                                  |
-| Limits: size, breed, behaviour, vaccination | 7    | Nothing stated                                                                                                                                                         |
+| What                                        | Item | Current behaviour                                                                                                                                                      | Status      |
+| ------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Street address of the salon                 | 1    | Shows "Poreč, Istra" only. The register address (Pietra Kandlera 9) is **not** published, because it may be the registered seat of the business rather than the salon. | Unconfirmed |
+| Full Google Maps profile link               | 2    | Uses the short `share.google/…` link she supplied                                                                                                                      | Unconfirmed |
+| Opening hours                               | 3    | Not shown; "termin se dogovara pozivom ili porukom"                                                                                                                    | Unconfirmed |
+| Price list or price policy                  | 4    | No prices; "Cijenu i termin dogovaramo pozivom ili porukom"                                                                                                            | Unconfirmed |
+| Is the services list complete?              | 5    | Four services, taken from the reviews and posts                                                                                                                        | Unconfirmed |
+| Is cat grooming a regular service?          | 6    | Listed as "Njega mačaka" (cats appear in the reviews)                                                                                                                  | Unconfirmed |
+| Limits: size, breed, behaviour, vaccination | 7    | Nothing stated                                                                                                                                                         | Unconfirmed |
 
 ### Texts needing her approval
 
-| Text                                                                                           | Item |
-| ---------------------------------------------------------------------------------------------- | ---- |
-| Her own text from `Text_bella.docx`, lightly edited (present tense, emojis removed)            | 14   |
-| Hero: "Malo njege. Puno ljubavi." and the lead sentence                                        | 16   |
-| "Njega bez žurbe, s puno strpljenja": lead and three points                                    | 16   |
-| Gallery, services and contact headings and leads; the four service descriptions; booking steps | 16   |
-| Bellissime cards (who / role, all taken from her text)                                         | 16   |
-| Footer line "Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom."    | 16   |
+| Text                                                                                                                                                                    | Item | Status      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ----------- |
+| Her own text from `Text_bella.docx`, lightly edited (present tense, emojis removed)                                                                                     | 14   | Unconfirmed |
+| Hero: "Malo njege. Puno ljubavi." and the lead sentence                                                                                                                 | 16   | Unconfirmed |
+| "Njega bez žurbe, s puno strpljenja": lead and three points                                                                                                             | 16   | Unconfirmed |
+| Gallery, services and contact headings and leads; the four service descriptions; booking steps                                                                          | 16   | Unconfirmed |
+| Bellissime cards (who / role, all taken from her text)                                                                                                                  | 16   | Unconfirmed |
+| Footer line "Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom."                                                                             | 16   | Unconfirmed |
+| Small captions and hints: "Cherry, nakon njege", "Kiki, nakon šišanja", "Melinda Ademi, osnivačica salona Bella", "Povucite policu za još gostiju", "Što kažu vlasnici" | 16   | Unconfirmed |
 
-### Nice to have: not blocking
+### Nice to have: not blocking (all unconfirmed)
 
 - Original photos without the logo overlay (item 11).
 - Before/after photos (item 12).
@@ -103,6 +104,7 @@ Pozdrav Melinda! Web je gotov i spreman. Prije objave trebamo samo nekoliko potv
     - **Kontakt:** „Javite se Melindi. Termin dogovaramo pozivom ili porukom. Recite nam ime i pasminu ljubimca, a mi ćemo predložiti termin.“
     - **Kartice Bellissima:** Grom – sibirski haski, glavni zaštitar i najveća maza; Loki – spašeni mačak, Head of Chaos & Charm; Mica – spašena maca, šefica nježnosti (sve iz vašeg teksta).
     - **Podnožje:** „Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom.“
+    - **Kratki natpisi:** „Cherry, nakon njege“, „Kiki, nakon šišanja“, „Melinda Ademi, osnivačica salona Bella“, „Što kažu vlasnici“ i na mobitelu „Povucite policu za još gostiju“.
 
 ## Ostalo
 
