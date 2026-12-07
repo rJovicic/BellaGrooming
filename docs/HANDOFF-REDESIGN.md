@@ -448,10 +448,6 @@ Deploy blockers:
 | Interactions                                          | menu, gallery shelves, lightbox (1/12…), action bar        |
 | Visual check                                          | full-page screenshots at 360, 390, 414, 768, 1024 and 1440 |
 
-**Deploy (not yet done).** Once the final commit's CI is green, run:
+**Deployed (7 Dec 2026):** commit `19d51ac`, Actions run [`47901036412`](https://github.com/rJovicic/BellaGrooming/actions/runs/47901036412) (workflow_dispatch from `claude/tender-ride-8vjyts`, success). The live check at https://rjovicic.github.io/BellaGrooming/ shows the real content, `robots.txt` set to `Allow: /`, no `noindex` or preview banner, every asset returning 200, and 0 broken images at 390 and 1440.
 
-```bash
-gh api -X POST repos/rJovicic/BellaGrooming/actions/workflows/deploy.yml/dispatches -f ref=claude/tender-ride-8vjyts
-```
-
-Or use Actions → Deploy to GitHub Pages → Run workflow, on branch `claude/tender-ride-8vjyts`. Until then, the public URL still shows the redacted preview.
+To redeploy later, run `gh api -X POST repos/rJovicic/BellaGrooming/actions/workflows/deploy.yml/dispatches -f ref=claude/tender-ride-8vjyts`, or use Actions → Deploy to GitHub Pages → Run workflow on that branch.
