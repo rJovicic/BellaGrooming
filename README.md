@@ -5,7 +5,7 @@ The website of Bella, a pet grooming salon in Poreč run by Melinda Ademi. It is
 Built by AURI DIGITAL.
 
 - **Live (once Pages is enabled):** https://rjovicic.github.io/BellaGrooming/
-- **Stack:** Astro 7 (static output), TypeScript (strict), Tailwind CSS v4, Motion (vanilla API), `astro:assets` (AVIF/WebP), self-hosted fonts (Bodoni Moda, Schibsted Grotesk).
+- **Stack:** Astro 7 (static output), TypeScript (strict), Tailwind CSS v4, Motion (vanilla API), `astro:assets` (AVIF/WebP), self-hosted fonts (Young Serif, Rethink Sans).
 - **Design:** "Bella — mali modni magazin za pse", a fashion-editorial direction. See [docs/HANDOFF-REDESIGN.md](docs/HANDOFF-REDESIGN.md) for the art direction and its decisions.
 - **No backend, no forms, no cookies, no third-party requests at runtime.** Contact is by phone, WhatsApp, e-mail and social links.
 
@@ -26,12 +26,12 @@ Built by AURI DIGITAL.
 
 ```
 src/content/business.ts   every business fact (phone, e-mail, socials, address, hours, credentials)
-src/content/copy.ts       cover, services, booking steps, About, "Bellissime" and name-story text
+src/content/copy.ts       hero, care points, gallery, services, booking steps, About, "Bellissime" and name-story text
 src/content/reviews.ts    review quotes (+ reviewsEnabled flag)
 src/content/photos.ts     which photo goes where, with alt text
-src/components/           one component per section (Hero = the cover, Services, Gallery = the lookbook, About, …)
+src/components/           one component per section (Hero, Experience, Gallery = the display shelves, About, Bellissime, Services, Booking, Contact)
 src/styles/global.css     design tokens (@theme) and the few shared components
-src/scripts/site.ts       the only client script: cover entrance, portrait "develops", menu, lightbox, phone bar
+src/scripts/site.ts       the only client script: hero entrance, the gallery shelves fill once, menu, lightbox, phone bar
 src/assets/photos/        processed photos (output of scripts/prepare-photos.py)
 src/assets/brand/         vectorised logo (output of scripts/vectorize-logo.py)
 scripts/                  reproducible asset pipelines (photos, logo, social image)
@@ -48,8 +48,8 @@ docs/                     deployment, custom domain, open questions for the owne
   1. Put the originals in a folder.
   2. Run `python3 scripts/prepare-photos.py <folder>`. This needs `opencv-python-headless`, `numpy` and `pillow`. It crops to 4:5, removes the logo watermark, strips EXIF and writes to `src/assets/photos/`.
   3. Reference the photos in `src/content/photos.ts`.
-- **Cover photo:** the cover dog is a transparent cut-out made by `python3 scripts/make-posters.py` (same Python packages). It works only for warm or dark coats whose whole head is in the frame; the script's `POSTERS` table holds the photo, any wall patches to clean and where the table starts. Then run `node scripts/make-social.mjs` so the share image follows.
-- **Lookbook layout:** desktop placement of each photo is the `spread` table in `src/components/Gallery.astro` (column, width, row, height in grid cells, focus point). Keep it in the same order as `gallery` in `photos.ts`.
+- **Hero photo:** `hero` in `src/content/photos.ts`. Then run `node scripts/make-social.mjs` so the share image follows.
+- **Gallery shelves:** the `frames` table in `src/components/Gallery.astro` (share of the shelf width, frame aspect, focus point) and `shelves` (which photos stand on which shelf). Keep `frames` in the same order as `gallery` in `photos.ts`.
 - **Social preview image** (`src/assets/social/og.jpg`), favicon and touch icon: run `node scripts/make-social.mjs`.
 
 ## Deployment

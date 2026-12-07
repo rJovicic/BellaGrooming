@@ -97,7 +97,14 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
 
 <dialog class="lightbox" aria-label="Naši mali gosti" data-lightbox>
   <figure class="lb-figure">
-    <img src="" alt="" class="lb-img" data-lb-img />
+    <img
+      src={large[0]!.src}
+      alt={gallery[0]!.alt}
+      class="lb-img"
+      loading="lazy"
+      decoding="async"
+      data-lb-img
+    />
     <figcaption class="lb-caption">
       <span class="lb-name" data-lb-name></span>
       <span class="lb-count" data-lb-count></span>

@@ -10,14 +10,13 @@ As of the final-review preparation, **no item below has been confirmed by the ow
 
 ### Deploy blockers: must not go live without her written OK
 
-| What                                                | Where on the site                                                                                                                                    | If she says no                                           |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Dog photos with names (16 dogs, item 9)             | Cover: Cherry. Services: Kiki. Lookbook: Hugo, Kony, Pom, Lily, Budy, Snow, Oli, Toby, Pipo, Santos, Foxy Blue, Tedy. Reviews: Mila. Contact: Benito | Remove the photo or the name in `src/content/photos.ts`  |
-| Her portrait, name and certificate images (item 10) | "Ja sam Melinda"                                                                                                                                     | Remove from `src/components/About.astro`                 |
-| Grom, Loki and Mica (item 10)                       | "Upoznajte moje Bellissime"                                                                                                                          | Remove from `src/content/copy.ts`                        |
-| 5 reviews: source and the authors' consent (item 8) | "Što kažu vlasnici"                                                                                                                                  | `reviewsEnabled = false` in `src/content/reviews.ts`     |
-| The cut-out treatment of Cherry (item 15)           | Cover                                                                                                                                                | Swap the cover photo (`hero` in `src/content/photos.ts`) |
-| "Izrada weba: AURI DIGITAL" (item 17)               | Footer                                                                                                                                               | Remove the line in `src/components/Footer.astro`         |
+| What                                                | Where on the site                                                                                                                                            | If she says no                                          |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| Dog photos with names (16 dogs, item 9)             | Hero: Cherry. Gallery: Hugo, Kony, Santos, Lily, Pom, Tedy, Budy, Snow, Oli, Toby, Pipo, Foxy Blue. Services: Kiki. Reviews: Mila. "Njega bez žurbe": Benito | Remove the photo or the name in `src/content/photos.ts` |
+| Her portrait, name and certificate images (item 10) | "Bok, ja sam Melinda"                                                                                                                                        | Remove from `src/components/About.astro`                |
+| Grom, Loki and Mica (item 10)                       | "Upoznajte moje Bellissime"                                                                                                                                  | Remove from `src/content/copy.ts`                       |
+| 5 reviews: source and the authors' consent (item 8) | "Što kažu vlasnici" (inside "Njega bez žurbe")                                                                                                               | `reviewsEnabled = false` in `src/content/reviews.ts`    |
+| "Izrada weba: AURI DIGITAL" (item 17)               | Footer                                                                                                                                                       | Remove the line in `src/components/Footer.astro`        |
 
 ### Missing information: the site works without it today
 
@@ -33,13 +32,14 @@ As of the final-review preparation, **no item below has been confirmed by the ow
 
 ### Texts needing her approval
 
-| Text                                                                                               | Item |
-| -------------------------------------------------------------------------------------------------- | ---- |
-| Her own text from `Text_bella.docx`, lightly edited (present tense, emojis removed)                | 14   |
-| Cover headline and lead ("Svaka šapica zaslužuje malo _Bella_ njege." …) and the three cover lines | 16   |
-| Services word field, the four service descriptions, "Kako do termina" steps                        | 16   |
-| Bellissime cards (who / role, all taken from her text)                                             | 16   |
-| Footer line "Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom."        | 16   |
+| Text                                                                                           | Item |
+| ---------------------------------------------------------------------------------------------- | ---- |
+| Her own text from `Text_bella.docx`, lightly edited (present tense, emojis removed)            | 14   |
+| Hero: "Malo njege. Puno ljubavi." and the lead sentence                                        | 16   |
+| "Njega bez žurbe, s puno strpljenja": lead and three points                                    | 16   |
+| Gallery, services and contact headings and leads; the four service descriptions; booking steps | 16   |
+| Bellissime cards (who / role, all taken from her text)                                         | 16   |
+| Footer line "Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom."    | 16   |
 
 ### Nice to have: not blocking
 
@@ -93,11 +93,14 @@ Pozdrav Melinda! Web je gotov i spreman. Prije objave trebamo samo nekoliko potv
 
     Molimo da ga pročitate i potvrdite.
 
-15. **Naslovnica:** Cherry je na naslovnici „izrezana“ iz svoje fotografije (bijeli zid je uklonjen, ništa na psu nije mijenjano). Je li to u redu vama i Cherryinim vlasnicima?
+15. **Naslovnica:** Cherry je na naslovnici u svojoj originalnoj fotografiji, u lučnom „izlogu“. Je li to u redu vama i Cherryinim vlasnicima?
 16. **Kratki tekstovi napisani za web.** Molimo potvrdite:
-    - **Naslovnica:** „Svaka šapica zaslužuje malo Bella njege.“ i „Pažljiva njega, uredne frizurice i puno ljubavi za vaše četveronožne prijatelje.“ Uz to tri kratka naslova: „Šišanje, kupanje, nokti i uši“, „Dobrodošle su i mace“, „Upoznajte Melindu“.
-    - **Riječi u sekciji usluga:** „ošišani · okupani · raščešljani · mirisni · uredni nokti · čiste uši“, i kratki opisi četiriju usluga.
+    - **Naslovnica:** „Malo njege. Puno ljubavi.“ i „Bella je mali salon za njegu pasa i mačaka u Poreču. Melinda se brine o svakom ljubimcu, mirno i bez žurbe, i vraća vam ga urednog i mirisnog.“
+    - **„Njega bez žurbe, s puno strpljenja“:** „Ljubimac kod Melinde ima vremena da se opusti. Tek kad se osjeća sigurno, počinje njega.“ i tri točke: _Polako i nježno_, _Po mjeri dlake i naravi_, _Natrag uredan i mirisan_.
+    - **Galerija:** „Naši mali gosti. Svaki od njih bio je kod nas na njezi. Imena su njihova, fotografije su iz salona.“
+    - **Usluge:** naslov „Mali izbor, napravljen s pažnjom“ i kratki opisi četiriju usluga.
     - **„Kako do termina“:** Javite se (poziv ili WhatsApp) → Dogovorimo termin → Ljubimac dolazi na svoj termin, „bez žurbe i gužve“.
+    - **Kontakt:** „Javite se Melindi. Termin dogovaramo pozivom ili porukom. Recite nam ime i pasminu ljubimca, a mi ćemo predložiti termin.“
     - **Kartice Bellissima:** Grom – sibirski haski, glavni zaštitar i najveća maza; Loki – spašeni mačak, Head of Chaos & Charm; Mica – spašena maca, šefica nježnosti (sve iz vašeg teksta).
     - **Podnožje:** „Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom.“
 
