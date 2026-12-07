@@ -1,6 +1,6 @@
 # Bella — redesign handoff ("Slastičarnica")
 
-**Status:** built and checked on `claude/tender-ride-8vjyts`, **not deployed**. The live site (https://rjovicic.github.io/BellaGrooming/) still shows the earlier "Fashion Editorial" design (`5153f0b`). That design was not approved, and this branch replaces it.
+**Status:** pre-launch preparation done on `claude/tender-ride-8vjyts`; **ready for final approval, not deployed** (see section 12). Launch still waits on Melinda's written confirmations. The live site (https://rjovicic.github.io/BellaGrooming/) still shows the earlier "Fashion Editorial" design (`5153f0b`). That design was not approved, and this branch replaces it.
 
 Nothing here has been merged, deployed or opened as a PR, and `main` is untouched.
 
@@ -46,7 +46,7 @@ Nothing was copied: no layouts, assets or copy.
 - **UI UX Pro Max:**
   - Its design-system search for "pet grooming salon" proposed orange and blue with Varela Round / Nunito Sans. That is the generic pet template the brief rules out, so it was rejected.
   - Its checklist was used: contrast, touch targets, reduced motion, image optimisation and alt text.
-- **21st.dev:** **not used.** The connected 21st.dev credential is not accepted by its search endpoint (`POST /api/search-mcp` returns 401 "API key is required"), so no components were inspected. The patterns below (shelf gallery, lightbox, phone action bar) are hand-built in Astro and vanilla Motion, with no React added.
+- **21st.dev:** **not used.** The connected credential is valid but is injected in the wrong header for catalog search (diagnosis in section 12.3), so no components were inspected. The patterns below (shelf gallery, lightbox, phone action bar) are hand-built in Astro and vanilla Motion, with no React added.
 - **Motion:** the hero enters once on load. The dealt moment is the shelf moment (below). Hover and press feedback is CSS. Everything rests under reduced motion.
 
 ## 4. Three concepts, one chosen
@@ -193,7 +193,7 @@ Two persistent elements sit outside the journey:
     - a smaller hero window on phones, so the CTA is above the fold;
     - "Puno ljubavi." kept on one line;
     - a missing space in the footer.
-- **Impeccable's finish reviewer:** not spawned, because subagents run only when you ask. The review was done in-thread against the craft floor and the brief instead.
+- **Impeccable critique:** run in full during pre-launch preparation, with two isolated sub-agents (section 12.2).
 
 ## 9. Honest limitations
 
@@ -221,5 +221,183 @@ Item 15 now asks only whether Cherry may lead the page: the hero uses her origin
 ## 11. Next steps
 
 1. **You:** review the branch locally (`npm ci && npm run build && npm run preview`) or from the boards in `docs/concepts/`.
-2. **If approved, redeploy by hand:** Actions → Deploy to GitHub Pages → Run workflow, on `claude/tender-ride-8vjyts`. Nothing deploys automatically from this branch. The workflow runs on pushes to `main`, which is untouched, and the `github-pages` environment only accepts the default branch.
+2. **If approved, redeploy by hand:** Actions → Deploy to GitHub Pages → Run workflow, on `claude/tender-ride-8vjyts`. Nothing deploys automatically from this branch. The exact procedure is in section 12.4.
 3. **Owner:** send Melinda the checklist; apply each "no" with the switch named in its table row.
+
+## 12. Pre-launch preparation (7 Dec 2026)
+
+The Slastičarnica direction stays. This pass made it reliable and documented. It did not redesign anything.
+
+### 12.1 Final design decisions (unchanged by this pass)
+
+- **Page order:** the brief's eight-part journey.
+  - Hero → "Njega bez žurbe" with reviews → gallery → Melinda → Bellissime → services → "Kako do termina" → contact.
+- **Palette:** a chocolate hero and contact; paper, paper-2, blush and pistachio grounds in between; raspberry is the only action colour.
+- **Type and shape:** Young Serif and Rethink Sans; the arched "shop window"; the logo as a sticker seal; the ribbon seam.
+- **Gallery:** three shelves of four.
+  - From 760 px they stand on one counter line.
+  - On phones each shelf scrolls sideways.
+
+### 12.2 Impeccable
+
+**Doctor**
+
+- **Before:** one finding, `hook-not-installed`.
+- **Fix:** `impeccable hooks on`.
+  - It wired the design hook into Claude Code and wrote `.impeccable/config.json`, which is committed.
+  - Per-machine files are gitignored and excluded from Prettier: `.impeccable/config.local.json`, `hook.cache.json`, `live/` and `.claude/settings.local.json`.
+- **After:** "No drift found."
+- **Limitation:** the hook wiring lives in this container's user settings. On another machine, run `impeccable hooks on` once.
+
+**Critique workflow (`reference/critique.md`)**
+
+Both assessments ran as isolated sub-agents. No degraded banner was needed.
+
+**Assessment B (detector).**
+
+- The source scan of 15 files found 0 findings. That doesn't mean clean, because the scan doesn't judge layout.
+- The URL scan and the browser overlay agreed:
+  - `tight-leading` on Melinda's closing quote at 390 px. This was fixed (1.28 → 1.3).
+  - `cream-palette` on the paper ground. This was kept on purpose.
+  - `repeating-stripes-gradient`, the ribbon. This was kept on purpose.
+- Both kept items come from the packaging concept and are the approved design. They are not reflex defaults, so they were not changed to satisfy a score.
+
+**Assessment A (design review).**
+
+- **Verdict:** specific. The design could not be lifted onto another salon unchanged.
+- **Nielsen scores:** 3, 3, 4, 2, 3, 3, 3, 3, n/a and 2.
+
+**Fixed in this pass** (findings from both assessments and from the audit):
+
+| Finding                                                                                                      | Fix                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| The phone action bar showed through the lightbox backdrop, behind the prev/next buttons.                     | It slides away while any dialog is open.                                                                                      |
+| At 360–414 px the third shelf showed no peek of its next photo, so nothing suggested more photos were there. | Phone shelf widths now follow the viewport, and every shelf shows a 22–133 px sliver. The swipe hint moved above the shelves. |
+| Mixed informal and formal address (F4).                                                                      | "Nazovite" and "Dogovorite termin na WhatsAppu" everywhere.                                                                   |
+| The WhatsApp prefill had "Želio/željela" (F8).                                                               | It now reads "Pozdrav Melinda! Molim termin za njegu ljubimca." It is gender-neutral and still needs owner approval.          |
+| Screen readers heard nothing when the photo changed, and gallery button names repeated themselves (F9).      | The lightbox caption is `aria-live="polite"`. Each photo button has one name: the alt text plus "povećaj fotografiju".        |
+| The reviews block was a `div` with `aria-labelledby` but no role.                                            | It is now a labelled `section`.                                                                                               |
+| The About heading was hard-coded while `copy.ts` held a different, unused title (F14).                       | It renders from `copy.ts`.                                                                                                    |
+
+**Kept on purpose, and why**
+
+- **F1:** reorder the page so Melinda and the gallery come first.
+- **F2:** merge booking into contact.
+- **F5:** shrink Bellissime on phones.
+- The page order and sections are the journey the brief prescribed and the approved design. They are worth revisiting only after real visitor feedback.
+- **F3:** a two-up wrapping gallery on phones. The sideways shelves are part of the approved counter idea, and the peek and hint fix makes them discoverable.
+- **Smaller suggestions, not genuine defects:**
+  - F6: digits on the call button;
+  - F7: Hugo and Cherry are both red poodles;
+  - F10: review-caption wording;
+  - F11: the price note looks like a pill;
+  - F12: certificate thumbnails can't be enlarged;
+  - F13: footer padding.
+
+  Each can be done in under an hour if wanted.
+
+- **Open owner questions the critique raised.** These are not invented on the page:
+  - what a first visit is like;
+  - whether the owner can stay;
+  - opening hours;
+  - the street address.
+- Questions skipped: you asked for no unnecessary questions.
+
+### 12.3 21st.dev
+
+**Status: blocked by a configuration problem you need to fix. The code needs no change.**
+
+- **The credential is valid.** `GET https://21st.dev/api/v1/component-workspaces` returns **200** with the injected credential.
+- **Catalog search reads a different header.**
+  - The environment's network secret for `21st.dev` is injected as `Authorization: Bearer …`.
+  - Catalog search (`POST /api/search-mcp`, used by `21st search` and the `21st-cli-use` skill) reads only `x-api-key`.
+  - It answers **401 "API key is required"**.
+  - With a placeholder key, the CLI reports "Not logged in" or "search failed (HTTP 401)".
+- **Fix (yours, in environment settings):** add a network secret for host `21st.dev` with header **`x-api-key`**.
+  - Its value is your `21st_sk_…` key from 21st.dev/settings/api-keys.
+  - Keep the existing `Authorization` secret too.
+  - Never paste the key into chat or into the repo.
+- **What it would be used for:** 21st components are React. The site stays Astro with no React. Nothing is needed from the library for launch. At most, patterns could be compared against the hand-built lightbox and shelf scroller.
+
+### 12.4 GitHub Pages deployment
+
+**Evidence from the GitHub API:**
+
+- The default branch is `claude/tender-ride-8vjyts`.
+- Neither `main` nor this branch has branch protection.
+- **Pages settings and the `github-pages` environment settings could not be read.** The session's proxy refuses those API paths with 403.
+- **Deploy run history:**
+  - 3 Dec, `push` on `main` @ `5153f0b`: **failure**. The deploy job was rejected with: _Branch "main" is not allowed to deploy to github-pages due to environment protection rules._
+  - 3 Dec, `workflow_dispatch` on `claude/tender-ride-8vjyts` @ `5153f0b`: **success**, deployed to https://rjovicic.github.io/BellaGrooming/.
+
+**Conclusion (verified, not assumed):**
+
+- The `github-pages` environment accepts deployments from `claude/tender-ride-8vjyts`, which is the default branch. It rejects `main`.
+- So `workflow_dispatch` from this branch works.
+- A push to `main` triggers the workflow but always fails at the deploy job, until `github-pages` → Deployment branches allows `main`.
+- Nothing deploys automatically from this branch, because the workflow's `push` trigger is `main` only.
+
+**Safest launch procedure** (not executed):
+
+1. Confirm every row in `docs/OWNER-CHECKLIST.md` that is a deploy blocker has Melinda's written OK, or apply the "if she says no" switch for that row.
+2. Note the commit to ship (`git log -1 origin/claude/tender-ride-8vjyts`). Check that CI is green on exactly that SHA.
+3. Note the rollback point. The live site is `5153f0b`; tag it if you like: `git tag live-2026-12-03 5153f0b`.
+4. Run Actions → **Deploy to GitHub Pages** → Run workflow, with **Use workflow from: `claude/tender-ride-8vjyts`**. From a terminal: `gh api -X POST repos/rJovicic/BellaGrooming/actions/workflows/deploy.yml/dispatches -f ref=claude/tender-ride-8vjyts`.
+5. Watch both jobs go green, then open https://rjovicic.github.io/BellaGrooming/. Hard-refresh, because Pages caches for about 10 minutes.
+6. Smoke test on a phone:
+   - the hero, the shelves and the lightbox;
+   - the WhatsApp and call buttons;
+   - the link preview (OG image) in WhatsApp.
+7. **Rollback:** a workflow dispatch builds the branch tip, so to roll back, push a revert commit to the branch and dispatch again.
+   - The other option is to dispatch from a branch created at `5153f0b`. That branch must first be allowed in the environment's deployment branches.
+
+**Optional later step:** make `main` the production branch. Allow it in `github-pages` and fast-forward it to the approved commit. Until then, never push to `main`, because its deploy run always fails.
+
+### 12.5 QA and Lighthouse (after the fixes)
+
+- `npm run check`: 0 errors, 0 warnings; Prettier clean.
+- `npm run qa`: **49/49** on the `/BellaGrooming/` build and **49/49** on the root build. It covers:
+  - axe at 1440 and 390;
+  - links and SEO;
+  - the menu, lightbox, action bar, skip link and focus rings;
+  - reduced motion and no-JS.
+- Asset references: 293 local, 0 missing.
+- **Lighthouse** (local preview, 3 runs each):
+
+  |                   | Performance | A11y | Best practices | SEO | LCP   | Weight |
+  | ----------------- | ----------- | ---- | -------------- | --- | ----- | ------ |
+  | Mobile, median    | 99          | 100  | 100            | 100 | 2.1 s | 242 KB |
+  | Desktop, all runs | 100         | 100  | 100            | 100 | 0.5 s | 347 KB |
+
+- **Manual audit at 360, 390, 414, 768, 1440 and 1920:**
+  - colour rhythm; Croatian diacritics in Young Serif at every size; Cherry's crop;
+  - shelf peek; the menu and lightbox;
+  - the `tel:`, `wa.me`, `mailto:`, Instagram and Facebook links;
+  - title, description, canonical, OG image, JSON-LD and `lang="hr"`.
+  - No further defects were found.
+
+### 12.6 Remaining owner approvals
+
+**None is confirmed.** Every row in `docs/OWNER-CHECKLIST.md` is marked _Unconfirmed_.
+
+Deploy blockers:
+
+- consent for the photos and names (16 dogs);
+- her portrait, name and certificates;
+- Grom, Loki and Mica;
+- the reviews' source and the authors' consent;
+- the AURI credit;
+- all written copy, including the new button wording and the WhatsApp prefill.
+
+### 12.7 Branch and commit
+
+- **Branch:** `claude/tender-ride-8vjyts`. Nothing merged, no PR, `main` untouched at `5153f0b`.
+- **Code:** the last code commit of this pass is the one titled "Pre-launch: critique fixes…". This documentation is committed on top of it. Verify the exact SHA with `git log -2 --oneline origin/claude/tender-ride-8vjyts`.
+
+### 12.8 Exact steps before launch
+
+1. **You:** add the `x-api-key` secret for 21st.dev, only if you want 21st later. It is not needed for launch.
+2. **You:** send Melinda the Croatian letter in `docs/OWNER-CHECKLIST.md`. Record each answer and where it is kept.
+3. **Apply her answers:** use each row's switch, or replace the text. Then run `npm run check && npm run build && npm run qa`.
+4. **You:** review the final page on a real phone (`npm run preview -- --host`).
+5. **You:** approve the deploy explicitly, then follow 12.4.

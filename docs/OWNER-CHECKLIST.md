@@ -40,6 +40,7 @@ As of the pre-launch preparation (7 Dec 2026), **no item below has been confirme
 | Gallery, services and contact headings and leads; the four service descriptions; booking steps                                                                          | 16   | Unconfirmed |
 | Bellissime cards (who / role, all taken from her text)                                                                                                                  | 16   | Unconfirmed |
 | Footer line "Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom."                                                                             | 16   | Unconfirmed |
+| Buttons and the prefilled WhatsApp message "Pozdrav Melinda! Molim termin za njegu ljubimca."                                                                           | 16   | Unconfirmed |
 | Small captions and hints: "Cherry, nakon njege", "Kiki, nakon šišanja", "Melinda Ademi, osnivačica salona Bella", "Povucite policu za još gostiju", "Što kažu vlasnici" | 16   | Unconfirmed |
 
 ### Nice to have: not blocking (all unconfirmed)
@@ -104,6 +105,7 @@ Pozdrav Melinda! Web je gotov i spreman. Prije objave trebamo samo nekoliko potv
     - **Kontakt:** „Javite se Melindi. Termin dogovaramo pozivom ili porukom. Recite nam ime i pasminu ljubimca, a mi ćemo predložiti termin.“
     - **Kartice Bellissima:** Grom – sibirski haski, glavni zaštitar i najveća maza; Loki – spašeni mačak, Head of Chaos & Charm; Mica – spašena maca, šefica nježnosti (sve iz vašeg teksta).
     - **Podnožje:** „Salon za njegu ljubimaca u Poreču. Termini se dogovaraju pozivom ili porukom.“
+    - **Gumbi:** „Dogovorite termin na WhatsAppu“, „Nazovite“ i unaprijed upisana WhatsApp poruka „Pozdrav Melinda! Molim termin za njegu ljubimca.“
     - **Kratki natpisi:** „Cherry, nakon njege“, „Kiki, nakon šišanja“, „Melinda Ademi, osnivačica salona Bella“, „Što kažu vlasnici“ i na mobitelu „Povucite policu za još gostiju“.
 
 ## Ostalo
