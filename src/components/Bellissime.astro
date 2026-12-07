@@ -11,10 +11,10 @@ import { bellissime } from "../content/copy";
 
 <section id="bellissime" class="section ground-paper bellissime" aria-labelledby="bellissime-title">
   <div class="wrap">
-    <h2 id="bellissime-title" class="t-h2 b-title">
+    <h2 id="bellissime-title" class="t-h2 b-title" data-reveal="mask">
       {bellissime.title}
     </h2>
-    <ul class="family" role="list">
+    <ul class="family" role="list" data-reveal="set" data-reveal-step="120" style="--dy:28px">
       {bellissime.pets.map((p, i) => (
         <li class={`pet pet-${i + 1}`}>
           <span class="photo pet-photo">

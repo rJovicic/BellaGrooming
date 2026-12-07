@@ -10,10 +10,10 @@ import { serviceList } from "../content/copy";
 <section id="usluge" class="section ground-pist services" aria-labelledby="usluge-title">
   <div class="wrap svc-grid">
     <div class="svc-copy">
-      <h2 id="usluge-title" class="t-h2">
+      <h2 id="usluge-title" class="t-h2" data-reveal="mask">
         Mali izbor, napravljen s pažnjom
       </h2>
-      <ul class="menu-list" role="list">
+      <ul class="menu-list ruled" role="list" data-reveal="draw" data-reveal-step="100">
         {serviceList.map((s) => (
           <li>
             <h3 class="svc-name">{s.name}</h3>
@@ -24,7 +24,7 @@ import { serviceList } from "../content/copy";
       <p class="price-note">Cijenu i termin dogovaramo pozivom ili porukom.</p>
     </div>
     <figure class="svc-photo">
-      <div class="photo">
+      <div class="photo" data-reveal="unwrap">
         <Picture
           src={services.tall.src}
           alt={services.tall.alt}
@@ -53,7 +53,6 @@ import { serviceList } from "../content/copy";
     display: grid;
     gap: 4px;
     padding-block: 20px;
-    border-top: 1px solid var(--color-line);
   }
   .menu-list li:last-child {
     border-bottom: 1px solid var(--color-line);

@@ -16,6 +16,13 @@ const large = await Promise.all(
   gallery.map((p) => getImage({ src: p.src, format: "webp", width: 1100, quality: 78 })),
 );
 
+// Each viewer picture is sized from its own ratio (width / height), so its box is right before the file loads.
+// A 1x1 transparent GIF stands in for the viewer's two neighbour slides until it opens, so no <img> is ever source-less.
+const blank = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const ratios = large.map((l) =>
+  (Number(l.attributes.width) / Number(l.attributes.height)).toFixed(4),
+);
+
 /** Per photo: [share of the shelf's width, frame aspect (w/h), focus]. Heights follow from the two. */
 const frames: [number, number, string][] = [
   [1.7, 0.78, "50% 10%"], // Hugo: the large portrait
@@ -42,7 +49,7 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
 <section id="galerija" class="section ground-paper-2 guests" aria-labelledby="galerija-title">
   <div class="wrap">
     <div class="guests-head">
-      <h2 id="galerija-title" class="t-h2">
+      <h2 id="galerija-title" class="t-h2" data-reveal="mask">
         {copy.title}
       </h2>
       <p class="soft guests-lead">
@@ -59,7 +66,14 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
     </p>
     <div class="counter" data-gallery>
       {shelves.map((shelf, s) => (
-        <ul class="shelf" role="list" aria-label={shelfNames[s]}>
+        <ul
+          class="shelf"
+          role="list"
+          aria-label={shelfNames[s]}
+          data-reveal="set"
+          data-reveal-step="70"
+          style="--dy:28px"
+        >
           {shelf.map((i) => {
             const p = gallery[i]!;
             const [grow, ratio, focus] = frames[i]!;
@@ -72,6 +86,8 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
                   data-full={large[i]!.src}
                   data-alt={p.alt}
                   data-name={p.name}
+                  data-ratio={ratios[i]}
+                  aria-haspopup="dialog"
                   aria-label={`${p.alt}: povećaj fotografiju`}
                 >
                   <span class="photo guest-photo">
@@ -96,20 +112,50 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
 </section>
 
 <dialog class="lightbox" aria-label="Naši mali gosti" data-lightbox>
-  <figure class="lb-figure">
-    <img
-      src={large[0]!.src}
-      alt={gallery[0]!.alt}
-      class="lb-img"
-      loading="lazy"
-      decoding="async"
-      data-lb-img
-    />
-    <figcaption class="lb-caption" aria-live="polite">
-      <span class="lb-name" data-lb-name></span>
-      <span class="lb-count" data-lb-count></span>
-    </figcaption>
-  </figure>
+  <div class="lb-bg" data-lb-bg></div>
+  <div class="lb-stage" data-lb-stage>
+    <div class="lb-track" data-lb-track>
+      <div class="lb-slide" aria-hidden="true">
+        <img
+          class="lb-img"
+          src={blank}
+          alt=""
+          width="1100"
+          height="1467"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+      <div class="lb-slide">
+        <img
+          src={large[0]!.src}
+          alt={gallery[0]!.alt}
+          class="lb-img"
+          width="1100"
+          height="1467"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          data-lb-img
+        />
+      </div>
+      <div class="lb-slide" aria-hidden="true">
+        <img
+          class="lb-img"
+          src={blank}
+          alt=""
+          width="1100"
+          height="1467"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+    </div>
+  </div>
+  <p class="lb-caption" aria-live="polite">
+    <span class="lb-name" data-lb-name></span>
+    <span class="lb-count" data-lb-count></span>
+  </p>
   <button type="button" class="lb-btn lb-close" data-lb-close>
     <span class="sr-only">Zatvori</span>
     <Icon name="close" size={26} />
@@ -225,7 +271,21 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
     }
   }
 
-  /* ------------------------------------------------------------ lightbox */
+  /* The tile whose picture is on show in the viewer is hidden, so the picture can fly out of (and back into) it. */
+  .guest[data-lb-hide] .guest-photo {
+    visibility: hidden;
+  }
+  /* On a touch screen a tap is answered at once: the tile gives a little under the finger. */
+  .guest-photo {
+    transition: transform 120ms ease;
+  }
+  @media (hover: none) {
+    .guest:active .guest-photo {
+      transform: scale(0.98);
+    }
+  }
+
+  /* ------------------------------------------------------------ lightbox (behaviour: src/scripts/lightbox.ts) */
   .lightbox {
     width: 100vw;
     height: 100dvh;
@@ -234,34 +294,68 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
     margin: 0;
     padding: 0;
     border: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
     background: transparent;
     color: var(--color-cream);
+    --lb-bottom: 150px; /* room under the picture: name and counter, then the two arrows */
   }
   .lightbox[open] {
-    display: grid;
-    place-items: center;
+    display: block;
   }
   .lightbox::backdrop {
+    background: transparent; /* the dark ground is .lb-bg, which can fade with the drag */
+  }
+  .lb-bg {
+    position: absolute;
+    inset: 0;
     background: rgb(43 25 23 / 0.94);
   }
-  .lb-figure {
-    margin: 0;
-    display: grid;
-    justify-items: center;
-    gap: 14px;
-    padding: 64px 16px 24px;
+  /* The ground and the track take every gesture; pinch-zoom stays with the browser. */
+  .lb-stage {
+    position: absolute;
+    inset: 0;
+    touch-action: pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
   }
+  .lb-track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -100%;
+    width: 300%;
+    display: flex;
+  }
+  .lb-slide {
+    flex: 0 0 calc(100% / 3);
+    display: grid;
+    place-items: center;
+    padding: 60px 16px var(--lb-bottom);
+  }
+  /* The box is sized by the photograph's own ratio (--r, set per picture), so it is right before the file arrives. */
   .lb-img {
-    max-width: min(92vw, 820px);
-    max-height: calc(100dvh - 170px);
+    --room: calc(100dvh - 60px - var(--lb-bottom));
+    height: min(var(--room), calc(92vw / var(--r, 0.75)));
     width: auto;
-    height: auto;
+    max-width: none;
+    aspect-ratio: var(--r, 0.75);
+    object-fit: cover;
     border-radius: var(--radius);
+    background: var(--color-paper-2);
+    -webkit-user-drag: none;
   }
   .lb-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--lb-bottom) - 66px);
     display: flex;
+    justify-content: center;
     gap: 16px;
     align-items: baseline;
+    margin: 0;
+    pointer-events: none;
   }
   .lb-name {
     font-family: var(--font-display);
@@ -282,10 +376,18 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
     background: rgb(248 233 226 / 0.12);
     color: var(--color-cream);
     cursor: pointer;
-    transition: background-color 200ms ease;
+    transition:
+      background-color 200ms ease,
+      transform 120ms ease;
   }
-  .lb-btn:hover {
-    background: rgb(248 233 226 / 0.24);
+  @media (hover: hover) {
+    .lb-btn:hover {
+      background: rgb(248 233 226 / 0.24);
+    }
+  }
+  .lb-btn:active {
+    background: rgb(248 233 226 / 0.3);
+    transform: scale(0.92);
   }
   .lb-btn:focus-visible {
     outline: 2px solid var(--color-cream);
@@ -306,11 +408,14 @@ const shelfNames = ["Prva polica", "Druga polica", "Treća polica"];
     right: calc(50% - 64px);
   }
   @media (min-width: 760px) {
+    .lightbox {
+      --lb-bottom: 110px;
+    }
     .lb-prev,
     .lb-next {
       top: 50%;
       bottom: auto;
-      transform: translateY(-50%);
+      margin-top: -26px;
     }
     .lb-prev {
       left: 28px;

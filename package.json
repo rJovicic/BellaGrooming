@@ -20,7 +20,6 @@
     "@fontsource-variable/rethink-sans": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1",
     "astro": "^7.4.14",
-    "motion": "^14.14.0",
     "sharp": "^0.35.6"
   },
   "devDependencies": {

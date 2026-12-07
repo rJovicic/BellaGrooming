@@ -12,7 +12,7 @@ import { reviewsEnabled, featured, reviews } from "../content/reviews";
 <section id="njega" class="section ground-paper experience" aria-labelledby="njega-title">
   <div class="wrap exp-grid">
     <figure class="exp-photo">
-      <div class="photo">
+      <div class="photo" data-reveal="unwrap">
         <Picture
           src={benito.src}
           alt={benito.alt}
@@ -23,11 +23,11 @@ import { reviewsEnabled, featured, reviews } from "../content/reviews";
       </div>
     </figure>
     <div class="exp-copy">
-      <h2 id="njega-title" class="t-h2">
+      <h2 id="njega-title" class="t-h2" data-reveal="mask">
         {copy.title}
       </h2>
       <p class="t-lead soft exp-lead">{copy.lead}</p>
-      <ul class="points" role="list">
+      <ul class="points ruled" role="list" data-reveal="draw" data-reveal-step="100">
         {copy.points.map((p) => (
           <li>
             <h3 class="point-title">{p.title}</h3>
@@ -40,10 +40,10 @@ import { reviewsEnabled, featured, reviews } from "../content/reviews";
 
   {reviewsEnabled && (
     <section class="wrap reviews" aria-labelledby="recenzije-title">
-      <h2 id="recenzije-title" class="t-h3 reviews-title">
+      <h2 id="recenzije-title" class="t-h3 reviews-title" data-reveal="mask">
         {copy.reviewsTitle}
       </h2>
-      <figure class="featured">
+      <figure class="featured" data-reveal="set">
         <div class="photo featured-photo">
           <Picture
             src={mila.src}
@@ -60,7 +60,7 @@ import { reviewsEnabled, featured, reviews } from "../content/reviews";
           <figcaption class="soft about">Vlasnica, {featured.about}</figcaption>
         </div>
       </figure>
-      <ul class="quotes" role="list">
+      <ul class="quotes" role="list" data-reveal="set" data-reveal-step="90">
         {reviews.map((r) => (
           <li>
             <blockquote>
@@ -102,7 +102,6 @@ import { reviewsEnabled, featured, reviews } from "../content/reviews";
   }
   .points li {
     padding-top: 20px;
-    border-top: 1px solid var(--color-line);
   }
   .point-title {
     font-size: 1.375rem;

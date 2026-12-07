@@ -23,7 +23,7 @@ const place = business.street
 >
   <div class="wrap contact-grid">
     <div class="contact-main">
-      <h2 id="kontakt-title" class="t-h2">
+      <h2 id="kontakt-title" class="t-h2" data-reveal="mask">
         Javite se Melindi
       </h2>
       <p class="t-lead soft contact-lead">
@@ -102,8 +102,10 @@ const place = business.street
     transition: background-size 400ms var(--ease-out-soft);
     font-variant-numeric: lining-nums;
   }
-  .phone:hover {
-    background-size: 100% 2px;
+  @media (hover: hover) {
+    .phone:hover {
+      background-size: 100% 2px;
+    }
   }
   .contact-actions {
     margin-top: 28px;
@@ -131,8 +133,10 @@ const place = business.street
     overflow-wrap: anywhere;
     transition: color 200ms ease;
   }
-  .channels a:hover {
-    color: var(--color-rasp-light);
+  @media (hover: hover) {
+    .channels a:hover {
+      color: var(--color-rasp-light);
+    }
   }
   .signature {
     width: clamp(160px, 22vw, 260px);

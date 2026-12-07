@@ -1,6 +1,8 @@
 # 12. Advanced UI/UX, interaction & motion design audit
 
-_Bella Grooming, 7 Dec 2026, audit of the live build `19d51ac`. **Document only. Nothing has been implemented.**_
+_Bella Grooming, 7 Dec 2026, audit of the live build `19d51ac`. **The audit itself changed no code.**_
+
+> **Status (7 Dec 2026):** phase **P1** of section 12 is implemented, see `HANDOFF-REDESIGN.md` section 14 for what was built, the measurements and the deviations from this document (CSS plus the Web Animations API instead of `motion/mini`; `clip-path` for photo reveals). **P2 and P3 are not implemented** and wait for approval.
 
 ## 0. Summary
 

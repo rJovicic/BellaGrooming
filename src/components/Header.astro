@@ -152,9 +152,13 @@ const nav = [
     transform-origin: left;
     transition: transform 300ms var(--ease-out-soft);
   }
-  .nav-link:hover::after,
   .nav-link[aria-current="true"]::after {
     transform: scaleX(1);
+  }
+  @media (hover: hover) {
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
   }
   .bar-end {
     display: flex;
@@ -175,8 +179,13 @@ const nav = [
     text-decoration: none;
     transition: background-color 200ms ease;
   }
-  .tel:hover {
-    background: rgb(248 233 226 / 0.1);
+  @media (hover: hover) {
+    .tel:hover {
+      background: rgb(248 233 226 / 0.1);
+    }
+  }
+  .tel:active {
+    background: rgb(248 233 226 / 0.16);
   }
   .menu-btn {
     display: inline-flex;
@@ -235,7 +244,7 @@ const nav = [
     display: flex;
   }
   .menu::backdrop {
-    background: var(--color-choc);
+    background: transparent; /* the dialog's own chocolate opens and closes as a circle (src/scripts/menu.ts) */
   }
   .menu-top {
     display: flex;
@@ -274,12 +283,43 @@ const nav = [
   .menu-link {
     display: flex;
     align-items: center;
+    gap: 14px;
     min-height: 64px;
     font-family: var(--font-display);
     font-size: 2.5rem;
     line-height: 1.1;
     color: var(--color-cream);
     text-decoration: none;
+    transition: color 200ms ease;
+  }
+  /* The section you are in: raspberry-light and a dot, so the cue is not colour alone. */
+  .menu-link[aria-current="true"] {
+    color: var(--color-rasp-light);
+  }
+  .menu-link[aria-current="true"]::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .menu-link:active {
+    color: var(--color-blush);
+  }
+  .menu-link:focus-visible,
+  .menu-close:focus-visible,
+  .menu-phone:focus-visible {
+    outline: 2px solid var(--color-cream);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+  .menu-close {
+    transition:
+      background-color 200ms ease,
+      transform 120ms ease;
+  }
+  .menu-close:active {
+    transform: scale(0.92);
   }
   .menu-contact {
     display: grid;

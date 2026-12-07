@@ -5,7 +5,7 @@ The website of Bella, a pet grooming salon in Poreč run by Melinda Ademi. It is
 Built by AURI DIGITAL.
 
 - **Live (once Pages is enabled):** https://rjovicic.github.io/BellaGrooming/
-- **Stack:** Astro 7 (static output), TypeScript (strict), Tailwind CSS v4, Motion (vanilla API), `astro:assets` (AVIF/WebP), self-hosted fonts (Young Serif, Rethink Sans).
+- **Stack:** Astro 7 (static output), TypeScript (strict), Tailwind CSS v4, `astro:assets` (AVIF/WebP), self-hosted fonts (Young Serif, Rethink Sans). Motion is CSS plus the Web Animations API (about 4 KB of script, no animation library).
 - **Design:** "Bella — mali modni magazin za pse", a fashion-editorial direction. See [docs/HANDOFF-REDESIGN.md](docs/HANDOFF-REDESIGN.md) for the art direction and its decisions.
 - **No backend, no forms, no cookies, no third-party requests at runtime.** Contact is by phone, WhatsApp, e-mail and social links.
 

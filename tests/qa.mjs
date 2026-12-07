@@ -168,6 +168,13 @@ ok(
     (await pg.getAttribute("[data-menu-open]", "aria-expanded")) === "true",
   );
   await pg.keyboard.press("Escape");
+  ok(
+    "menu stays open while it animates out",
+    await pg.evaluate(() => document.querySelector("[data-menu]").open),
+  );
+  await pg
+    .waitForFunction(() => !document.querySelector("[data-menu]").open, null, { timeout: 2000 })
+    .catch(() => {});
   ok("Esc closes menu", !(await pg.evaluate(() => document.querySelector("[data-menu]").open)));
   await pg.click("[data-menu-open]");
   await pg.waitForTimeout(300);
@@ -212,7 +219,7 @@ ok(
   );
   const n1 = await pg.textContent("[data-lb-name]");
   await pg.keyboard.press("ArrowRight");
-  await pg.waitForTimeout(300);
+  await pg.waitForTimeout(100);
   const n2 = await pg.textContent("[data-lb-name]");
   ok("ArrowRight shows next", n1 !== n2, `${n1} → ${n2}`);
   await pg.keyboard.press("ArrowLeft");
@@ -237,7 +244,10 @@ ok(
     JSON.stringify(shown),
   );
   await pg.keyboard.press("Escape");
-  await pg.waitForTimeout(200);
+  await pg
+    .waitForFunction(() => !document.querySelector("[data-lightbox]").open, null, { timeout: 2000 })
+    .catch(() => {});
+  await pg.waitForTimeout(50);
   ok(
     "Esc closes, focus returns to opener",
     await pg.evaluate(
@@ -414,6 +424,339 @@ for (const vp of [
     "shelf guests step in and stay visible",
     op.every((o) => o === "1"),
     op.join(","),
+  );
+  await pg.close();
+}
+
+// 9. P1 motion: hero, hover on touch, reveals, menu, lightbox (keys, touch, preload, scroll lock), live reduced motion
+{
+  const heroCtx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const hp = await heroCtx.newPage();
+  await hp.goto(URL0, { waitUntil: "domcontentloaded" });
+  const hero = await hp.evaluate(() => {
+    const photo = document.querySelector("[data-enter-photo]");
+    const img = photo.querySelector("img");
+    const fades = photo
+      .getAnimations({ subtree: true })
+      .some((a) => a.effect.getKeyframes().some((k) => "opacity" in k && k.opacity !== "1"));
+    return {
+      op: getComputedStyle(img).opacity,
+      figure: getComputedStyle(photo).opacity,
+      fades,
+      cls: document.documentElement.className,
+    };
+  });
+  ok(
+    "hero photo is visible from the first frame (no opacity animation, no hiding class)",
+    hero.op === "1" && hero.figure === "1" && !hero.fades && !hero.cls.includes("m-enter"),
+    JSON.stringify(hero),
+  );
+  await heroCtx.close();
+}
+{
+  // reveals: armed below the fold only, released on scroll, no layout shift, nothing left behind
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const pg = await ctx.newPage();
+  await pg.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((l) => {
+      for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  await pg.goto(URL0);
+  await pg.waitForTimeout(600);
+  const armed = await pg.evaluate(() => {
+    const els = [...document.querySelectorAll("[data-r]")];
+    return {
+      n: els.length,
+      onScreen: els.filter((e) => e.getBoundingClientRect().top < innerHeight).length,
+      verbs: [...new Set(els.map((e) => e.dataset.rv))].sort().join(","),
+    };
+  });
+  ok(
+    "reveals are armed below the first screen only, with all four verbs",
+    armed.n > 10 && armed.onScreen === 0 && armed.verbs === "draw,mask,set,unwrap",
+    JSON.stringify(armed),
+  );
+  const heads = await pg.$$eval("[data-reveal=mask]", (h) => h.map((e) => e.textContent.trim()));
+  await pg.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 260) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+  });
+  await pg.waitForTimeout(2600);
+  const after = await pg.evaluate(() => ({
+    left: document.querySelectorAll("[data-r],[data-rv]").length,
+    cls: window.__cls,
+    heads: [...document.querySelectorAll("[data-reveal=mask]")].map((e) => e.textContent.trim()),
+    h2: document.querySelectorAll("h2 .mask-in").length,
+  }));
+  ok(
+    "reveals leave no markers behind, headings keep their text, layout shift 0",
+    after.left === 0 && after.cls < 0.001 && JSON.stringify(after.heads) === JSON.stringify(heads),
+    JSON.stringify({ left: after.left, cls: after.cls }),
+  );
+  await ctx.close();
+}
+{
+  // touch: no stuck hover, tap opens the viewer, swipe follows the finger, flick changes, swipe down closes
+  const ctx = await b.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    deviceScaleFactor: 2,
+  });
+  const pg = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(pg);
+  const asked = [];
+  pg.on("request", (r) => asked.push(r.url()));
+  await pg.goto(URL0);
+  await pg.waitForTimeout(500);
+  const noHover = await pg.evaluate(() => matchMedia("(hover: none)").matches);
+  const swipe = async (x0, y0, x1, y1, steps = 8, hold = 0) => {
+    const pt = (x, y) => [{ x, y, id: 1 }];
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: pt(x0, y0) });
+    for (let i = 1; i <= steps; i++) {
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: pt(x0 + ((x1 - x0) * i) / steps, y0 + ((y1 - y0) * i) / steps),
+      });
+      await pg.waitForTimeout(12);
+    }
+    if (hold) await pg.waitForTimeout(hold);
+    return {
+      end: () => cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }),
+    };
+  };
+  const count = () => pg.textContent("[data-lb-count]");
+  const isOpen = () => pg.evaluate(() => document.querySelector("[data-lightbox]").open);
+
+  const tile = pg.locator("[data-gallery] [data-index]").nth(1);
+  await tile.scrollIntoViewIfNeeded();
+  await pg.waitForTimeout(900);
+  await tile.tap();
+  await pg.waitForTimeout(150);
+  ok("tap opens the viewer", await isOpen());
+  const flying = await pg.evaluate(
+    () => document.querySelector("[data-lightbox]").getAnimations({ subtree: true }).length,
+  );
+  ok(
+    "viewer opens with an animation (photo flies from its tile)",
+    flying >= 2,
+    `${flying} running`,
+  );
+  await pg.waitForTimeout(700);
+  const lock = await pg.evaluate(() => getComputedStyle(document.documentElement).overflow);
+  ok("page scroll is locked while the viewer is open", lock === "hidden", lock);
+  const nb = await pg.evaluate(() =>
+    [...document.querySelectorAll(".lb-slide img")].map((i) => ({
+      src: !!i.getAttribute("src"),
+      done: i.complete && i.naturalWidth > 0,
+    })),
+  );
+  const empty = await pg.evaluate(
+    () => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
+  );
+  ok("no image on the page is empty or broken (viewer slides included)", empty === 0, `${empty}`);
+  ok(
+    "previous and next photos are preloaded and decoded",
+    nb.every((x) => x.src && x.done),
+    JSON.stringify(nb),
+  );
+  const fulls = await pg.$$eval("[data-gallery] [data-index]", (b) => b.map((x) => x.dataset.full));
+  ok(
+    "their files were requested",
+    [0, 1, 2].every((i) => asked.some((u) => u.endsWith(fulls[i].split("/").pop()))),
+  );
+  // the finger moves the picture
+  await swipe(300, 420, 150, 425, 6, 120);
+  const during = await pg.evaluate(
+    () => getComputedStyle(document.querySelector("[data-lb-track]")).transform,
+  );
+  const tx = Number(during.match(/matrix\(([^)]+)\)/)?.[1].split(",")[4] ?? 0);
+  ok("picture follows the finger while dragging", tx < -100 && tx > -200, `translateX ${tx}`);
+  await (await swipe(150, 425, 150, 425, 1)).end();
+  await pg.waitForTimeout(600);
+  ok(
+    "a drag past a fifth of the width moves to the next photo",
+    (await count()).startsWith("3 /"),
+    await count(),
+  );
+  // a short flick counts as well, to the other side
+  const f = await swipe(120, 400, 200, 402, 3);
+  await f.end();
+  await pg.waitForTimeout(600);
+  ok("a quick flick goes back", (await count()).startsWith("2 /"), await count());
+  // a small slow drag springs back
+  const small = await swipe(200, 400, 230, 402, 4, 300);
+  await small.end();
+  await pg.waitForTimeout(500);
+  ok(
+    "a small drag springs back",
+    (await count()).startsWith("2 /") && (await isOpen()),
+    await count(),
+  );
+  // swipe down closes
+  const down = await swipe(195, 300, 195, 620, 8, 60);
+  await down.end();
+  await pg.waitForTimeout(150);
+  ok("swipe down: still animating out", await isOpen());
+  await pg.waitForTimeout(700);
+  ok("swipe down closes the viewer", !(await isOpen()));
+  const after = await pg.evaluate(() => ({
+    hidden: document.querySelectorAll("[data-lb-hide]").length,
+    focus: document.activeElement?.matches("[data-gallery] [data-index]"),
+    overflow: getComputedStyle(document.documentElement).overflow,
+    zoom: getComputedStyle(document.querySelector("[data-gallery] .guest-photo img")).transform,
+    tracks: document.querySelector("[data-lb-track]").style.transform,
+  }));
+  ok(
+    "after closing: tile shown again, focus on a tile, scroll unlocked, nothing left transformed",
+    after.hidden === 0 && after.focus && after.overflow !== "hidden" && after.tracks === "",
+    JSON.stringify(after),
+  );
+  ok(
+    "touch: no stuck zoom on the tapped tile",
+    !noHover || after.zoom === "none",
+    `${after.zoom} (hover:none ${noHover})`,
+  );
+  // tap on the dark ground closes
+  await tile.tap();
+  await pg.waitForTimeout(900);
+  await pg.touchscreen.tap(195, 40);
+  await pg.waitForTimeout(900);
+  ok("tap on the ground closes the viewer", !(await isOpen()));
+  // scroll position survives a full open and close
+  const y0 = await pg.evaluate(() => scrollY);
+  await tile.tap();
+  await pg.waitForTimeout(900);
+  await pg.keyboard.press("Escape");
+  await pg.waitForTimeout(900);
+  const y1 = await pg.evaluate(() => scrollY);
+  ok(
+    "scroll position restored after the viewer",
+    Math.abs(y1 - y0) < 140,
+    `${Math.round(y0)} → ${Math.round(y1)}`,
+  );
+  await ctx.close();
+}
+{
+  // phone menu: animated both ways, locks the page, marks the current section, keyboard
+  const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+  await pg.goto(URL0);
+  await pg.waitForTimeout(500);
+  await pg.evaluate(() => document.querySelector("#o-meni").scrollIntoView());
+  await pg.waitForTimeout(500);
+  await pg.evaluate(() => scrollBy(0, -30)); // scrolling up brings the header (and the burger) back
+  await pg.waitForTimeout(700);
+  const y0 = await pg.evaluate(() => scrollY);
+  // a real mouse click: Playwright's own click would scroll the sticky burger "into view" and move the page
+  const burger = await pg.locator("[data-menu-open]").boundingBox();
+  await pg.mouse.click(burger.x + burger.width / 2, burger.y + burger.height / 2);
+  await pg.waitForTimeout(120);
+  const m = await pg.evaluate(() => {
+    const d = document.querySelector("[data-menu]");
+    return {
+      anims: d.getAnimations({ subtree: true }).length,
+      overflow: getComputedStyle(document.documentElement).overflow,
+      current: d.querySelector('[aria-current="true"]')?.getAttribute("href"),
+    };
+  });
+  ok(
+    "menu opens with an animation and locks the page",
+    m.anims >= 3 && m.overflow === "hidden",
+    JSON.stringify(m),
+  );
+  ok("menu marks the section you are in", m.current === "#o-meni", String(m.current));
+  await pg.waitForTimeout(900);
+  await pg.keyboard.press("Tab");
+  const focus = await pg.evaluate(() => document.activeElement.closest("dialog") !== null);
+  ok("focus stays inside the open menu", focus);
+  await pg.click("[data-menu-close]");
+  await pg.waitForTimeout(100);
+  ok(
+    "menu close is animated, not instant",
+    await pg.evaluate(() => document.querySelector("[data-menu]").open),
+  );
+  await pg.waitForTimeout(600);
+  const m2 = await pg.evaluate(() => ({
+    open: document.querySelector("[data-menu]").open,
+    expanded: document.querySelector("[data-menu-open]").getAttribute("aria-expanded"),
+    y: scrollY,
+    focus: document.activeElement?.matches("[data-menu-open]"),
+  }));
+  ok(
+    "menu closed: aria-expanded false, scroll kept, focus back on the burger",
+    !m2.open && m2.expanded === "false" && Math.abs(m2.y - y0) < 2 && m2.focus,
+    JSON.stringify({ ...m2, y0 }),
+  );
+  await pg.close();
+}
+{
+  // keyboard: arrows (even pressed quickly), Esc mid-animation, Home focus order
+  const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await pg.goto(URL0);
+  await pg.waitForTimeout(500);
+  await pg.locator("[data-gallery] [data-index]").first().focus();
+  await pg.keyboard.press("Enter");
+  await pg.waitForTimeout(700);
+  await pg.keyboard.press("ArrowRight");
+  await pg.keyboard.press("ArrowRight");
+  await pg.keyboard.press("ArrowRight");
+  await pg.waitForTimeout(700);
+  ok(
+    "three quick arrows move three photos, none lost",
+    (await pg.textContent("[data-lb-count]")).startsWith("4 /"),
+    await pg.textContent("[data-lb-count]"),
+  );
+  await pg.keyboard.press("Escape");
+  await pg.waitForTimeout(80);
+  await pg.keyboard.press("Escape"); // a second Esc finishes the exit at once
+  await pg.waitForTimeout(150);
+  ok(
+    "Esc during the exit finishes it",
+    await pg.evaluate(() => !document.querySelector("[data-lightbox]").open),
+  );
+  const prelit = await pg.evaluate(() => document.activeElement?.dataset.index);
+  ok("focus returns to the tile now showing (4th)", prelit === "3", String(prelit));
+  await pg.close();
+}
+{
+  // reduced motion read live: a page loaded with motion obeys the switch made while it is open
+  const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+  await pg.goto(URL0);
+  await pg.waitForTimeout(500);
+  await pg.click("[data-menu-open]");
+  await pg.waitForTimeout(100);
+  await pg.emulateMedia({ reducedMotion: "reduce" });
+  await pg.waitForTimeout(100);
+  const running = await pg.evaluate(
+    () => document.getAnimations().filter((a) => a.playState === "running").length,
+  );
+  ok(
+    "switching to reduced motion finishes running animations at once",
+    running === 0,
+    `${running} running`,
+  );
+  await pg.keyboard.press("Escape");
+  await pg.waitForTimeout(60);
+  ok(
+    "…and the menu then closes without animating",
+    await pg.evaluate(() => !document.querySelector("[data-menu]").open),
+  );
+  const shown = await pg.evaluate(() => {
+    const hidden = [...document.querySelectorAll("[data-r=armed]")].filter((e) => {
+      const target = e.matches("[data-rv=mask]") ? e.firstElementChild : e;
+      const cs = getComputedStyle(target);
+      return Number(cs.opacity) < 1 || cs.transform !== "none" || cs.clipPath !== "none";
+    });
+    return { armed: document.querySelectorAll("[data-r=armed]").length, hidden: hidden.length };
+  });
+  ok(
+    "…and everything armed below the fold shows at rest",
+    shown.armed > 0 && shown.hidden === 0,
+    JSON.stringify(shown),
   );
   await pg.close();
 }

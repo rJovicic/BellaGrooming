@@ -46,7 +46,7 @@ Nothing was copied: no layouts, assets or copy.
 - **UI UX Pro Max:**
   - Its design-system search for "pet grooming salon" proposed orange and blue with Varela Round / Nunito Sans. That is the generic pet template the brief rules out, so it was rejected.
   - Its checklist was used: contrast, touch targets, reduced motion, image optimisation and alt text.
-- **21st.dev:** **not used.** The connected credential is valid but is injected in the wrong header for catalog search (diagnosis in section 12.3), so no components were inspected. The patterns below (shelf gallery, lightbox, phone action bar) are hand-built in Astro and vanilla Motion, with no React added.
+- **21st.dev:** **not used.** The connected credential is valid but is injected in the wrong header for catalog search (diagnosis in section 12.3), so no components were inspected. The patterns below (shelf gallery, lightbox, phone action bar) are hand-built in Astro and vanilla TypeScript, with no React added.
 - **Motion:** the hero enters once on load. The dealt moment is the shelf moment (below). Hover and press feedback is CSS. Everything rests under reduced motion.
 
 ## 4. Three concepts, one chosen
@@ -101,9 +101,12 @@ A 14px striped seam under the hero: the striped paper of a boutique box. It is t
 
 ### Motion
 
-- **Hero:** the lines, lead and actions rise in turn, and the window settles in. Once, on load.
-- **The dealt moment:** the first time a gallery shelf comes into view, its guests step up onto the counter one by one. It is armed only while the shelf is below the fold, so nothing visible ever disappears.
-- Under reduced motion everything is at rest; a QA check confirms this.
+Since P1 (section 14) motion is CSS plus the Web Animations API, with no animation library.
+
+- **Hero:** the lines, lead and actions rise in turn and the window settles in, once, on load. It is pure CSS and the photo is never hidden.
+- **"The counter" (scroll arrivals):** headings rise out of their line, photos are uncovered from the bottom edge, cards and list items are set down in turn, and list rules are drawn. Each plays once, only for content below the first screen, so nothing visible ever disappears.
+- **The first dealt moment:** the gallery shelves fill up, as before, now through the same system.
+- Under reduced motion everything is at rest, and the setting is read live; QA checks confirm this.
 
 ## 6. The page (the brief's eight-part journey)
 
@@ -451,3 +454,72 @@ Deploy blockers:
 **Deployed (7 Dec 2026):** commit `19d51ac`, Actions run [`47901036412`](https://github.com/rJovicic/BellaGrooming/actions/runs/47901036412) (workflow_dispatch from `claude/tender-ride-8vjyts`, success). The live check at https://rjovicic.github.io/BellaGrooming/ shows the real content, `robots.txt` set to `Allow: /`, no `noindex` or preview banner, every asset returning 200, and 0 broken images at 390 and 1440.
 
 To redeploy later, run `gh api -X POST repos/rJovicic/BellaGrooming/actions/workflows/deploy.yml/dispatches -f ref=claude/tender-ride-8vjyts`, or use Actions → Deploy to GitHub Pages → Run workflow on that branch.
+
+## 14. P1: interaction defects and the motion foundation (7 Dec 2026)
+
+Implements phase **P1** of `docs/AUDIT-UX-MOTION.md` section 12, approved by the project owner. **P2 and P3 are not implemented** (animated hero arch, seal and ribbon; the raspberry quote stroke; polaroids; overlapping compositions; second Melinda photo; asymmetric Bellissime; swipe rows). Not deployed: the live preview is still `19d51ac`.
+
+### Defects fixed
+
+| Defect                                                         | Cause                                                                      | Fix                                                                                                                                                                                                             |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gallery photo stayed zoomed after a tap                        | `button:hover` zoom, and a touch screen keeps `:hover` after a tap         | Every hover rule is inside `@media (hover: hover)`; touch gets an `:active` press instead (the tile gives 2%)                                                                                                   |
+| Hero photo invisible until the script ran (LCP was a nav word) | `opacity: 0` until JS, plus a 0.25 s delay and a 1.2 s fade                | The hero entrance is pure CSS, starts on the first paint, and only moves the photo (20 px settle). It never hides it. The `m-enter` inline script and the CSS fallback are gone                                 |
+| Menu closed instantly                                          | `dialog.close()` straight away                                             | The menu opens as a circle growing from the burger and closes the same way back (320 ms) before `close()`; Esc, ×, and links all use it                                                                         |
+| Lightbox closed instantly, no exit                             | same                                                                       | Exit animation (photo flies back to its tile, backdrop and controls fade)                                                                                                                                       |
+| Weak swipe                                                     | a 50 px `touchend` check, no finger-follow                                 | Pointer Events on a three-slide track: the photo follows the finger; a drag past 20% of the width, or a flick over 0.5 px/ms, changes photo; smaller drags spring back; swipe down (past 120 px) closes         |
+| Neighbours not preloaded                                       | `img.src` was set on demand                                                | `Image().decode()` for the current, next and previous photo on open and after every move (and on `pointerdown` of a tile); until the file is decoded the viewer shows the tile's thumbnail, never a blank frame |
+| Reduced motion read once                                       | a constant evaluated at load                                               | `isReduced()` reads the media query each time; a `change` listener finishes every running animation; CSS motion is inside `prefers-reduced-motion: no-preference`, so it also follows the live setting          |
+| Scroll lock                                                    | none (a modal `<dialog>` does not stop the page scrolling on all browsers) | `html:has(dialog[open]) { overflow: hidden }` plus `scrollbar-gutter: stable`; scroll position is untouched, so it is restored by construction                                                                  |
+| Double interactions                                            | repeated arrows or taps during a move                                      | One state machine (`closed / opening / idle / moving / closing`); a gesture during a move finishes it first, so no step is lost                                                                                 |
+
+### How it is built
+
+- **No animation library.** `motion` is removed from `package.json`. Reveals, hover and the hero are CSS. The viewer and the menu use the Web Animations API directly (`element.animate`), which is what Motion's mini API wraps. Deviation from audit section 9, which proposed `motion/mini`: after writing the code it was not needed.
+- `src/scripts/motion.ts`: easing tokens, `isReduced()`, the live `change` listener.
+- `src/scripts/reveal.ts`: **"the counter"**. Markup says what something is with `data-reveal="mask | unwrap | set | draw"` (+ `data-reveal-step`, `data-reveal-delay`); the script arms only elements that are **below the first screen**, flips them to "in" with one `IntersectionObserver`, and removes every trace afterwards. Without JS nothing is ever armed, so nothing is hidden.
+- `src/styles/global.css`, "the counter": the four verbs as CSS.
+  - **mask** (headings): the text rises out of its own line; it is wrapped once in a span at arm time, so the real text stays one node for screen readers.
+  - **unwrap** (Experience, About, Services photos): `clip-path` opens from the bottom edge upwards while the picture settles from 1.06 to 1. Deviation from the audit, which wanted transforms only: a clip is what "uncovered from the bottom" means without an extra wrapper element, it plays once per photo, and it caused no layout shift or long task.
+  - **set** (reviews, certificates, family cards, booking steps, gallery shelves): opacity and 20–28 px rise, staggered 70–130 ms.
+  - **draw** (Experience points, Services list): the hairline rule draws left to right (`scaleX`), then the item's text is set down. The old `border-top` became a `.ruled > li::before` line, identical at rest.
+- `src/scripts/lightbox.ts`: the viewer (FLIP open and close, finger-follow, preload, focus return). `src/scripts/menu.ts`: the phone menu. `src/scripts/site.ts`: header, action bar and anchors only.
+- Menu: the current section is marked (`aria-current` and a dot), links have a visible focus ring, links jump to their section while the menu draws back.
+- Lightbox markup: the dark ground is its own element (`.lb-bg`) so it can fade with a drag; the picture box is sized by the photo's real ratio (`data-ratio`), so it is right before the file arrives; the two neighbour slides carry a 1x1 transparent GIF so no `<img>` is source-less.
+
+### Measured
+
+Environment: Chromium 1243 (Playwright) on the build machine, Lighthouse 12 with its default mobile profile (simulated slow 4G, 4x CPU) and desktop preset, 3 runs each against `astro preview`; hero timing with Chromium throttled to 150 ms RTT, 1.6 Mbit/s and 4x CPU, 5 runs.
+
+| Metric                                | Baseline (`8d56b3a`)             | P1                                              |
+| ------------------------------------- | -------------------------------- | ----------------------------------------------- |
+| Animation script, raw / gzip          | 76,820 B / 27,077 B              | 12,180 B / 4,392 B (CSS and WAAPI, no library)  |
+| Page weight, mobile                   | 254 KB                           | 232 KB                                          |
+| Lighthouse mobile (3 runs)            | 98–99 / 100 / 100 / 100          | 99 / 100 / 100 / 100 (3 of 3)                   |
+| Lighthouse mobile LCP                 | 2.0–2.1 s (the "Izbornik" label) | 2.0 s, 2.0 s, 2.0 s (now the hero photo itself) |
+| Lighthouse desktop                    | 100 / 100 / 100 / 100            | 100 / 100 / 100 / 100 (3 of 3), LCP 0.4–0.5 s   |
+| Hero photo fully visible (throttled)  | 2238 ms median                   | 1065 ms median                                  |
+| Hero button fully visible (throttled) | 2239 ms median                   | 1253 ms median                                  |
+| Layout shift while scrolling the page | 0                                | 0 (checked in QA)                               |
+
+The Lighthouse LCP did not fall in this simulated profile: in the baseline the LCP element was the "Izbornik" text (the photo was hidden and so was not a candidate), and it painted at about 2.0 s. Now the LCP element is the hero photo, at about the same time. That is the floor set by the simulated network and CPU for the HTML, the inlined CSS and a 640 px AVIF, not by the animation. The target "photo painted in about 2 s" is met (2.0 s Lighthouse median, 1.07 s in the throttled-browser measurement), but Lighthouse's LCP number did not improve and should not be presented as if it had.
+
+### Checks
+
+| Check                                                 | Result                                                                                                                                                                                                                                                                                                                                                               |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`                                       | 0 errors, 0 warnings, Prettier clean                                                                                                                                                                                                                                                                                                                                 |
+| `npm run build && npm run qa`                         | 80/80                                                                                                                                                                                                                                                                                                                                                                |
+| `BASE_PATH=/ npm run build && BASE_PATH=/ npm run qa` | 80/80                                                                                                                                                                                                                                                                                                                                                                |
+| Local references                                      | 291 per build, 0 missing                                                                                                                                                                                                                                                                                                                                             |
+| New QA (31 checks added to `tests/qa.mjs`)            | hero photo never hidden; reveals armed below the fold only; nothing left behind; headings keep their text; CLS 0; touch tap, drag-follow, flick, spring-back, swipe-down, tap-on-ground; scroll lock and restore; preload; no empty `<img>`; menu animated both ways, current section, focus, scroll kept; quick arrows; Esc during exit; live reduced-motion switch |
+| axe at 1440 and 390                                   | 0 violations                                                                                                                                                                                                                                                                                                                                                         |
+| Screen-reader tree                                    | dialogs named; the photo has its alt text; the caption is a polite live region; menu links in order; tab order inside both dialogs verified                                                                                                                                                                                                                          |
+| Width check at 360, 390, 414, 768, 1024, 1440         | no horizontal overflow; no broken images                                                                                                                                                                                                                                                                                                                             |
+
+### Limitations
+
+- Tested in Chromium only (emulated touch through CDP). **Not tested on a real iPhone or in Safari or Firefox.** Items worth a real-device look: the FLIP flight and finger-follow in iOS Safari, `touch-action: pinch-zoom` on the viewer, `scrollIntoView({ behavior: "instant" })` under the menu's scroll lock, and `html:has()` scroll locking on iOS older than 16 (no lock there, nothing else breaks).
+- While the viewer is open, one-finger drags are taken by the viewer; pinch-zoom is left to the browser.
+- The FLIP flight uses the tile's thumbnail until the large file is decoded, so on a very slow connection the swap to the sharp file is visible once.
+- Not done from the audit's P1 list, because it needs P2's markup: the burger-to-X morph (the burger is hidden behind the open menu in this design), the contact phone number's masked rise, section-lead fades.

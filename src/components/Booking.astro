@@ -9,10 +9,10 @@ import { business, links } from "../content/business";
 
 <section id="termin" class="section ground-paper booking" aria-labelledby="termin-title">
   <div class="wrap">
-    <h2 id="termin-title" class="t-h2">
+    <h2 id="termin-title" class="t-h2" data-reveal="mask">
       Kako do termina
     </h2>
-    <ol class="steps" role="list">
+    <ol class="steps" role="list" data-reveal="set" data-reveal-step="130">
       {bookingSteps.map((s, i) => (
         <li>
           <span class="step-no" aria-hidden="true">

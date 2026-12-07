@@ -12,7 +12,7 @@ import { business } from "../content/business";
 <section id="o-meni" class="section ground-blush about" aria-labelledby="o-meni-title">
   <div class="wrap about-grid">
     <figure class="about-photo">
-      <div class="photo portrait">
+      <div class="photo portrait" data-reveal="unwrap">
         <Picture
           src={about.melinda.src}
           alt={about.melinda.alt}
@@ -26,7 +26,7 @@ import { business } from "../content/business";
     </figure>
 
     <div class="about-text">
-      <h2 id="o-meni-title" class="t-h2">
+      <h2 id="o-meni-title" class="t-h2" data-reveal="mask">
         {aboutCopy.title}
       </h2>
       <div class="story measure">
@@ -38,7 +38,7 @@ import { business } from "../content/business";
         <p>„{aboutCopy.closing}“</p>
       </blockquote>
 
-      <ul class="certs" role="list" aria-label="Edukacije">
+      <ul class="certs" role="list" aria-label="Edukacije" data-reveal="set" data-reveal-step="110">
         {business.credentials.map((c, i) => (
           <li>
             <span class="photo cert">
