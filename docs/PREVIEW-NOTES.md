@@ -45,7 +45,7 @@ Verified: the built `dist/` output contains **zero** occurrences of any real nam
 This redaction is **one commit**. Reverting it is one command:
 
 ```bash
-git revert <redaction-commit-sha> --no-edit
+git revert 769b811 --no-edit
 git push
 ```
 
