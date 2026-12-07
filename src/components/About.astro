@@ -6,7 +6,6 @@
 import { Picture } from "astro:assets";
 import { about } from "../content/photos";
 import { aboutCopy } from "../content/copy";
-import { business } from "../content/business";
 ---
 
 <section id="o-meni" class="section ground-blush about" aria-labelledby="o-meni-title">
@@ -22,7 +21,7 @@ import { business } from "../content/business";
           quality={70}
         />
       </div>
-      <figcaption class="soft caption">{business.owner}, osnivačica salona Bella</figcaption>
+      <figcaption class="soft caption">Osnivačica salona Bella</figcaption>
     </figure>
 
     <div class="about-text">
@@ -34,32 +33,15 @@ import { business } from "../content/business";
           <p>{p}</p>
         ))}
       </div>
-      <blockquote class="closing">
-        <p>„{aboutCopy.closing}“</p>
-      </blockquote>
-
-      <ul class="certs" role="list" aria-label="Edukacije">
-        {business.credentials.map((c, i) => (
-          <li>
-            <span class="photo cert">
-              <Picture
-                src={about.certificates[i]!.src}
-                alt={about.certificates[i]!.alt}
-                formats={["avif", "webp"]}
-                widths={[120, 200]}
-                sizes="72px"
-                quality={70}
-              />
-            </span>
-            <span>
-              <span class="cert-name">{c.title}</span>
-              <span class="soft cert-meta">
-                {[c.by, c.where, c.year].filter(Boolean).join(" · ")}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      {aboutCopy.closing && (
+        <blockquote class="closing">
+          <p>„{aboutCopy.closing}“</p>
+        </blockquote>
+      )}
+      {/* TEMPORARY PREVIEW REDACTION — see docs/PREVIEW-NOTES.md.
+           The certificate images and their academy/city/year details are
+           identifying/location details pending Melinda's approval
+           (docs/OWNER-APPROVAL.md item 2), so the list is not rendered here. */}
     </div>
   </div>
 </section>

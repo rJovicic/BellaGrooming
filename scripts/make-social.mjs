@@ -6,7 +6,14 @@
  *
  * Uses Playwright's Chromium (pre-installed in CI images and dev containers;
  * locally: npx playwright install chromium).
+ *
+ * TEMPORARY PREVIEW REDACTION — see docs/PREVIEW-NOTES.md.
+ * `--preview` draws the share image without Cherry's real photo (logo-only
+ * layout), for a build where her photo is pending approval. This flag changes
+ * nothing about the default (no-flag) behavior — run with no flag any time to
+ * regenerate the real share image from the real photo again.
  */
+const preview = process.argv.includes("--preview");
 import { chromium } from "playwright";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -61,6 +68,8 @@ const browser = await chromium.launch();
     .ribbon { position:absolute; left:0; right:0; bottom:0; height:14px; background: repeating-linear-gradient(90deg,#f2d6cf 0 14px,#fbf3ec 14px 28px); }
     .win { position:absolute; right:72px; top:56px; width:410px; height:520px; border-radius: 999px 999px 16px 16px; overflow:hidden; }
     .win img { width:100%; height:100%; object-fit:cover; object-position:50% 28%; }
+    .win.logo-only { display:grid; place-items:center; background:#2b1917; }
+    .win.logo-only img { width:60%; height:auto; object-fit:contain; }
     .seal { position:absolute; right:420px; bottom:84px; width:132px; height:132px; border-radius:50%; background:#fbf3ec; display:grid; place-items:center; transform:rotate(-8deg); box-shadow:0 18px 40px -18px rgba(0,0,0,.6); }
     .seal img { width:96px; }
     .t { position:absolute; left:72px; top:150px; width:560px; }
@@ -70,8 +79,12 @@ const browser = await chromium.launch();
     p { margin: 28px 0 0; font-size: 26px; color:#d9bdb5; }
   </style></head><body>
     <div class="t"><h1><span class="l1">Malo njege.</span><span>Puno ljubavi.</span></h1><p>Salon za njegu pasa i mačaka · Poreč</p></div>
-    <div class="win"><img src="${file("src/assets/photos/cherry.jpg")}"></div>
-    <div class="seal"><img src="${file("src/assets/brand/bella-logo.svg")}"></div>
+    ${
+      preview
+        ? `<div class="win logo-only"><img src="${file("src/assets/brand/bella-logo.svg")}"></div>`
+        : `<div class="win"><img src="${file("src/assets/photos/cherry.jpg")}"></div>
+    <div class="seal"><img src="${file("src/assets/brand/bella-logo.svg")}"></div>`
+    }
     <div class="ribbon"></div>
   </body></html>`,
   );
