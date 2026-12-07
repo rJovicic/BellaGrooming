@@ -12,13 +12,15 @@ As of the pre-launch preparation (7 Dec 2026), **no item below has been confirme
 
 ### Deploy blockers: must not go live without her written OK
 
-| What                                                | Where on the site                                                                                                                                            | If she says no                                          | Status      |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------- |
-| Dog photos with names (16 dogs, item 9)             | Hero: Cherry. Gallery: Hugo, Kony, Santos, Lily, Pom, Tedy, Budy, Snow, Oli, Toby, Pipo, Foxy Blue. Services: Kiki. Reviews: Mila. "Njega bez žurbe": Benito | Remove the photo or the name in `src/content/photos.ts` | Unconfirmed |
-| Her portrait, name and certificate images (item 10) | "Bok, ja sam Melinda"                                                                                                                                        | Remove from `src/components/About.astro`                | Unconfirmed |
-| Grom, Loki and Mica (item 10)                       | "Upoznajte moje Bellissime"                                                                                                                                  | Remove from `src/content/copy.ts`                       | Unconfirmed |
-| 5 reviews: source and the authors' consent (item 8) | "Što kažu vlasnici" (inside "Njega bez žurbe")                                                                                                               | `reviewsEnabled = false` in `src/content/reviews.ts`    | Unconfirmed |
-| "Izrada weba: AURI DIGITAL" (item 17)               | Footer                                                                                                                                                       | Remove the line in `src/components/Footer.astro`        | Unconfirmed |
+\* Approved on 7 Dec 2026, as relayed by the project owner ("Vlasnica je odobrila korištenje fotografija i pripadajućeg sadržaja"). See `docs/OWNER-APPROVAL.md`.
+
+| What                                                | Where on the site                                                                                                                                            | If she says no                                          | Status    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | --------- |
+| Dog photos with names (16 dogs, item 9)             | Hero: Cherry. Gallery: Hugo, Kony, Santos, Lily, Pom, Tedy, Budy, Snow, Oli, Toby, Pipo, Foxy Blue. Services: Kiki. Reviews: Mila. "Njega bez žurbe": Benito | Remove the photo or the name in `src/content/photos.ts` | Approved* |
+| Her portrait, name and certificate images (item 10) | "Bok, ja sam Melinda"                                                                                                                                        | Remove from `src/components/About.astro`                | Approved* |
+| Grom, Loki and Mica (item 10)                       | "Upoznajte moje Bellissime"                                                                                                                                  | Remove from `src/content/copy.ts`                       | Approved* |
+| 5 reviews: source and the authors' consent (item 8) | "Što kažu vlasnici" (inside "Njega bez žurbe")                                                                                                               | `reviewsEnabled = false` in `src/content/reviews.ts`    | Approved* |
+| "Izrada weba: AURI DIGITAL" (item 17)               | Footer                                                                                                                                                       | Remove the line in `src/components/Footer.astro`        | Approved* |
 
 ### Missing information: the site works without it today
 

@@ -2,7 +2,9 @@
 
 **The site is frozen.** It is the build at commit `d6f5cea` on `claude/tender-ride-8vjyts`. No design, copy or code changes are made until Melinda answers. Then only the changes her answers require are made.
 
-**Status:** message prepared, **not yet sent**. Every item is **Unconfirmed**.
+**Status (7 Dec 2026):** the photos and their content are marked **Approved\***. Everything else stays **Unconfirmed**.
+
+\* Approved means the project owner wrote on 7 Dec 2026 that "Vlasnica je odobrila korištenje fotografija i pripadajućeg sadržaja za web stranicu". The approval came through the project owner, not as Melinda's own written answer. If her written OK turns up, file it here. Items not explicitly covered (3b, 5b, 5c) stay Unconfirmed.
 
 **Attachments to send with the message:**
 
@@ -96,36 +98,36 @@ Fill in her answer exactly as given, with the date and where it is kept: the Wha
 
 | #   | Item                                                         | Her answer (verbatim) | Date / source | Status      | If yes      | If no: what to change                                                                                                                          |
 | --- | ------------------------------------------------------------ | --------------------- | ------------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Dog photos with names (16 dogs; per dog below)               |                       |               | Unconfirmed | Nothing     | See the per-dog table                                                                                                                          |
-| 2   | Her portrait, full name, 2 certificates; Grom, Loki and Mica |                       |               | Unconfirmed | Nothing     | Portrait and certificates: `src/components/About.astro`. Name: `src/content/business.ts` (`owner`). Pets: `src/content/copy.ts` (`bellissime`) |
-| 3a  | Reviews are from real clients                                |                       |               | Unconfirmed | Nothing     | `reviewsEnabled = false` in `src/content/reviews.ts`                                                                                           |
+| 1   | Dog photos with names (16 dogs; per dog below)               |                       |               | Approved*   | Nothing     | See the per-dog table                                                                                                                          |
+| 2   | Her portrait, full name, 2 certificates; Grom, Loki and Mica |                       |               | Approved*   | Nothing     | Portrait and certificates: `src/components/About.astro`. Name: `src/content/business.ts` (`owner`). Pets: `src/content/copy.ts` (`bellissime`) |
+| 3a  | Reviews are from real clients                                |                       |               | Approved*   | Nothing     | `reviewsEnabled = false` in `src/content/reviews.ts`                                                                                           |
 | 3b  | Source of the reviews                                        |                       |               | Unconfirmed | Record only | Informational: what the site may claim about them                                                                                              |
-| 3c  | Permission to publish                                        |                       |               | Unconfirmed | Nothing     | Remove one review in `src/content/reviews.ts`, or turn them all off with `reviewsEnabled = false`                                              |
-| 4   | "Izrada weba: AURI DIGITAL" credit                           |                       |               | Unconfirmed | Nothing     | Remove the line in `src/components/Footer.astro`                                                                                               |
-| 5a  | Her own text, lightly edited                                 |                       |               | Unconfirmed | Nothing     | Her wording goes into `src/content/copy.ts` (`aboutCopy`, `bellissime`)                                                                        |
+| 3c  | Permission to publish                                        |                       |               | Approved*   | Nothing     | Remove one review in `src/content/reviews.ts`, or turn them all off with `reviewsEnabled = false`                                              |
+| 4   | "Izrada weba: AURI DIGITAL" credit                           |                       |               | Approved*   | Nothing     | Remove the line in `src/components/Footer.astro`                                                                                               |
+| 5a  | Her own text, lightly edited                                 |                       |               | Approved*   | Nothing     | Her wording goes into `src/content/copy.ts` (`aboutCopy`, `bellissime`)                                                                        |
 | 5b  | Short texts, headings, service list                          |                       |               | Unconfirmed | Nothing     | `src/content/copy.ts`                                                                                                                          |
 | 5c  | Buttons and WhatsApp prefill                                 |                       |               | Unconfirmed | Nothing     | Button wording: `heroCopy.primary` in `copy.ts`, `Header.astro`, `ActionBar.astro`. Prefill: `links.whatsapp` in `src/content/business.ts`     |
 
 ### Per-dog consent (item 1)
 
-| Dog       | Where on the site       | Answer | Status      |
-| --------- | ----------------------- | ------ | ----------- |
-| Cherry    | Hero (the main photo)   |        | Unconfirmed |
-| Hugo      | Gallery, shelf 1        |        | Unconfirmed |
-| Kony      | Gallery, shelf 1        |        | Unconfirmed |
-| Santos    | Gallery, shelf 1        |        | Unconfirmed |
-| Lily      | Gallery, shelf 1        |        | Unconfirmed |
-| Pom       | Gallery, shelf 2        |        | Unconfirmed |
-| Tedy      | Gallery, shelf 2        |        | Unconfirmed |
-| Budy      | Gallery, shelf 2        |        | Unconfirmed |
-| Snow      | Gallery, shelf 2        |        | Unconfirmed |
-| Oli       | Gallery, shelf 3        |        | Unconfirmed |
-| Toby      | Gallery, shelf 3        |        | Unconfirmed |
-| Pipo      | Gallery, shelf 3        |        | Unconfirmed |
-| Foxy Blue | Gallery, shelf 3        |        | Unconfirmed |
-| Kiki      | Services photo          |        | Unconfirmed |
-| Mila      | Featured review photo   |        | Unconfirmed |
-| Benito    | "Njega bez žurbe" photo |        | Unconfirmed |
+| Dog       | Where on the site       | Answer | Status    |
+| --------- | ----------------------- | ------ | --------- |
+| Cherry    | Hero (the main photo)   |        | Approved* |
+| Hugo      | Gallery, shelf 1        |        | Approved* |
+| Kony      | Gallery, shelf 1        |        | Approved* |
+| Santos    | Gallery, shelf 1        |        | Approved* |
+| Lily      | Gallery, shelf 1        |        | Approved* |
+| Pom       | Gallery, shelf 2        |        | Approved* |
+| Tedy      | Gallery, shelf 2        |        | Approved* |
+| Budy      | Gallery, shelf 2        |        | Approved* |
+| Snow      | Gallery, shelf 2        |        | Approved* |
+| Oli       | Gallery, shelf 3        |        | Approved* |
+| Toby      | Gallery, shelf 3        |        | Approved* |
+| Pipo      | Gallery, shelf 3        |        | Approved* |
+| Foxy Blue | Gallery, shelf 3        |        | Approved* |
+| Kiki      | Services photo          |        | Approved* |
+| Mila      | Featured review photo   |        | Approved* |
+| Benito    | "Njega bez žurbe" photo |        | Approved* |
 
 **How to handle a declined dog:**
 

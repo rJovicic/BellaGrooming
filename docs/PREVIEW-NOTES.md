@@ -1,4 +1,10 @@
-# Temporary public preview — what it is and how to undo it
+# Temporary public preview: superseded
+
+> **Status (7 Dec 2026): superseded.** The owner approved the photos and content. Redaction commit `769b811` was reverted in `d33da81`, and the real build, with new photos from the owner's originals, now lives on `claude/tender-ride-8vjyts` (see `docs/HANDOFF-REDESIGN.md` §13).
+>
+> **To bring the redacted preview back** (for example, if an approval is withdrawn), run `git revert d33da81 --no-edit` and then `node scripts/make-social.mjs --preview`. Note that `--preview` itself comes back with that revert. To restore one file only: `git checkout 7ac459c -- <file>`.
+>
+> The rest of this file describes the preview as it was.
 
 **This is not the launch.** This build exists only so you can look at the finished layout, typography, animations and page structure on a real phone, on a real public URL, before Melinda has approved anything. Every piece of content that needs her written OK (`docs/OWNER-APPROVAL.md`) has been swapped for an honest, on-brand placeholder or hidden outright. Nothing has been invented in its place.
 

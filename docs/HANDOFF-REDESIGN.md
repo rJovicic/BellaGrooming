@@ -411,3 +411,47 @@ Deploy blockers:
 - **Not blocking:**
   - the two questions only she can answer (the first visit, and whether owners can stay);
   - the business details (address, hours, limits).
+
+## 13. Real-content release (7 Dec 2026)
+
+**Approval:** the project owner confirmed on 7 Dec 2026 that Melinda approved the photos and their content for the site. That is recorded as _Approved\*_ in `docs/OWNER-APPROVAL.md` and `docs/OWNER-CHECKLIST.md`, with the source noted.
+
+**What changed**
+
+1. **`d33da81`** reverts the temporary preview redaction (`769b811`). That brings back:
+   - the real dog photos and names, Melinda's portrait, name, story and certificates;
+   - Grom, Loki and Mica, and the name story "Gdje su moje ljepote!?";
+   - the 5 reviews and the AURI DIGITAL credit;
+   - JSON-LD `founder`, indexing (`robots: Allow`, no `noindex`), and no preview banner.
+
+   The redacted preview stays in history at `7ac459c`. See `docs/PREVIEW-NOTES.md` for how to restore it.
+
+2. **New photo masters.** The owner's iCloud archive (235 originals) was fully inventoried in `docs/PHOTO-INVENTORY.md`.
+   - All 16 named dogs were matched image-to-image against their original camera files, so the names are reliable.
+   - They are re-cropped by `scripts/prepare-photos.py --originals`: 3:4, whole dog, crop and re-encode only, no retouching, no EXIF.
+   - This replaces the old Instagram exports, which needed watermark inpainting and had the name tab cut off.
+   - Gallery focus points are retuned in `Gallery.astro`, and the OG image is regenerated from the new Cherry master.
+3. **Not in the archive:** Grom, Loki, Mica, the certificates and Melinda's certificate portrait. They keep their earlier owner-supplied files.
+4. **Unnamed photos:** 204 client photos have no confirmed name, so they are flagged for manual naming by P-number. They are not shown, because every gallery tile carries a name.
+
+**Checks on this build**
+
+| Check                                                 | Result                                                     |
+| ----------------------------------------------------- | ---------------------------------------------------------- |
+| `npm run check`                                       | 0 errors, 0 warnings; Prettier clean                       |
+| `npm run build && npm run qa`                         | 49/49                                                      |
+| `BASE_PATH=/ npm run build && BASE_PATH=/ npm run qa` | 49/49                                                      |
+| Local references                                      | 291 per build, 0 missing                                   |
+| Lighthouse mobile (3 runs)                            | 98–99 / 100 / 100 / 100                                    |
+| Lighthouse desktop (3 runs)                           | 100 / 100 / 100 / 100                                      |
+| Page weight                                           | about 254 KB mobile, about 372 KB desktop                  |
+| Interactions                                          | menu, gallery shelves, lightbox (1/12…), action bar        |
+| Visual check                                          | full-page screenshots at 360, 390, 414, 768, 1024 and 1440 |
+
+**Deploy (not yet done).** Once the final commit's CI is green, run:
+
+```bash
+gh api -X POST repos/rJovicic/BellaGrooming/actions/workflows/deploy.yml/dispatches -f ref=claude/tender-ride-8vjyts
+```
+
+Or use Actions → Deploy to GitHub Pages → Run workflow, on branch `claude/tender-ride-8vjyts`. Until then, the public URL still shows the redacted preview.
