@@ -13,9 +13,16 @@ const year = new Date().getFullYear();
       {`© ${year} ${business.name}`}, salon za njegu ljubimaca u Poreču. Termini se dogovaraju
       pozivom ili porukom.
     </p>
-    {/* TEMPORARY PREVIEW REDACTION — see docs/PREVIEW-NOTES.md.
-         The "Izrada weba: AURI DIGITAL" credit is pending Melinda's approval
-         (docs/OWNER-APPROVAL.md item 4), so it is not rendered here. */}
+    <p class="credit">
+      Izrada weba:{" "}
+      {business.credit.url ? (
+        <a href={business.credit.url} target="_blank" rel="noopener">
+          {business.credit.label}
+        </a>
+      ) : (
+        business.credit.label
+      )}
+    </p>
   </div>
 </footer>
 

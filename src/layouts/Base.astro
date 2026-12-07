@@ -31,8 +31,7 @@ const jsonLd = {
   image: ogUrl,
   telephone: business.phone.e164,
   email: business.email,
-  // TEMPORARY PREVIEW REDACTION — see docs/PREVIEW-NOTES.md: `founder` is
-  // omitted while her name is pending approval (docs/OWNER-APPROVAL.md item 2).
+  founder: { "@type": "Person", name: business.owner },
   areaServed: { "@type": "City", name: business.town },
   address: {
     "@type": "PostalAddress",
@@ -68,9 +67,6 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#3a2320" />
     <meta name="format-detection" content="telephone=no" />
-    {/* TEMPORARY PREVIEW REDACTION — see docs/PREVIEW-NOTES.md: this build shows
-         placeholder photos/text pending owner approval, so it must not be indexed. */}
-    <meta name="robots" content="noindex, nofollow" />
 
     <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
@@ -86,7 +82,10 @@ const jsonLd = {
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Bella, salon za njegu ljubimaca u Poreču" />
+    <meta
+      property="og:image:alt"
+      content="Bella, salon za njegu ljubimaca u Poreču: Cherry, riđi kovrčavi pas nakon njege"
+    />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

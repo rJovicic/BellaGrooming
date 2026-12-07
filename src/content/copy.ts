@@ -71,59 +71,48 @@ export const serviceList = [
   },
 ];
 
-/**
- * TEMPORARY PREVIEW REDACTION — see docs/PREVIEW-NOTES.md.
- * Her real introduction (title, 4 paragraphs, closing quote) is personal story
- * content pending her approval (docs/OWNER-APPROVAL.md item 2), so it is
- * replaced with one short, honest, non-biographical placeholder note here —
- * nothing below is invented as a substitute biography.
- */
 export const aboutCopy = {
-  title: "Upoznajte osnivačicu salona",
+  title: "Bok, ja sam Melinda.",
   paragraphs: [
-    "Ovaj dio stranice (osobna priča osnivačice) još čeka njezinu potvrdu teksta i fotografije prije objave. Uskoro stiže.",
+    "Moj svijet oduvijek su činile životinje. Uz njih sam odrasla, one su bile moj mir, moja radost i moje sigurno mjesto.",
+    "Još kao dijete obećala sam si da ću jednoga dana imati psa. To obećanje ostvarilo se kad je u moj život stigao Grom, sibirski haski koji mi je promijenio srce i dom. Deset godina kasnije pridružile su nam se spašene mace, Loki i Mica.",
+    "Životinje su me naučile nježnosti, strpljenju i bezuvjetnoj ljubavi. Nakon 20 godina rada s ljudima, život me napokon odveo tamo gdje sam oduvijek pripadala: u svijet njege kućnih ljubimaca, u kojem posao nije samo posao, nego poziv.",
+    "Možda nisam postala veterinarka, kako je moja mama govorila, ali sam pronašla svoj način da svakodnevno budem uz životinje i pružim im sigurnost, brigu i ljubav.",
   ],
-  closing: "",
+  closing:
+    "Dobrodošli u Bella salon, moj mali svijet povjerenja i njege. Ovdje će vaši ljubimci uvijek biti na prvom mjestu.",
 };
 
-/**
- * TEMPORARY PREVIEW REDACTION — see docs/PREVIEW-NOTES.md.
- * The three pets' real names/roles/bios and the "Zašto Bella" name-story are
- * personal content pending Melinda's approval (docs/OWNER-APPROVAL.md item 2),
- * so each card carries only a generic placeholder label, and the name-story
- * quote is replaced by one shared, honest placeholder note — nothing here is
- * an invented substitute story.
- */
 export const bellissime = {
   title: "Upoznajte moje Bellissime",
   pets: [
     {
       key: "grom",
-      name: "Ljubimac 1",
-      who: "",
-      role: "",
-      text: "",
-      alt: "Ljubimac (fotografija dolazi nakon odobrenja)",
+      name: "Grom",
+      who: "sibirski haski",
+      role: "glavni zaštitar i najveća maza",
+      text: "Ja sam Grom i dokaz da su godine samo broj. Razigran, dobroćudan i pun energije kao prvog dana. U Bellinom svijetu sve držim na oku, pogotovo svoje mačke. Velik sam, ali sam još veća maza.",
+      alt: "Grom, sibirski haski plavih očiju, na kamenoj obali uz more",
     },
     {
       key: "loki",
-      name: "Ljubimac 2",
-      who: "",
-      role: "",
-      text: "",
-      alt: "Ljubimac (fotografija dolazi nakon odobrenja)",
+      name: "Loki",
+      who: "spašeni mačak",
+      role: "Head of Chaos & Charm",
+      text: "Ja sam Loki i službeno sam Head of Chaos & Charm. Znatiželjan, nestašan i uvijek spreman na igru. Kažu da sam uvijek u centru pažnje, a ja samo radim ono što najbolje znam: budem Loki.",
+      alt: "Loki, sivo-bijeli prugasti mačak, leži na mekanom pokrivaču",
     },
     {
       key: "mica",
-      name: "Ljubimac 3",
-      who: "",
-      role: "",
-      text: "",
-      alt: "Ljubimac (fotografija dolazi nakon odobrenja)",
+      name: "Mica",
+      who: "spašena maca",
+      role: "šefica nježnosti",
+      text: "Zovem se Mica i predstavljam nježniju stranu Bella tima. Plaha sam i fina, i najradije sam s onima koji znaju cijeniti tišinu, mekane šapice i duga maženja. Ako Loki donosi zabavu, ja donosim mir.",
+      alt: "Mica, prugasta mačka sa žutim ovratnikom u obliku cvijeta",
     },
   ],
   nameStory: {
-    quote: "",
-    text: "Ovaj dio stranice (Melindini ljubimci i priča o imenu salona) priprema se dok čekamo njezinu potvrdu teksta i fotografija.",
+    quote: "Gdje su moje ljepote!?",
+    text: "Kad god se vratim kući, njih troje me dočekaju kao da sam im cijeli svijet. I svaki put im kažem isto. Upravo zato Bella: u tom imenu žive sva tri srca koja me prate u svaki novi korak. Bella je više od naziva salona, to je osjećaj doma koji dijelim s vašim ljubimcima.",
   },
 };

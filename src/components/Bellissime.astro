@@ -28,22 +28,18 @@ import { bellissime } from "../content/copy";
             />
           </span>
           <h3 class="pet-name">{p.name}</h3>
-          {(p.who || p.role) && (
-            <p class="pet-role soft">
-              {p.who} · {p.role}
-            </p>
-          )}
-          {p.text && <p class="pet-text">{p.text}</p>}
+          <p class="pet-role soft">
+            {p.who} · {p.role}
+          </p>
+          <p class="pet-text">{p.text}</p>
         </li>
       ))}
     </ul>
 
     <figure class="name-story">
-      {bellissime.nameStory.quote && (
-        <blockquote class="ns-quote">
-          <p>„{bellissime.nameStory.quote}“</p>
-        </blockquote>
-      )}
+      <blockquote class="ns-quote">
+        <p>„{bellissime.nameStory.quote}“</p>
+      </blockquote>
       <figcaption class="ns-text measure">
         <h3 class="ns-title">Zašto Bella</h3>
         <p>{bellissime.nameStory.text}</p>

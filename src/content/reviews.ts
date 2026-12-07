@@ -5,11 +5,8 @@
  *
  * [OWNER] Confirm where these were first written (Google, Facebook, messages)
  * and that they may be published. Set `enabled` to false to hide the section.
- *
- * TEMPORARY PREVIEW REDACTION — see docs/PREVIEW-NOTES.md. Set back to `true`
- * once Melinda confirms source + permission (docs/OWNER-APPROVAL.md item 3).
  */
-export const reviewsEnabled = false;
+export const reviewsEnabled = true;
 
 export interface Review {
   text: string;
