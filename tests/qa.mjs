@@ -3,7 +3,7 @@
  *   npm run build && npm run qa
  * Checks: failed requests, console errors, overflow, axe (WCAG 2.2 AA + best practice) at 1440 and 390,
  * contact hrefs, canonical/OG/JSON-LD/robots, mobile menu, phone action bar, lightbox keyboard flow,
- * reduced motion, no-JS fallback, the skip link and the redesign's cover, lookbook credits and
+ * reduced motion, no-JS fallback, the skip link and the redesign's hero, gallery name tags and
  * name story. Exits 1 on any failure.
  * Uses the Playwright Chromium on this machine (PW_CHROMIUM=/path/to/chrome to override).
  */
@@ -249,7 +249,7 @@ ok(
   await pg.close();
 }
 
-// 5. reduced motion: hero visible immediately, nothing hidden, Melinda not greyed
+// 5. reduced motion: hero visible immediately, nothing hidden, the shelves never armed
 {
   const ctx = await b.newContext({
     reducedMotion: "reduce",
@@ -270,11 +270,15 @@ ok(
     "reduced motion: no js-enter class",
     !(await pg.evaluate(() => document.documentElement.classList.contains("js-enter"))),
   );
-  await pg.evaluate(() => document.querySelector("#o-meni").scrollIntoView());
+  await pg.evaluate(() => document.querySelector("#galerija").scrollIntoView());
   await pg.waitForTimeout(300);
+  const shelfOp = await pg.$$eval("[data-shelf-item]", (els) =>
+    els.map((e) => getComputedStyle(e).opacity),
+  );
   ok(
-    "reduced motion: portrait not filtered",
-    (await pg.$eval("[data-develop] img", (i) => getComputedStyle(i).filter)) === "none",
+    "reduced motion: every gallery photo visible",
+    shelfOp.length === 12 && shelfOp.every((o) => o === "1"),
+    shelfOp.join(","),
   );
   await ctx.close();
 }
@@ -355,37 +359,61 @@ for (const vp of [
   await pg.close();
 }
 
-// 8. redesign content: cover, lookbook credits, name story, the portrait develops on a phone
+// 8. redesign content: one h1 with the brand line, the hero's one action, gallery name tags,
+//    booking by WhatsApp and phone, the name story, and the shelves filling on a phone
 {
   const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
   await pg.goto(URL0, { waitUntil: "networkidle" });
   const m = await pg.evaluate(() => {
-    const mast = document.querySelector(".masthead");
-    const names = [...document.querySelectorAll("[data-gallery] .look-name")].map((n) =>
-      n.textContent.replace("Povećaj fotografiju:", "").trim(),
+    const names = [...document.querySelectorAll("[data-gallery] .tag")].map((n) =>
+      n.textContent.trim(),
     );
-    const quote = document.querySelector(".ns-quote")?.textContent ?? "";
+    const cta = document.querySelector("[data-hero-cta]");
+    const booking = [...document.querySelectorAll("#termin a")].map((a) => a.getAttribute("href"));
     return {
-      mastHidden: mast?.getAttribute("aria-hidden") === "true",
-      h1: document.querySelectorAll("h1").length,
+      h1: [...document.querySelectorAll("h1")].map((h) =>
+        h.textContent.replace(/\s+/g, " ").trim(),
+      ),
+      cta: cta?.getAttribute("href") ?? "",
       names,
-      quote,
+      booking,
+      steps: document.querySelectorAll("#termin ol li").length,
+      quote: document.querySelector(".ns-quote")?.textContent ?? "",
+      reviews: document.querySelectorAll("#njega blockquote").length,
+      story: document.querySelectorAll("#o-meni .story p").length,
     };
   });
-  ok("cover masthead is decorative (aria-hidden), one h1", m.mastHidden && m.h1 === 1);
   ok(
-    "every lookbook photo carries its name",
+    "one h1: Malo njege. Puno ljubavi.",
+    m.h1.length === 1 && m.h1[0] === "Malo njege. Puno ljubavi.",
+    m.h1.join(" | "),
+  );
+  ok("hero's one action opens WhatsApp", m.cta.startsWith("https://wa.me/"), m.cta);
+  ok(
+    "every gallery photo carries its name tag",
     m.names.length === 12 && m.names.every(Boolean),
     m.names.join(", "),
   );
-  ok("name story quote present", m.quote.includes("Gdje su moje ljepote!?"));
-  await pg.locator("[data-develop]").scrollIntoViewIfNeeded();
-  await pg.waitForTimeout(2600);
-  const f = await pg.$eval("[data-develop] img", (i) => getComputedStyle(i).filter);
   ok(
-    "portrait develops to full colour on a phone",
-    f === "none" || /^grayscale\(0\) contrast\(1\) brightness\(1\)$/.test(f),
-    f,
+    "booking: three steps, WhatsApp and phone",
+    m.steps === 3 &&
+      m.booking.some((h) => h.startsWith("https://wa.me/")) &&
+      m.booking.some((h) => h.startsWith("tel:")),
+    m.booking.join(" "),
+  );
+  ok("five owners' reviews shown", m.reviews === 5, String(m.reviews));
+  ok("Melinda's full story (four paragraphs)", m.story === 4, String(m.story));
+  ok("name story quote present", m.quote.includes("Gdje su moje ljepote!?"));
+  const shelf = pg.locator("[data-gallery] .shelf").nth(1);
+  await shelf.scrollIntoViewIfNeeded();
+  await pg.waitForTimeout(1600);
+  const op = await shelf
+    .locator("[data-shelf-item]")
+    .evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
+  ok(
+    "shelf guests step in and stay visible",
+    op.every((o) => o === "1"),
+    op.join(","),
   );
   await pg.close();
 }

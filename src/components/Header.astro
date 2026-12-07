@@ -1,20 +1,20 @@
 ---
-import logoScript from "../assets/brand/bella-wordmark.svg?url";
+import logoScript from "../assets/brand/bella-script.svg?url";
 import Icon from "./Icon.astro";
 import { business, links } from "../content/business";
 
 const nav = [
+  { href: "#galerija", label: "Naši gosti" },
+  { href: "#o-meni", label: "Melinda" },
   { href: "#usluge", label: "Usluge" },
-  { href: "#galerija", label: "Galerija" },
-  { href: "#o-meni", label: "O meni" },
   { href: "#kontakt", label: "Kontakt" },
 ];
 ---
 
-<header class="nav site-header" data-header>
+<header class="site-header" data-header>
   <div class="wrap bar">
     <a href="#pocetna" class="logo-link" aria-label="Bella – salon za njegu ljubimaca, na početak">
-      <img src={logoScript} alt="" width="64" height="46" class="logo-img" />
+      <span class="logo-mark logo" style={`--logo: url(${logoScript})`} aria-hidden="true"></span>
     </a>
 
     <nav aria-label="Glavna navigacija" class="main-nav">
@@ -30,8 +30,9 @@ const nav = [
     </nav>
 
     <div class="bar-end">
-      <a class="btn book" href="#kontakt">
-        Dogovori termin
+      <a class="tel" href={links.tel}>
+        <Icon name="phone" size={18} />
+        <span>{business.phone.display}</span>
       </a>
       <button
         type="button"
@@ -47,7 +48,7 @@ const nav = [
   </div>
 </header>
 
-<dialog id="menu" class="menu ground-cherry" aria-label="Izbornik" data-menu>
+<dialog id="menu" class="menu ground-choc" aria-label="Izbornik" data-menu>
   <div class="wrap menu-top">
     <span
       class="logo-mark menu-logo"
@@ -61,27 +62,21 @@ const nav = [
   </div>
   <nav aria-label="Izbornik" class="wrap menu-body">
     <ul>
-      {nav.map((item, i) => (
+      {nav.map((item) => (
         <li>
           <a class="menu-link" href={item.href} data-menu-link>
-            <span class="menu-no" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
             {item.label}
           </a>
         </li>
       ))}
     </ul>
     <div class="menu-contact">
-      <a class="btn" href="#kontakt" data-menu-link>
-        Dogovori termin
+      <a class="btn" href={links.whatsapp} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} /> Dogovori termin na WhatsAppu
       </a>
       <a class="menu-phone" href={links.tel}>
         <Icon name="phone" size={20} />
         {business.phone.display}
-      </a>
-      <a class="menu-phone" href={links.whatsapp} target="_blank" rel="noopener">
-        <Icon name="whatsapp" size={20} /> WhatsApp
       </a>
     </div>
   </nav>
@@ -93,15 +88,14 @@ const nav = [
     top: 0;
     z-index: 50;
     height: var(--header-h);
-    background: var(--color-blush);
+    background: var(--color-choc);
+    color: var(--color-cream);
     transition:
       transform 350ms var(--ease-out-soft),
-      background-color 300ms ease,
       box-shadow 300ms ease;
   }
   .site-header[data-scrolled] {
-    background: var(--color-paper);
-    box-shadow: 0 1px 0 var(--color-line);
+    box-shadow: 0 10px 24px -18px rgb(0 0 0 / 0.7);
   }
   .site-header[data-hidden] {
     transform: translateY(-100%);
@@ -120,10 +114,11 @@ const nav = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    color: var(--color-blush);
   }
-  .logo-img {
-    width: 64px;
-    height: 46px;
+  .logo {
+    width: 56px;
+    height: 50px;
   }
   .main-nav {
     display: none;
@@ -132,105 +127,115 @@ const nav = [
   .main-nav ul {
     display: flex;
     gap: 36px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .nav-link {
     position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    color: var(--color-cream);
+    font-weight: 500;
+    text-decoration: none;
   }
   .nav-link::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 10px;
+    bottom: 8px;
     height: 1px;
     background: currentColor;
     transform: scaleX(0);
-    transform-origin: right;
+    transform-origin: left;
     transition: transform 300ms var(--ease-out-soft);
   }
   .nav-link:hover::after,
   .nav-link[aria-current="true"]::after {
     transform: scaleX(1);
-    transform-origin: left;
   }
   .bar-end {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     justify-self: end;
-    grid-column: 3;
   }
-  .book {
+  .tel {
     display: none;
+    align-items: center;
+    gap: 8px;
     min-height: 44px;
-    font-size: 0.75rem;
+    padding: 0 16px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(248 233 226 / 0.4);
+    color: var(--color-cream);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 200ms ease;
+  }
+  .tel:hover {
+    background: rgb(248 233 226 / 0.1);
   }
   .menu-btn {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    min-height: 48px;
-    padding-inline: 4px;
-    font-size: 0.75rem;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--color-cream);
+    font: inherit;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    cursor: pointer;
   }
   .menu-lines,
   .menu-lines::before {
     display: block;
-    width: 26px;
-    height: 1.5px;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
     background: currentColor;
-    position: relative;
   }
   .menu-lines {
-    top: -4px;
+    position: relative;
+    margin-top: -6px;
   }
   .menu-lines::before {
     content: "";
+    position: absolute;
     top: 8px;
   }
-  @media (min-width: 640px) {
-    .book {
-      display: inline-flex;
-    }
-  }
-  @media (min-width: 1024px) {
+  @media (min-width: 900px) {
     .main-nav {
       display: block;
+    }
+    .tel {
+      display: inline-flex;
     }
     .menu-btn {
       display: none !important;
     }
   }
 
-  /* --- the menu: a full cherry page */
+  /* --- the phone menu: a full chocolate page */
   .menu {
-    position: fixed;
-    inset: 0;
-    width: 100%;
+    width: 100vw;
+    height: 100dvh;
     max-width: none;
-    height: 100%;
     max-height: none;
     margin: 0;
     padding: 0;
     border: 0;
-    overflow-y: auto;
+    flex-direction: column;
   }
   .menu[open] {
     display: flex;
-    flex-direction: column;
   }
   .menu::backdrop {
-    background: var(--color-cherry);
+    background: var(--color-choc);
   }
   .menu-top {
     display: flex;
@@ -239,57 +244,56 @@ const nav = [
     height: var(--header-h);
   }
   .menu-logo {
-    width: 64px;
-    height: 46px;
-    color: var(--color-paper);
+    width: 56px;
+    height: 50px;
+    color: var(--color-blush);
   }
   .menu-close {
     display: inline-grid;
     place-items: center;
     width: 48px;
     height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(248 233 226 / 0.1);
+    color: var(--color-cream);
+    cursor: pointer;
   }
   .menu-body {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 40px;
-    padding-block: 24px 32px;
+    padding-block: 32px 40px;
+  }
+  .menu-body ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .menu-link {
     display: flex;
-    align-items: baseline;
-    gap: 16px;
+    align-items: center;
     min-height: 64px;
-    padding-block: 6px;
     font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(2.5rem, 11vw, 3.5rem);
+    font-size: 2.5rem;
     line-height: 1.1;
-    border-bottom: 1px solid var(--color-line-light);
-  }
-  .menu-no {
-    font-family: var(--font-sans);
-    font-style: normal;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--color-rose-light);
+    color: var(--color-cream);
+    text-decoration: none;
   }
   .menu-contact {
     display: grid;
-    gap: 6px;
-  }
-  .menu-contact .btn {
-    margin-bottom: 10px;
+    gap: 16px;
+    justify-items: start;
   }
   .menu-phone {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     min-height: 44px;
+    color: var(--color-cream);
     font-weight: 600;
-    color: var(--color-rose-light);
+    font-size: 1.125rem;
+    text-decoration: none;
   }
 </style>

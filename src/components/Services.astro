@@ -1,248 +1,97 @@
 ---
 /**
- * Services, on cherry: one warm colour for the whole scene.
- * A word field (only words that describe the real services), then the four services as a
- * numbered menu beside Kiki, then how booking works. No prices: they are agreed by phone.
+ * 06 Services: the four verified services as a short menu beside Kiki. No prices: they are agreed by phone.
  */
 import { Picture } from "astro:assets";
-import Icon from "./Icon.astro";
 import { services } from "../content/photos";
-import { serviceList, serviceWords, bookingSteps } from "../content/copy";
-import { links } from "../content/business";
+import { serviceList } from "../content/copy";
 ---
 
-<section id="usluge" class="section ground-cherry services" aria-labelledby="usluge-title">
-  <div class="wrap">
-    <h2 id="usluge-title" class="kicker">
-      Usluge salona
-    </h2>
-    <p class="word-field">
-      {serviceWords.map((w, i) => (
-        <>
-          <span>{w}</span>
-          {i < serviceWords.length - 1 ? (
-            <span class="dot" aria-hidden="true">
-              {" · "}
-            </span>
-          ) : (
-            "."
-          )}
-        </>
-      ))}
-    </p>
-
-    <div class="services-grid">
-      <figure class="services-photo">
-        <div class="photo">
-          <Picture
-            src={services.tall.src}
-            alt={services.tall.alt}
-            formats={["avif", "webp"]}
-            widths={[400, 600, 800, 1000]}
-            sizes="(min-width: 1024px) 440px, (min-width: 640px) 60vw, 100vw"
-            quality={70}
-          />
-        </div>
-        <figcaption class="credit">{services.tall.name}</figcaption>
-      </figure>
-
-      <div class="services-menu">
-        <ol class="menu-list">
-          {serviceList.map((s, i) => (
-            <li>
-              <span class="no" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 class="service-name">{s.name}</h3>
-              <p class="soft service-text">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p class="price-note">Cijenu i termin dogovaramo pozivom ili porukom.</p>
-      </div>
-    </div>
-
-    <div class="booking">
-      <h3 class="booking-title">Kako do termina</h3>
-      <ol class="steps">
-        {bookingSteps.map((s, i) => (
+<section id="usluge" class="section ground-pist services" aria-labelledby="usluge-title">
+  <div class="wrap svc-grid">
+    <div class="svc-copy">
+      <h2 id="usluge-title" class="t-h2">
+        Mali izbor, napravljen s pažnjom
+      </h2>
+      <ul class="menu-list" role="list">
+        {serviceList.map((s) => (
           <li>
-            <span class="step-no" aria-hidden="true">
-              {i + 1}
-            </span>
-            <p class="step-name">{s.title}</p>
+            <h3 class="svc-name">{s.name}</h3>
             <p class="soft">{s.text}</p>
           </li>
         ))}
-      </ol>
-      <div class="booking-actions">
-        <a class="btn" href={links.whatsapp} target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={20} /> Pošalji poruku
-        </a>
-        <a class="link" href={links.tel}>
-          <Icon name="phone" size={18} /> Nazovi salon
-        </a>
-      </div>
+      </ul>
+      <p class="price-note">Cijenu i termin dogovaramo pozivom ili porukom.</p>
     </div>
+    <figure class="svc-photo">
+      <div class="photo">
+        <Picture
+          src={services.tall.src}
+          alt={services.tall.alt}
+          formats={["avif", "webp"]}
+          widths={[360, 540, 760]}
+          sizes="(min-width: 760px) 34vw, 80vw"
+          quality={70}
+        />
+      </div>
+      <figcaption class="soft caption">{services.tall.name}, nakon šišanja</figcaption>
+    </figure>
   </div>
 </section>
 
 <style>
-  .services .kicker {
-    color: var(--color-rose-light);
-  }
-
-  /* The word field: the services as the words owners use when they pick their dog up. */
-  .word-field {
-    margin-top: 24px;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(2.25rem, 1rem + 5.4vw, 6.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-  .word-field .dot {
-    color: var(--color-rose);
-    font-style: normal;
-    margin-inline: 0.12em;
-  }
-
-  .services-grid {
+  .svc-grid {
     display: grid;
     gap: 48px;
-    margin-top: clamp(48px, 7vw, 104px);
   }
-  .services-photo .photo {
-    aspect-ratio: 4 / 5;
-    background: var(--color-cherry-ink);
+  .menu-list {
+    margin: clamp(32px, 4vw, 48px) 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .credit {
-    margin-top: 12px;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.25rem;
-    color: var(--color-rose-light);
-  }
-
-  /* The menu: big numbered lines, a hairline between them. */
   .menu-list li {
     display: grid;
-    grid-template-columns: 3rem 1fr;
-    column-gap: 12px;
-    padding-block: 22px;
-    border-top: 1px solid var(--color-line-light);
+    gap: 4px;
+    padding-block: 20px;
+    border-top: 1px solid var(--color-line);
   }
   .menu-list li:last-child {
-    border-bottom: 1px solid var(--color-line-light);
+    border-bottom: 1px solid var(--color-line);
   }
-  .no {
-    grid-row: 1 / span 2;
-    padding-top: 0.7em;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--color-rose-light);
-    font-variant-numeric: tabular-nums;
-  }
-  .service-name {
-    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
-    line-height: 1.05;
-  }
-  .service-text {
-    margin-top: 6px;
-    max-width: 44ch;
+  .svc-name {
+    font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+    line-height: 1.15;
   }
   .price-note {
-    margin-top: 24px;
-    font-weight: 600;
-  }
-
-  /* How booking works: three steps on one line from tablet up. */
-  .booking {
-    margin-top: clamp(56px, 8vw, 112px);
-    padding-top: 28px;
-    border-top: 1px solid var(--color-paper);
-  }
-  .booking-title {
-    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-    font-style: italic;
-    font-weight: 400;
-  }
-  .steps {
-    display: grid;
-    gap: 28px;
+    display: inline-block;
     margin-top: 28px;
-  }
-  .step-no {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 3rem;
-    line-height: 1;
-    color: var(--color-rose);
-  }
-  .step-name {
-    margin-top: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--color-pist);
     font-weight: 600;
-    font-size: 1.125rem;
   }
-  .steps .soft {
-    margin-top: 4px;
-    max-width: 34ch;
+  .svc-photo {
+    margin: 0;
+    width: min(100%, 420px);
   }
-  .booking-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 28px;
-    margin-top: 36px;
+  .svc-photo .photo {
+    aspect-ratio: 3 / 4;
   }
-
-  @media (min-width: 640px) {
-    .services-photo {
-      width: min(70%, 420px);
-    }
-    .steps {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
-    }
+  .svc-photo :global(img) {
+    object-position: 50% 35%;
   }
-
-  @media (min-width: 1024px) {
-    .services-grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 24px;
-      align-items: start;
+  .caption {
+    margin-top: 12px;
+    font-size: 0.9rem;
+  }
+  @media (min-width: 760px) {
+    .svc-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(48px, 7vw, 112px);
+      align-items: center;
     }
-    .services-photo {
-      grid-column: 1 / span 4;
-      width: auto;
-    }
-    .services-menu {
-      grid-column: 6 / span 7;
-    }
-    .menu-list li {
-      grid-template-columns: 4.5rem 1fr;
-      padding-block: 28px;
-    }
-    .menu-list li:first-child {
-      border-top-color: var(--color-paper);
-    }
-    .booking {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 24px;
-    }
-    .booking-title {
-      grid-column: 1 / span 4;
-    }
-    .steps {
-      grid-column: 6 / span 7;
-      margin-top: 0;
-    }
-    .booking-actions {
-      grid-column: 6 / span 7;
+    .svc-photo {
+      justify-self: end;
     }
   }
 </style>

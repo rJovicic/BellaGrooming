@@ -1,9 +1,9 @@
 /**
- * The site's only script (~a few KB with Motion's mini APIs).
+ * The site's only script (a few KB with Motion's mini APIs).
  *
- * Motion is limited on purpose, as the art direction asks:
- *   - the cover enters once on load (masthead letters, the cover star, the headline),
- *   - one dealt moment: Melinda's portrait "develops" like a print the first time it is seen,
+ * Motion is limited on purpose:
+ *   - the hero enters once on load (the headline lines, then the arched window),
+ *   - one dealt moment: the guests step up onto their shelf the first time each shelf is seen,
  *   - hover/press feedback lives in CSS,
  *   - nothing else moves because the page scrolled.
  * Under prefers-reduced-motion everything is shown at rest.
@@ -13,9 +13,8 @@ import { animate, inView, stagger } from "motion";
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/* ---------------------------------------------------------------- cover entrance */
-/* The masthead's letters rise one by one (in CSS, see global.css), Cherry steps up into
-   place, then the headline and the cover lines follow. Once, on load. */
+/* ---------------------------------------------------------------- hero entrance */
+/* The two headline lines, the lead and the actions rise in turn; the window settles in beside them. Once, on load. */
 function heroEnter() {
   const hero = document.querySelector<HTMLElement>("[data-enter]");
   if (!hero || reduced) return;
@@ -36,42 +35,33 @@ function heroEnter() {
 }
 
 /* ---------------------------------------------------------------- the dealt moment */
-/* The photograph comes up out of the paper like a print in the developer tray:
-   pale and colourless first, darks before light tones, then colour, settling from a slight zoom. */
-function pictureDevelops() {
-  document.querySelectorAll<HTMLElement>("[data-develop]").forEach((frame) => {
-    const img = frame.querySelector("img");
-    if (!img || reduced) return;
-    const faint = "grayscale(1) contrast(.55) brightness(1.32)";
-    const arm = () => {
-      img.style.filter = faint;
-      img.style.transform = "scale(1.06)";
-    };
-    const r = frame.getBoundingClientRect();
-    // Arm only while off-screen, so the photo never flashes from colour to grey.
-    if (r.top > window.innerHeight) arm();
-    else return;
+/* The display counter: the first time a shelf comes into view, its guests step up onto it one by one,
+   like pastries set out on a counter in the morning. Armed only while the shelf is below the fold,
+   so nothing visible ever disappears. */
+function shelvesFill() {
+  if (reduced) return;
+  document.querySelectorAll<HTMLElement>("[data-gallery] .shelf").forEach((shelf) => {
+    if (shelf.getBoundingClientRect().top < window.innerHeight) return;
+    const items = shelf.querySelectorAll<HTMLElement>("[data-shelf-item]");
+    items.forEach((el) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(28px)";
+    });
     inView(
-      frame,
+      shelf,
       () => {
         animate(
-          img,
-          {
-            filter: [
-              faint,
-              "grayscale(.8) contrast(.82) brightness(1.14)",
-              "grayscale(.35) contrast(.95) brightness(1.04)",
-              "grayscale(0) contrast(1) brightness(1)",
-            ],
-            transform: ["scale(1.06)", "scale(1)"],
-          },
-          { duration: 1.6, ease: [0.3, 0.2, 0.3, 1], times: [0, 0.3, 0.62, 1] },
-        ).then(() => {
-          img.style.filter = "";
-          img.style.transform = "";
-        });
+          items,
+          { opacity: [0, 1], transform: ["translateY(28px)", "translateY(0px)"] },
+          { duration: 0.8, delay: stagger(0.07), ease },
+        ).then(() =>
+          items.forEach((el) => {
+            el.style.opacity = "";
+            el.style.transform = "";
+          }),
+        );
       },
-      { amount: 0.25 },
+      { amount: 0.3 },
     );
   });
 }
@@ -264,7 +254,7 @@ function anchors() {
 
 heroEnter();
 anchors();
-pictureDevelops();
+shelvesFill();
 header();
 menu();
 lightbox();

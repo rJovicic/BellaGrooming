@@ -5,3 +5,4 @@ package-lock.json
 src/assets/brand/*.svg
 public/*.svg
 .taste-skill
+.impeccable/questions/

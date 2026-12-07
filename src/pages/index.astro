@@ -2,31 +2,30 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import Services from "../components/Services.astro";
+import Experience from "../components/Experience.astro";
 import Gallery from "../components/Gallery.astro";
 import About from "../components/About.astro";
 import Bellissime from "../components/Bellissime.astro";
-import NameStory from "../components/NameStory.astro";
-import Reviews from "../components/Reviews.astro";
+import Services from "../components/Services.astro";
+import Booking from "../components/Booking.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import ActionBar from "../components/ActionBar.astro";
-import { reviewsEnabled } from "../content/reviews";
 ---
 
 <Base
-  title="Bella – salon za njegu ljubimaca | Grooming Poreč"
-  description="Bella je salon za šišanje i njegu pasa i mačaka u Poreču. Nježna, strpljiva njega i uredne frizure. Termin dogovorite pozivom ili porukom na 097 673 0118."
+  title="Bella – salon za njegu pasa i mačaka u Poreču"
+  description="Bella je salon za šišanje i njegu pasa i mačaka u Poreču. Malo njege, puno ljubavi: nježna, strpljiva njega i uredne frizure. Termin dogovorite pozivom ili porukom na 097 673 0118."
 >
   <Header />
   <main id="sadrzaj" tabindex="-1">
     <Hero />
-    <Services />
+    <Experience />
     <Gallery />
     <About />
     <Bellissime />
-    <NameStory />
-    {reviewsEnabled && <Reviews />}
+    <Services />
+    <Booking />
     <Contact />
   </main>
   <Footer />

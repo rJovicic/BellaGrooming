@@ -1,38 +1,50 @@
 @import "tailwindcss";
 
-/* Bella — "mali modni magazin za pse".
-   Fonts are self-hosted (no third-party requests): Bodoni Moda for display (a fashion-magazine didone,
-   with an italic for the warm words), Schibsted Grotesk for text (a newspaper grotesque).
-   Both carry latin-ext, so č ć đ š ž are drawn by the designer, not synthesised. */
-@import "@fontsource-variable/bodoni-moda/standard.css";
-@import "@fontsource-variable/bodoni-moda/standard-italic.css";
-@import "@fontsource-variable/schibsted-grotesk/wght.css";
+/* Bella: "Slastičarnica". A small neighbourhood boutique: chocolate, warm paper, blush and pistachio,
+   with the logo's raspberry paw for actions.
+   Fonts are self-hosted, with no third-party requests:
+     - Young Serif for headlines (soft, round, old shop-sign serif; one weight, used large);
+     - Rethink Sans for text.
+   Both carry latin-ext, so č ć đ š ž come from the type designer, not synthesised.
+   The only handwriting on the page is the salon's own script logo. */
+@import "@fontsource/young-serif/400.css";
+@import "@fontsource-variable/rethink-sans/wght.css";
 
 /* ------------------------------------------------------------------ tokens */
 @theme {
-  --color-paper: #f5eee6; /* base page: warm ivory */
-  --color-blush: #f1dcd6; /* the cover, the lookbook, the reviews */
-  --color-rose: #c98f8f; /* dusty rose: rules, numerals, never body text on light grounds */
-  --color-rose-light: #e8b9b9; /* secondary text on cherry (7.6:1) */
-  --color-cherry: #5e1129; /* deep cherry: dark scenes, buttons (11.5:1 on paper) */
-  --color-cherry-ink: #4a0d20; /* cherry, pressed */
-  --color-ink: #241310; /* text (15.5:1 on paper) */
-  --color-ink-soft: #5a4038; /* secondary text (8.2:1 on paper, 7.2:1 on blush) */
-  --color-paw: #d33274; /* the logo's paw: decoration and large type only */
-  --color-line: rgb(36 19 16 / 0.18);
-  --color-line-light: rgb(245 238 230 / 0.22);
+  /* grounds */
+  --color-choc: #3a2320; /* hero, contact: chocolate field */
+  --color-choc-deep: #2b1917; /* footer, pressed */
+  --color-paper: #fbf3ec; /* the shop's paper */
+  --color-paper-2: #f5e9df; /* a deeper paper for the gallery counter */
+  --color-blush: #f2d6cf; /* Melinda's section, the ribbon */
+  --color-pist: #c4cfa6; /* pistachio: small fields only */
+  --color-pist-soft: #e4e9d3; /* services ground */
+  /* inks (ratios measured against their grounds) */
+  --color-ink: #2b1a17; /* text: 14:1 on paper */
+  --color-ink-soft: #6a4d47; /* secondary: 6.9:1 paper, 5.5:1 blush, 6.1:1 pist-soft */
+  --color-cream: #f8e9e2; /* text on chocolate: 12.3:1 */
+  --color-cream-soft: #d9bdb5; /* secondary on chocolate: 8.2:1 */
+  /* the logo's paw, for actions */
+  --color-rasp: #b8325f; /* button ground: white label 5.7:1 */
+  --color-rasp-ink: #a52a55; /* links and pressed: 6.2:1 paper, 5:1 blush */
+  --color-rasp-light: #e8a3b5; /* accents on chocolate: 7.2:1 */
+  --color-line: rgb(43 26 23 / 0.16);
 
-  --font-display: "Bodoni Moda Variable", "Bodoni 72", "Didot", Georgia, serif;
-  --font-sans: "Schibsted Grotesk Variable", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Rethink Sans Variable", "Helvetica Neue", Arial, system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
   --wrap: 1240px;
-  --gutter: clamp(20px, 5vw, 48px);
-  --header-h: 68px;
-  --section-pad: clamp(72px, 9vw, 136px);
+  --gutter: clamp(20px, 5vw, 56px);
+  --header-h: 72px;
+  --section-pad: clamp(80px, 9vw, 136px);
+  --radius: 16px;
+  --arch: 999px 999px var(--radius) var(--radius);
+  --shadow: 0 18px 40px -18px rgb(43 26 23 / 0.45);
   color-scheme: light;
 }
 
@@ -47,6 +59,9 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     scroll-padding-top: calc(var(--header-h) + 8px);
+    scrollbar-color: var(--color-choc) var(--color-paper-2);
+    accent-color: var(--color-rasp);
+    caret-color: var(--color-rasp);
   }
   body {
     font-size: 1.0625rem;
@@ -58,23 +73,20 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
-  /* The italic is Bella's warm voice inside a headline: "malo *Bella* njege". */
-  h1 em,
-  h2 em,
-  h3 em {
-    font-style: italic;
     font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
   ::selection {
-    background: var(--color-cherry);
-    color: var(--color-paper);
+    background: var(--color-choc);
+    color: var(--color-cream);
   }
   :focus-visible {
     outline: 2px solid currentColor;
@@ -96,16 +108,21 @@
   .section {
     padding-block: var(--section-pad);
   }
-  /* The grounds: one colour per scene. */
   .ground-paper {
     background: var(--color-paper);
+  }
+  .ground-paper-2 {
+    background: var(--color-paper-2);
   }
   .ground-blush {
     background: var(--color-blush);
   }
-  .ground-cherry {
-    background: var(--color-cherry);
-    color: var(--color-paper);
+  .ground-pist {
+    background: var(--color-pist-soft);
+  }
+  .ground-choc {
+    background: var(--color-choc);
+    color: var(--color-cream);
   }
 
   .skip-link {
@@ -114,90 +131,112 @@
     top: 12px;
     z-index: 100;
     padding: 12px 18px;
-    background: var(--color-ink);
-    color: var(--color-paper);
+    border-radius: 999px;
+    background: var(--color-choc);
+    color: var(--color-cream);
     font-weight: 600;
-    transform: translateY(-160%);
+    transform: translateY(-180%);
   }
   .skip-link:focus-visible {
     transform: none;
-    outline-color: var(--color-ink);
+    outline-color: var(--color-choc);
   }
 
-  /* A small all-caps label above a headline, like a magazine's section name. */
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-  .kicker::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: currentColor;
-  }
-  .t-h2 {
-    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
-    line-height: 1;
+  .t-h1 {
+    font-size: clamp(3rem, 1.6rem + 5.4vw, 6rem);
+    line-height: 0.98;
     letter-spacing: -0.025em;
   }
+  .t-h2 {
+    font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem);
+    line-height: 1.04;
+  }
+  .t-h3 {
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+    line-height: 1.15;
+  }
   .t-lead {
-    font-size: clamp(1.125rem, 1.03rem + 0.35vw, 1.3125rem);
+    font-size: clamp(1.125rem, 1.04rem + 0.3vw, 1.25rem);
     line-height: 1.55;
   }
   .soft {
     color: var(--color-ink-soft);
   }
-  .ground-cherry .soft {
-    color: var(--color-rose-light);
+  .ground-choc .soft {
+    color: var(--color-cream-soft);
+  }
+  .measure {
+    max-width: 62ch;
   }
 
-  /* --- one button: a solid editorial block, square, small caps */
+  /* --- the one primary button: a raspberry pill */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75em;
+    gap: 0.6em;
     min-height: 54px;
-    padding: 0 1.75em;
-    background: var(--color-cherry);
-    color: var(--color-paper);
-    font-size: 0.875rem;
+    padding: 0 1.6em;
+    border-radius: 999px;
+    background: var(--color-rasp);
+    color: #fff;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 1rem;
+    text-decoration: none;
     transition:
       background-color 200ms ease,
-      transform 200ms var(--ease-out-soft);
+      transform 200ms var(--ease-out-soft),
+      box-shadow 200ms ease;
   }
   .btn:hover {
-    background: var(--color-cherry-ink);
+    background: var(--color-rasp-ink);
     transform: translateY(-2px);
+    box-shadow: 0 10px 22px -12px rgb(165 42 85 / 0.8);
   }
   .btn:active {
     transform: translateY(1px) scale(0.985);
+    box-shadow: none;
   }
-  .ground-cherry .btn {
-    background: var(--color-paper);
-    color: var(--color-cherry);
-  }
-  .ground-cherry .btn:hover {
-    background: var(--color-blush);
-  }
-  /* The focus ring takes the ground's ink, not the label's colour, so it stands off the button. */
   .btn:focus-visible {
-    outline-color: var(--color-cherry);
+    outline-color: var(--color-rasp-ink);
   }
-  .ground-cherry .btn:focus-visible {
-    outline-color: var(--color-paper);
+  .ground-choc .btn:focus-visible {
+    outline-color: var(--color-cream);
   }
-  .btn .arrow,
-  .link .arrow {
+  /* A quieter pill for a second action (phone), outlined in the ground's ink. */
+  .btn-line {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .btn-line:hover {
+    background: rgb(43 26 23 / 0.06);
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .ground-choc .btn-line:hover {
+    background: rgb(248 233 226 / 0.1);
+  }
+
+  /* --- the text link: underline that draws away on hover */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-rasp-ink);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 100% 1px no-repeat;
+    transition: background-size 320ms var(--ease-out-soft);
+  }
+  .ground-choc .link {
+    color: var(--color-cream);
+  }
+  .link:hover {
+    background-size: 0% 1px;
+    background-position: 100% calc(100% - 9px);
+  }
+  .arrow {
     transition: transform 250ms var(--ease-out-soft);
   }
   .btn:hover .arrow,
@@ -205,26 +244,12 @@
     transform: translateX(4px);
   }
 
-  /* --- the text link: an underline that draws away on hover */
-  .link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55em;
-    min-height: 44px;
-    font-weight: 600;
-    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat;
-    transition: background-size 320ms var(--ease-out-soft);
-  }
-  .link:hover {
-    background-size: 0% 1px;
-    background-position: 100% calc(100% - 10px);
-  }
-
-  /* --- photographs: square corners, no frames; a gentle zoom inside the crop on hover */
+  /* --- photographs: rounded 16px (an arch only for the hero window); gentle zoom inside the crop */
   .photo {
     position: relative;
     overflow: hidden;
-    background: var(--color-blush);
+    border-radius: var(--radius);
+    background: var(--color-paper-2);
   }
   .photo img {
     width: 100%;
@@ -244,23 +269,28 @@
     -webkit-mask: var(--logo) center / contain no-repeat;
     mask: var(--logo) center / contain no-repeat;
   }
+
+  /* The ribbon: the striped seam of a boutique box, between the hero and the page. */
+  .ribbon {
+    height: 14px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-blush) 0 14px,
+      var(--color-paper) 14px 28px
+    );
+  }
 }
 
 /* ------------------------------------------------------------------ motion helpers */
-/* The cover's parts wait for the entrance; if the script never runs they appear after 1.2s anyway. */
+/* The hero's parts wait for the entrance; if the script never runs they appear after 1.2s anyway. */
 .m-enter [data-enter-item],
 .m-enter [data-enter-photo] {
   opacity: 0;
   animation: enter-fallback 0.6s ease 1.2s forwards;
 }
-/* The masthead's letters rise out of their baseline (clipped there by .masthead), in CSS from
-   the first paint, without a fade: the page's largest text never waits for the script. */
-.m-enter [data-enter-letter] {
-  animation: letter-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 70ms) both;
-}
-@keyframes letter-rise {
-  from {
-    transform: translateY(45%);
+@keyframes enter-fallback {
+  to {
+    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {

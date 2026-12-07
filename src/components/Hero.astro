@@ -1,302 +1,161 @@
 ---
 /**
- * The cover. A fashion-magazine cover for a dog salon: the "Bella" masthead across the top,
- * this issue's cover star (Cherry, cut out of her photo) in front of its lower half, the headline on the left and three cover lines on the right.
- * Phones: the headline and the button come first, then the masthead and Cherry, then the lines.
+ * 01 Welcome. One window, one message, one action.
+ * Cherry stands in an arched shop window; the salon's logo sits on it like the sticker seal on a boutique box.
  */
 import { Picture } from "astro:assets";
 import Icon from "./Icon.astro";
+import logo from "../assets/brand/bella-logo.svg?url";
 import { hero } from "../content/photos";
-import { heroCopy, coverLines } from "../content/copy";
-
-const [before, after] = heroCopy.title.split("Bella");
-const masthead = [..."Bella"];
+import { heroCopy } from "../content/copy";
+import { business, links } from "../content/business";
 ---
 
-<section id="pocetna" class="cover ground-blush" aria-labelledby="hero-title" data-enter>
-  <div class="wrap cover-grid">
-    <div class="cover-text">
-      <p class="kicker cover-eyebrow" data-enter-item>
-        {heroCopy.eyebrow}
-      </p>
-      <h1 id="hero-title" class="cover-title" data-enter-item>
-        {before}
-        <em>Bella</em>
-        {after}
+<section id="pocetna" class="hero ground-choc" aria-labelledby="hero-title" data-enter>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="t-h1 hero-title">
+        <span class="l1" data-enter-item>
+          {heroCopy.title[0]}
+        </span>{" "}
+        <span class="l2" data-enter-item>
+          {heroCopy.title[1]}
+        </span>
       </h1>
-      <p class="cover-lead soft" data-enter-item>
+      <p class="t-lead hero-lead" data-enter-item>
         {heroCopy.lead}
       </p>
-      <div class="cover-actions" data-enter-item>
-        <a class="btn" href="#kontakt">
-          {heroCopy.primary} <Icon name="arrow" size={18} class="arrow" />
+      <div class="hero-actions" data-enter-item>
+        <a class="btn" href={links.whatsapp} target="_blank" rel="noopener" data-hero-cta>
+          <Icon name="whatsapp" size={20} />
+          {heroCopy.primary}
         </a>
-        <a class="link" href="#galerija">
-          {heroCopy.secondary}
+        <a class="link" href={links.tel}>
+          ili nazovite {business.phone.display}
         </a>
       </div>
     </div>
 
-    <div class="cover-stage">
-      <p class="masthead" aria-hidden="true">
-        {masthead.map((ch, i) => (
-          <span data-enter-letter style={`--i:${i}`}>
-            {ch}
-          </span>
-        ))}
-      </p>
-      <div class="cover-star" data-enter-photo>
+    <figure class="hero-figure" data-enter-photo>
+      <div class="window">
         <Picture
           src={hero.src}
           alt={hero.alt}
+          widths={[420, 640, 900]}
+          sizes="(min-width: 760px) 42vw, 88vw"
           formats={["avif", "webp"]}
-          widths={[360, 520, 720, 900]}
-          sizes="(min-width: 1024px) 45vw, 86vw"
           loading="eager"
           fetchpriority="high"
-          quality={72}
+          class="window-img"
         />
       </div>
-    </div>
-
-    <nav class="cover-lines" aria-label="U ovom broju" data-enter-item>
-      <p class="cover-lines-title">U ovom broju</p>
-      <ol>
-        {coverLines.map((line) => (
-          <li>
-            <a href={line.href}>
-              <span class="no">{line.no}</span>
-              <span class="txt">{line.text}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+      <span class="seal" aria-hidden="true">
+        <img src={logo} alt="" width="96" height="95" />
+      </span>
+      <figcaption class="hero-caption">{hero.name}, nakon njege</figcaption>
+    </figure>
   </div>
 </section>
+<div class="ribbon" aria-hidden="true"></div>
 
 <style>
-  .cover {
-    position: relative;
-    overflow: hidden;
-    padding-top: clamp(20px, 4vw, 40px);
+  .hero {
+    padding-block: clamp(16px, 3vw, 48px) clamp(64px, 7vw, 112px);
   }
-
-  /* ---------------- phones and tablets: a column */
-  .cover-grid {
-    display: flex;
-    flex-direction: column;
+  .hero-grid {
+    display: grid;
+    gap: 40px;
+    align-items: center;
   }
-  .cover-eyebrow {
-    color: var(--color-cherry);
+  .hero-title {
+    font-size: clamp(3rem, 1rem + 4.6vw, 5.5rem);
   }
-  .cover-title {
-    margin-top: 16px;
-    font-size: clamp(2.375rem, 1.6rem + 3.4vw, 3.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    max-width: 14ch;
+  .hero-title span {
+    display: block;
   }
-  .cover-title em {
-    color: var(--color-cherry);
+  .hero-title .l1 {
+    color: var(--color-blush);
   }
-  .cover-lead {
-    margin-top: 16px;
-    max-width: 34ch;
-    font-size: 1.0625rem;
+  .hero-lead {
+    max-width: 40ch;
+    margin-top: 24px;
+    color: var(--color-cream-soft);
   }
-  .cover-actions {
+  .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 28px;
-    margin-top: 24px;
+    gap: 12px 24px;
+    margin-top: 32px;
   }
-
-  /* The masthead sits behind the dog: his head hides part of the letters. */
-  .cover-stage {
+  .hero-figure {
     position: relative;
-    margin-top: clamp(28px, 6vw, 48px);
-    display: grid;
-  }
-  .masthead {
-    grid-area: 1 / 1;
-    align-self: start;
+    margin: 0;
+    order: -1;
+    width: min(76%, 330px);
     justify-self: center;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-optical-sizing: auto;
-    font-size: 40vw;
-    line-height: 0.78;
-    letter-spacing: -0.045em;
-    color: var(--color-cherry);
-    white-space: nowrap;
-    user-select: none;
-    pointer-events: none;
   }
-  .masthead span {
-    display: inline-block;
+  .window {
+    overflow: hidden;
+    border-radius: var(--arch);
+    aspect-ratio: 1 / 1.08;
+    background: var(--color-choc-deep);
   }
-  /* The entrance clip: letters rise from behind the baseline; nothing is cut above it. */
-  .masthead {
-    clip-path: inset(-50% -10% 0 -10%);
-  }
-  .cover-star {
-    grid-area: 1 / 1;
-    position: relative;
-    z-index: 1;
-    justify-self: center;
-    width: min(92%, 480px);
-    margin-top: 15vw;
-  }
-  .cover-star :global(img) {
+  .window :global(img) {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
+  }
+  .seal {
+    position: absolute;
+    right: -36px;
+    bottom: 18px;
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: var(--color-paper);
+    box-shadow: var(--shadow);
+    transform: rotate(-8deg);
+  }
+  .seal img {
+    width: 66px;
     height: auto;
   }
-
-  /* The cover lines: the dog stands on their top rule. */
-  .cover-lines {
-    position: relative;
-    z-index: 2;
-    border-top: 1px solid var(--color-ink);
-    padding-block: 18px 28px;
-  }
-  .cover-lines-title {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-ink-soft);
-  }
-  .cover-lines ol {
-    display: grid;
-    margin-top: 6px;
-  }
-  .cover-lines a {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    min-height: 48px;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--color-line);
-  }
-  .cover-lines li:last-child a {
-    border-bottom: 0;
-  }
-  .cover-lines .no {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--color-cherry);
-    font-variant-numeric: tabular-nums;
-  }
-  .cover-lines .txt {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.375rem;
-    line-height: 1.15;
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
-    transition: background-size 320ms var(--ease-out-soft);
-  }
-  .cover-lines a:hover .txt {
-    background-size: 100% 1px;
+  .hero-caption {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--color-cream-soft);
   }
 
-  @media (min-width: 640px) {
-    .masthead {
-      font-size: 34vw;
+  @media (min-width: 760px) {
+    .hero-title span {
+      white-space: nowrap;
     }
-    .cover-star {
-      width: min(62%, 460px);
-      margin-top: 11vw;
+    .hero-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(40px, 6vw, 96px);
     }
-    .cover-lines ol {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-    .cover-lines a {
-      flex-direction: column;
-      gap: 6px;
-      border-bottom: 0;
-    }
-  }
-
-  /* ---------------- desktop: the magazine cover */
-  /* Three rows: the masthead across the full width; the headline on the left with Cherry on
-     the right, her head rising in front of the masthead's lower half; the cover lines as a
-     strip she stands on. */
-  @media (min-width: 1024px) {
-    .cover {
-      padding-top: 4px;
-    }
-    .cover-grid {
-      --w: min(var(--wrap), 100vw - 2 * var(--gutter));
-      --fs: calc(var(--w) / 2.55);
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-template-rows: auto auto auto;
-      column-gap: 24px;
-    }
-    .cover-stage {
-      display: contents;
-    }
-    .masthead {
-      grid-column: 1 / -1;
-      grid-row: 1;
-      justify-self: start;
-      font-size: var(--fs);
-      margin-left: -0.04em;
-    }
-    .cover-star {
-      grid-column: 6 / -1;
-      grid-row: 1 / 3;
-      align-self: end;
-      justify-self: end;
+    .hero-figure {
+      order: 0;
       width: 100%;
-      margin: 0;
-      translate: 3% 0;
+      max-width: 520px;
+      justify-self: end;
     }
-    .cover-text {
-      grid-column: 1 / span 5;
-      grid-row: 2;
-      align-self: end;
-      position: relative;
-      z-index: 2;
-      padding-block: clamp(24px, 3vw, 40px) clamp(32px, 4vw, 48px);
+    .window {
+      aspect-ratio: 4 / 5;
     }
-    .cover-title {
-      font-size: clamp(2.5rem, 0.9rem + 2.3vw, 3.5rem);
-      max-width: 12ch;
+    .seal {
+      right: auto;
+      left: -52px;
+      bottom: 64px;
+      width: 136px;
+      height: 136px;
     }
-    .cover-lead {
-      max-width: 34ch;
-    }
-    .cover-lines {
-      grid-column: 1 / -1;
-      grid-row: 3;
-      padding-block: 0 clamp(32px, 4vw, 48px);
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 24px;
-    }
-    .cover-lines-title {
-      grid-column: 1 / span 3;
-      padding-top: 22px;
-    }
-    .cover-lines ol {
-      grid-column: 4 / -1;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      margin-top: 0;
-    }
-    .cover-lines a {
-      flex-direction: column;
-      gap: 4px;
-      border-bottom: 0;
-      padding-block: 18px 4px;
-    }
-    .cover-lines .txt {
-      font-size: 1.375rem;
+    .seal img {
+      width: 98px;
     }
   }
 </style>

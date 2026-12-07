@@ -26,8 +26,7 @@ import loki from "../assets/photos/loki.jpg";
 import mica from "../assets/photos/mica.jpg";
 import certVet from "../assets/photos/certifikat-veterina.jpg";
 import certHit from "../assets/photos/certifikat-hit-dog.jpg";
-// Cover-star cut-out (scripts/make-posters.py): the white wall made transparent, cropped above the table.
-import cherryCutout from "../assets/photos/poster/cherry.png";
+import cherry from "../assets/photos/cherry.jpg";
 
 export interface Photo {
   src: ImageMetadata;
@@ -41,8 +40,8 @@ const dog = (src: ImageMetadata, name: string, look: string): Photo => ({
   alt: `${name}, ${look}, nakon njege u salonu Bella`,
 });
 
-/** The cover star: a cut-out standing on the cover's bottom edge, in front of the masthead. */
-export const hero = dog(cherryCutout, "Cherry", "riđi kovrčavi pas mekane, raščešljane dlake");
+/** The hero window: Cherry, in her own photo, uncut. */
+export const hero = dog(cherry, "Cherry", "riđi kovrčavi pas mekane, raščešljane dlake");
 
 /** Services: one tall portrait beside the menu. */
 export const services = {
@@ -50,27 +49,27 @@ export const services = {
 };
 /** Mila is the dog in the featured review, so her portrait sits beside it. */
 export const reviewPhoto = dog(mila, "Mila", "bijelo-crni pas koji leži na stolu");
-/** The back cover: Benito gives Melinda his paw. */
+/** "Njega kod Melinde": Benito gives Melinda his paw. */
 export const contactPhoto: Photo = {
   src: benito,
   name: "Benito",
   alt: "Benito, crni kovrčavi pas, pruža šapu Melindi na stolu za šišanje",
 };
 
-/** The lookbook, in reading order (left to right, top to bottom on desktop). */
+/** The display counter (Vitrina), two shelves in reading order. Hugo leads as the large portrait. */
 export const gallery: Photo[] = [
   dog(hugo, "Hugo", "smeđi kovrčavi pas s okruglo oblikovanom frizurom"),
   dog(kony, "Kony", "mali bijeli pas nasmiješene njuške"),
-  dog(pom, "Pom", "riđe-bijeli pas guste dlake i šiljastih ušiju"),
+  dog(santos, "Santos", "svijetlosmeđi kovrčavi pas s leptir-mašnom"),
   dog(lily, "Lily", "crno-bijeli pas s dugim ušima"),
+  dog(pom, "Pom", "riđe-bijeli pas guste dlake i šiljastih ušiju"),
+  dog(tedy, "Tedy", "bijeli kovrčavi pas okrugle glave"),
   dog(budy, "Budy", "svijetli pas šiljastih ušiju"),
   dog(snow, "Snow", "bijeli pas koji leži na stolu"),
   dog(oli, "Oli", "mali pas s ružičastom ogrlicom"),
   dog(toby, "Toby", "bijeli pas okrugle frizure"),
   dog(pipo, "Pipo", "bijelo-sivi pas s dugim ušima"),
-  dog(santos, "Santos", "svijetlosmeđi kovrčavi pas s leptir-mašnom"),
   dog(foxy, "Foxy Blue", "crno-bijeli pas s mrljama na prsima"),
-  dog(tedy, "Tedy", "bijeli kovrčavi pas okrugle glave"),
 ];
 
 export const about = {

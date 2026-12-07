@@ -43,6 +43,7 @@ Impeccable's concept roll was dealt from this list, offline and without challeng
 This is the most personal concept: Melinda's portrait leads, and the gallery is a guest-book spread with italic names. Brygada 1918 with Commissioner.
 
 It was not chosen because:
+
 - bisque plus a serif is the most generic "warm AI" look of the three;
 - the hero photo's certificate wall is busy at phone size;
 - the identity disappears without the logo.
@@ -56,6 +57,7 @@ It was not chosen because:
 Shutter green and Istrian stone, with an arched shop window. Bona Nova with Albert Sans.
 
 It was not chosen because:
+
 - it reads closer to a restaurant or hotel than a grooming boutique;
 - it is furthest from the owner's mood image (cream, burgundy, blush);
 - "this week in the window" would imply a fresh weekly update the salon cannot promise.
@@ -64,8 +66,8 @@ It was not chosen because:
 
 ## Scores (1–5)
 
-| | Warm and personal | Without the logo | Honest with table photos | Booking clarity | Cost (a11y, perf) | Total |
-| --- | --- | --- | --- | --- | --- | --- |
-| A | 5 | 4 | 5 | 5 | 4 | **23** |
-| B | 5 | 3 | 4 | 4 | 5 | 21 |
-| C | 4 | 4 | 4 | 4 | 4 | 20 |
+|     | Warm and personal | Without the logo | Honest with table photos | Booking clarity | Cost (a11y, perf) | Total  |
+| --- | ----------------- | ---------------- | ------------------------ | --------------- | ----------------- | ------ |
+| A   | 5                 | 4                | 5                        | 5               | 4                 | **23** |
+| B   | 5                 | 3                | 4                        | 4               | 5                 | 21     |
+| C   | 4                 | 4                | 4                        | 4               | 4                 | 20     |

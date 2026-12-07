@@ -1,6 +1,6 @@
 /**
  * Renders the share image (1200x630), the apple-touch-icon and the SVG favicon
- * from the brand assets and the cover cut-out. Run after changing the cover photo or the logo:
+ * from the brand assets and the hero photo (Cherry). Run after changing the hero photo or the logo:
  *
  *   node scripts/make-social.mjs
  *
@@ -18,7 +18,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const file = (p) => "file://" + resolve(root, p);
 const font = (p) => file(`node_modules/${p}`);
 
-// ---- favicon: the logo's paw on its own, in the site's deep cherry
+// ---- favicon: the logo's paw on its own, in the site's raspberry
 const script = readFileSync(resolve(root, "src/assets/brand/bella-script.svg"), "utf8");
 const paw = script.match(/<path[^>]*fill="var\(--logo-paw[^"]*"[^>]*d="([^"]+)"/)?.[1];
 if (!paw) throw new Error("paw path not found in bella-script.svg");
@@ -29,16 +29,16 @@ const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Mat
 const size = Math.max(x1 - x0, y1 - y0) * 1.18;
 const vx = (x0 + x1) / 2 - size / 2;
 const vy = (y0 + y1) / 2 - size / 2;
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${size.toFixed(1)} ${size.toFixed(1)}"><path fill="#5e1129" fill-rule="evenodd" d="${paw}"/></svg>\n`;
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${size.toFixed(1)} ${size.toFixed(1)}"><path fill="#b8325f" fill-rule="evenodd" d="${paw}"/></svg>\n`;
 writeFileSync(resolve(root, "public/favicon.svg"), favicon);
 
 const browser = await chromium.launch();
 
-// ---- apple-touch-icon 180x180: paw on blush
+// ---- apple-touch-icon 180x180: paw on warm paper
 {
   const page = await browser.newPage({ viewport: { width: 180, height: 180 } });
   await page.setContent(
-    `<body style="margin:0;background:#f1dcd6;display:grid;place-items:center;height:180px">${favicon.replace("<svg ", '<svg width="120" height="120" ')}</body>`,
+    `<body style="margin:0;background:#fbf3ec;display:grid;place-items:center;height:180px">${favicon.replace("<svg ", '<svg width="120" height="120" ')}</body>`,
   );
   await page.screenshot({ path: resolve(root, "public/apple-touch-icon.png") });
   await page.close();
@@ -53,22 +53,26 @@ const browser = await chromium.launch();
   writeFileSync(
     html,
     `<!doctype html><html><head><style>
-    @font-face { font-family: Bodoni; src: url(${font("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2")}) format("woff2"); font-weight: 400 900; }
-    @font-face { font-family: Bodoni; font-style: italic; src: url(${font("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-italic.woff2")}) format("woff2"); font-weight: 400 900; }
-    @font-face { font-family: Bodoni; src: url(${font("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-ext-standard-normal.woff2")}) format("woff2"); font-weight: 400 900; unicode-range: U+0100-024F; }
-    @font-face { font-family: Schibsted; src: url(${font("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")}) format("woff2"); font-weight: 400 900; }
-    @font-face { font-family: Schibsted; src: url(${font("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-ext-wght-normal.woff2")}) format("woff2"); font-weight: 400 900; unicode-range: U+0100-024F; }
-    body { margin:0; width:1200px; height:630px; background:#f1dcd6; color:#241310; font-family: Schibsted; position:relative; overflow:hidden; }
-    .mast { position:absolute; left:52px; top:18px; margin:0; font-family: Bodoni; font-weight:600; font-size: 400px; line-height:.78; letter-spacing:-.045em; text-transform:none; color:#5e1129; }
-    .star { position:absolute; right:40px; bottom:0; width:560px; }
-    .t { position:absolute; left:64px; bottom:56px; width:520px; }
-    h1 { font-family: Bodoni; font-weight:500; font-size: 52px; line-height:1.02; letter-spacing:-.03em; margin:14px 0 0; }
-    h1 em { font-style: italic; font-weight: 400; color:#5e1129; }
-    p { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color:#5e1129; }
+    @font-face { font-family: Young; src: url(${font("@fontsource/young-serif/files/young-serif-latin-400-normal.woff2")}) format("woff2"); }
+    @font-face { font-family: Young; src: url(${font("@fontsource/young-serif/files/young-serif-latin-ext-400-normal.woff2")}) format("woff2"); unicode-range: U+0100-024F; }
+    @font-face { font-family: Rethink; src: url(${font("@fontsource-variable/rethink-sans/files/rethink-sans-latin-wght-normal.woff2")}) format("woff2"); font-weight: 400 800; }
+    @font-face { font-family: Rethink; src: url(${font("@fontsource-variable/rethink-sans/files/rethink-sans-latin-ext-wght-normal.woff2")}) format("woff2"); font-weight: 400 800; unicode-range: U+0100-024F; }
+    body { margin:0; width:1200px; height:630px; background:#3a2320; color:#f8e9e2; font-family: Rethink; position:relative; overflow:hidden; }
+    .ribbon { position:absolute; left:0; right:0; bottom:0; height:14px; background: repeating-linear-gradient(90deg,#f2d6cf 0 14px,#fbf3ec 14px 28px); }
+    .win { position:absolute; right:72px; top:56px; width:410px; height:520px; border-radius: 999px 999px 16px 16px; overflow:hidden; }
+    .win img { width:100%; height:100%; object-fit:cover; object-position:50% 28%; }
+    .seal { position:absolute; right:420px; bottom:84px; width:132px; height:132px; border-radius:50%; background:#fbf3ec; display:grid; place-items:center; transform:rotate(-8deg); box-shadow:0 18px 40px -18px rgba(0,0,0,.6); }
+    .seal img { width:96px; }
+    .t { position:absolute; left:72px; top:150px; width:560px; }
+    h1 { font-family: Young; font-weight:400; font-size: 92px; line-height:.98; letter-spacing:-.025em; margin:0; }
+    h1 span { display:block; }
+    h1 .l1 { color:#f2d6cf; }
+    p { margin: 28px 0 0; font-size: 26px; color:#d9bdb5; }
   </style></head><body>
-    <p class="mast">Bella</p>
-    <img class="star" src="${file("src/assets/photos/poster/cherry.png")}">
-    <div class="t"><p>Salon za njegu ljubimaca · Poreč</p><h1>Svaka šapica zaslužuje malo <em>Bella</em> njege.</h1></div>
+    <div class="t"><h1><span class="l1">Malo njege.</span><span>Puno ljubavi.</span></h1><p>Salon za njegu pasa i mačaka · Poreč</p></div>
+    <div class="win"><img src="${file("src/assets/photos/cherry.jpg")}"></div>
+    <div class="seal"><img src="${file("src/assets/brand/bella-logo.svg")}"></div>
+    <div class="ribbon"></div>
   </body></html>`,
   );
   await page.goto("file://" + html, { waitUntil: "load" });

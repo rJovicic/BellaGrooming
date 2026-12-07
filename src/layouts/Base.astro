@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import displayLatin from "@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2?url";
+import displayLatin from "@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url";
 import { business } from "../content/business";
 import ogImage from "../assets/social/og.jpg";
 import { getImage } from "astro:assets";
@@ -57,7 +57,7 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <script is:inline>
-      // Hide the cover's parts until the entrance runs (never under reduced motion; a CSS fallback reveals them).
+      // Hide the hero's parts until the entrance runs (never under reduced motion; a CSS fallback reveals them).
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
         document.documentElement.classList.add("m-enter");
     </script>
@@ -65,7 +65,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#f1dcd6" />
+    <meta name="theme-color" content="#3a2320" />
     <meta name="format-detection" content="telephone=no" />
 
     <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />

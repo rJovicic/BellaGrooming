@@ -1,0 +1,179 @@
+---
+/**
+ * 02 The Bella experience. There is no photo of Melinda at work beyond Benito's paw in her hand,
+ * so that one photo carries the section; the owners' own words carry the rest.
+ */
+import { Picture } from "astro:assets";
+import { contactPhoto as benito, reviewPhoto as mila } from "../content/photos";
+import { experienceCopy as copy } from "../content/copy";
+import { reviewsEnabled, featured, reviews } from "../content/reviews";
+---
+
+<section id="njega" class="section ground-paper experience" aria-labelledby="njega-title">
+  <div class="wrap exp-grid">
+    <figure class="exp-photo">
+      <div class="photo">
+        <Picture
+          src={benito.src}
+          alt={benito.alt}
+          widths={[400, 640, 880]}
+          sizes="(min-width: 760px) 40vw, 92vw"
+          formats={["avif", "webp"]}
+        />
+      </div>
+    </figure>
+    <div class="exp-copy">
+      <h2 id="njega-title" class="t-h2">
+        {copy.title}
+      </h2>
+      <p class="t-lead soft exp-lead">{copy.lead}</p>
+      <ul class="points" role="list">
+        {copy.points.map((p) => (
+          <li>
+            <h3 class="point-title">{p.title}</h3>
+            <p class="soft">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  {reviewsEnabled && (
+    <div class="wrap reviews" aria-labelledby="recenzije-title">
+      <h2 id="recenzije-title" class="t-h3 reviews-title">
+        {copy.reviewsTitle}
+      </h2>
+      <figure class="featured">
+        <div class="photo featured-photo">
+          <Picture
+            src={mila.src}
+            alt={mila.alt}
+            widths={[240, 400]}
+            sizes="200px"
+            formats={["avif", "webp"]}
+          />
+        </div>
+        <div>
+          <blockquote class="featured-quote">
+            <p>„{featured.text}“</p>
+          </blockquote>
+          <figcaption class="soft about">Vlasnica, {featured.about}</figcaption>
+        </div>
+      </figure>
+      <ul class="quotes" role="list">
+        {reviews.map((r) => (
+          <li>
+            <blockquote>
+              <p>„{r.text}“</p>
+            </blockquote>
+            <p class="soft about">{r.about}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+
+<style>
+  .exp-grid {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  .exp-photo {
+    margin: 0;
+  }
+  .exp-photo .photo {
+    aspect-ratio: 4 / 5;
+  }
+  .exp-photo :global(img) {
+    object-position: 40% 60%;
+  }
+  .exp-lead {
+    margin-top: 18px;
+    max-width: 44ch;
+  }
+  .points {
+    display: grid;
+    gap: 22px;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .points li {
+    padding-top: 20px;
+    border-top: 1px solid var(--color-line);
+  }
+  .point-title {
+    font-size: 1.375rem;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .points p {
+    max-width: 46ch;
+  }
+
+  .reviews {
+    margin-top: clamp(80px, 10vw, 140px);
+  }
+  .reviews-title {
+    margin-bottom: 28px;
+  }
+  .featured {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--radius);
+    background: var(--color-blush);
+  }
+  .featured-photo {
+    width: 140px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .featured-quote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+    line-height: 1.3;
+    max-width: 40ch;
+  }
+  .about {
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+  .quotes {
+    display: grid;
+    gap: 0 56px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .quotes li {
+    padding-block: 24px;
+    border-top: 1px solid var(--color-line);
+  }
+  .quotes blockquote {
+    margin: 0;
+    max-width: 58ch;
+  }
+
+  @media (min-width: 760px) {
+    .exp-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(48px, 7vw, 112px);
+    }
+    .featured {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+    .featured-photo {
+      width: 180px;
+    }
+    .quotes {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

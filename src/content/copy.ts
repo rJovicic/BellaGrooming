@@ -4,31 +4,39 @@
  * present tense ("budućeg salona" → "salona"). [OWNER] to approve the edits.
  */
 
+/** [OWNER] to approve: the hero line is the brief's message; the lead is written from the site's facts. */
 export const heroCopy = {
-  eyebrow: "Salon za njegu ljubimaca · Poreč",
-  /** Rendered with "Bella" in italic. */
-  title: "Svaka šapica zaslužuje malo Bella njege.",
-  lead: "Pažljiva njega, uredne frizurice i puno ljubavi za vaše četveronožne prijatelje.",
-  primary: "Dogovori termin",
-  secondary: "Pogledaj radove",
+  title: ["Malo njege.", "Puno ljubavi."],
+  lead: "Bella je mali salon za njegu pasa i mačaka u Poreču. Melinda se brine o svakom ljubimcu, mirno i bez žurbe, i vraća vam ga urednog i mirisnog.",
+  primary: "Dogovori termin na WhatsAppu",
 };
 
-/** The cover's "cover lines": each one is a fact from the services list, the reviews or the owner's text. */
-export const coverLines = [
-  { no: "01", text: "Šišanje, kupanje, nokti i uši", href: "#usluge" },
-  { no: "02", text: "Dobrodošle su i mace", href: "#usluge" },
-  { no: "03", text: "Upoznajte Melindu", href: "#o-meni" },
-];
+/** "Njega kod Melinde": written for the site from Melinda's text and the reviews. [OWNER] to approve. */
+export const experienceCopy = {
+  title: "Njega bez žurbe, s puno strpljenja",
+  lead: "Ljubimac kod Melinde ima vremena da se opusti. Tek kad se osjeća sigurno, počinje njega.",
+  points: [
+    {
+      title: "Polako i nježno",
+      text: "Bez žurbe i gužve. Vlasnici u recenzijama najčešće pišu da je bila nježna, strpljiva i pažljiva.",
+    },
+    {
+      title: "Po mjeri dlake i naravi",
+      text: "Frizura i njega kakvu traže dlaka, pasmina i narav vašeg ljubimca, uz vaše želje.",
+    },
+    {
+      title: "Natrag uredan i mirisan",
+      text: "Ošišan, okupan i raščešljan, s urednim noktima i čistim ušima.",
+    },
+  ],
+  reviewsTitle: "Što kažu vlasnici",
+};
 
-/** The services "word field": only words that describe the salon's real services and reviews. */
-export const serviceWords = [
-  "ošišani",
-  "okupani",
-  "raščešljani",
-  "mirisni",
-  "uredni nokti",
-  "čiste uši",
-];
+/** The display counter. [OWNER] to approve. */
+export const galleryCopy = {
+  title: "Naši mali gosti",
+  lead: "Svaki od njih bio je kod nas na njezi. Imena su njihova, fotografije su iz salona.",
+};
 
 /** How booking works, from the facts on the site (phone, WhatsApp, one pet per appointment). [OWNER] to confirm. */
 export const bookingSteps = [
