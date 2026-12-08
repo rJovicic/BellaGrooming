@@ -34,7 +34,7 @@ type Item = {
 // ms between items (mask: between lines of a heading).
 const STEP = { mask: 110, unwrap: 0, set: 70, draw: 90 } as const;
 // Longest CSS transition per verb (ms), to know when the attributes can go.
-const LONGEST = { mask: 900, unwrap: 1200, set: 800, draw: 1000 } as const;
+const LONGEST = { mask: 900, unwrap: 1200, set: 700, draw: 1000 } as const;
 // A fast fling can bring a whole list in at once; its cascade stops growing after this many steps.
 const CASCADE = 4;
 

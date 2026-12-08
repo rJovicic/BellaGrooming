@@ -548,6 +548,41 @@ for (const vp of [
     );
     await ctx.close();
   }
+  {
+    // a card is lowered in ~400ms (opacity) / ~640ms (move); the gallery shelves keep their slower values
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+    const pg = await ctx.newPage();
+    await pg.goto(URL0);
+    await pg.waitForTimeout(500);
+    const timing = (sel) =>
+      pg.evaluate(async (sel) => {
+        const bar = document.querySelector("[data-actionbar]");
+        const el = document.querySelector(sel);
+        scrollTo(0, 1500); // bring the bar up so the zone can be measured
+        await new Promise((r) => setTimeout(r, 500));
+        const y =
+          el.getBoundingClientRect().top + scrollY - (bar.getBoundingClientRect().top - 100);
+        scrollTo(0, y);
+        for (let i = 0; i < 40 && el.dataset.r !== "in"; i++)
+          await new Promise((r) => setTimeout(r, 25));
+        return { r: el.dataset.r, d: getComputedStyle(el).transitionDuration };
+      }, sel);
+    const card = await timing(".quotes > li:nth-child(3)");
+    ok(
+      "a card is solid after ~400ms and settles in ~640ms",
+      card.r === "in" && card.d === "0.4s, 0.64s",
+      JSON.stringify(card),
+    );
+    await pg.reload();
+    await pg.waitForTimeout(500);
+    const shelf = await timing(".shelf > li");
+    ok(
+      "the gallery shelves keep their own timing",
+      shelf.r === "in" && shelf.d === "0.6s, 0.8s",
+      JSON.stringify(shelf),
+    );
+    await ctx.close();
+  }
   for (const vp of [
     { width: 390, height: 844 },
     { width: 1440, height: 900 },

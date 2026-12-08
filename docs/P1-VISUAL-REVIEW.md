@@ -138,3 +138,80 @@ Files (session scratchpad, not in the repo): `rev2/zoom-heading-m.png`, `rev2/zo
 - **Not inspected frame by frame** even though recorded: Experience, About and Booking under the reader scroll (390 and 1440 px), desktop Reviews, and the certificate and booking-step lists. They use the same code paths as the sections that were inspected, and the QA checks cover their triggers, but I have not looked at their frames.
 - Everything from the earlier limits still applies: headless Chromium, not Safari or an iPhone; a fast network; 25 fps video; 390 px at device pixel ratio 1.
 - Open from the first review and deliberately not touched: the hero entrance (B1, B2, P2), the faint rules (B6, wait for a real iPhone), the menu circle on the hero (B7, needs approval), the empty space in the menu (B8).
+
+---
+
+# P1.1 final pass (8 Dec 2026)
+
+Scope: one change to the card entrance, then a visual check of every section at 390 and 1440 px. Hero, gallery (including the shelves' own motion), menu circle, rules, text, colours and layout were not touched. Nothing from P2 or P3.
+
+## What was changed
+
+Only the `set` verb in `src/styles/global.css`, plus one constant in `reveal.ts` (`LONGEST.set` 800 → 700, used for the clean-up timer).
+
+| Card entrance   | P1.1 (`15775c5`)                                   | Now                                                             |
+| --------------- | -------------------------------------------------- | --------------------------------------------------------------- |
+| Opacity         | 600 ms, `ease`                                     | **400 ms**, `cubic-bezier(0.3, 0, 0.3, 1)`                      |
+| Move            | 800 ms, `cubic-bezier(0.16, 1, 0.3, 1)` (expo-out) | **640 ms**, `cubic-bezier(0.25, 0.85, 0.3, 1)`, no overshoot    |
+| Rise            | 20 px (Bellissime 28 px)                           | **36 px** (Bellissime **44 px**)                                |
+| Scale           | none                                               | none (tried 0.985 and 0.98; see below)                          |
+| Gallery shelves | 600 ms / 800 ms, 28 px                             | unchanged (`.shelf` keeps its own values; a QA check pins them) |
+
+Per-item triggers and the stagger logic are as in P1.1. No library.
+
+**Scale: tried, not kept.** I recorded a variant with a 0.985 and then a 0.98 start scale. In the frames (mobile Bellissime, 10 fps) it made no visible difference to how the card arrives, and on the large photo cards it only narrows the picture slightly while pale. Since it does not visibly improve the result, it is out.
+
+**Measured curve (one card, 390 px, Chromium, sampled every frame after an instant scroll):** opacity 0.3 at 300 ms, 0.76 at 400 ms, 0.95 at 500 ms, 1 at 600 ms of the sample; offset 17.6 px at 300 ms, 7.1 px at 400 ms, 2.7 px at 500 ms, 0.9 px at 600 ms. So the card is essentially solid while still ~3 px from its place. (The sample includes a delay of roughly 250 ms between the scroll jump and the start of the transition; I did not investigate it, and did not measure the previous build the same way.)
+
+## Before and after (the card itself)
+
+`rev2/band-base-bell.png` (P1.1) against `rev2/band-final-bell.png` (now): the second Bellissime card (Loki), mobile, constant reader scroll, 10 fps.
+
+- P1.1: the photo is pale in one frame (7.5 s) and nearly solid in the next (7.6 s).
+- Now: pale at 7.6 s, mostly solid at 7.7 s, solid at 7.8 s, and it travels further. The photo is visibly moving for about one extra frame.
+
+**This is a modest change, and I would not call it dramatic.** It reads as a slightly longer, slightly deeper lowering, not a new gesture.
+
+## What was inspected (final build, real frames)
+
+Method: constant-speed reader scroll (260 px/s at 390 px, 380 px/s at 1440 px), video at 25 fps, contact sheets at 3 fps. Videos and sheets are review material in the session scratchpad (`rev2/`), not in the repository. Desktop sheets at 3 fps show states and continuity but not the detail of a 600 ms motion; fine-grained desktop motion was checked for Bellissime only.
+
+| Section                                | 390 px (sheet and video viewed)                                                         | 1440 px (sheet viewed at 3 fps)                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Experience (heading, featured, quotes) | Heading rises by line, featured card and quotes arrive in view. Content always present. | Same at state level. Fine motion not examined.                                                              |
+| About                                  | Heading, portrait and certificates arrive in view. Content always present.              | Same at state level.                                                                                        |
+| Bellissime                             | Pets arrive one at a time (checked at 10 fps), heading rises by line.                   | Staggered row, checked at finer frame rate in the earlier pass.                                             |
+| Reviews                                | Featured card, then each quote on entry. Content always present.                        | Same at state level.                                                                                        |
+| Services                               | Content always present.                                                                 | Same at state level.                                                                                        |
+| Certificates                           | Arrive in view.                                                                         | Same at state level.                                                                                        |
+| Booking                                | Steps arrive in view.                                                                   | Same at state level.                                                                                        |
+| Gallery shelves                        | Each shelf arrives as one group, no tile left hidden.                                   | Same at state level.                                                                                        |
+| Contact                                | Heading and footer present.                                                             | Heading, phone, buttons, links, logo mark and footer present as the section enters; no empty areas (3 fps). |
+
+Special checks:
+
+- **Whole page, slow scroll (390 px):** sampled at 1 fps, continuous; no blank band or missing block.
+- **Just above the action bar:** stop-and-go videos at 360 px and 390 px (final build) viewed: no gaps, no card sitting half started behind the bar, each new quote already in place as it enters the zone above the bar. At sheet scale (4 fps, small) I cannot tell pale from solid for a card right at the edge, so the exact moment a card starts there was judged from the measured curve and the earlier 10 fps strips, not from these sheets.
+- **Headings:** one-line (Contact) and multi-line headings rise. Wrapping at other widths is covered only by the resize sequence below.
+- **Resize and rotation while armed (390 → 844×390 → 414×896 → 360×740):** screenshots after every step show content, no holes, and the number of still-armed items decreased step by step. 414 px was seen only in this sequence.
+- **Hidden-content check by pixels:** after a full slow scroll, full-page screenshots with scripts on, scripts off and reduced motion have the same height (12665 px at 390, 9874 px at 1440) and **0.0%** of pixels differ in all comparisons at both widths. So no layout shift, no leftover hidden content, and reduced motion and no-JS show the page at rest.
+
+An earlier run of that comparison showed hidden blocks only because my script did not scroll to the bottom; once it did, the difference was zero.
+
+## Checks
+
+- `npm run check`: 0 errors, 0 warnings, Prettier clean.
+- `npm run build` and `npm run qa`: **91/91** on the standard base path and **91/91** with `BASE_PATH=/`. Two new checks pin the card timing (opacity 0.4 s, move 0.64 s) and the shelves' own timing (0.6 s, 0.8 s).
+- Built script: 14.4 KB raw / 5.2 KB gzip. Lighthouse not re-run.
+
+## Remaining flaws and limits
+
+- The card motion is restrained. Better than P1.1, still not a signature moment; anything bolder belongs to P2.
+- The ~250 ms delay between an instant scroll jump and the start of a card's transition (see above) is unexplained. In the stop-and-go video cards appear promptly, so I do not think it is felt, but I have not proved that.
+- Desktop frames were reviewed at 3 fps (state level); fine desktop motion was examined for Bellissime only.
+- Headless Chromium, not Safari or an iPhone; a fast network; 25 fps video; 390 px at device pixel ratio 1. A real iPhone's taller action bar means items start higher; untested.
+- Open and untouched on purpose: hero entrance, the faint rules, the menu circle on the hero, the menu's empty space.
+
+## Verdict
+
+In the sections and frames I inspected, P1.1 shows **no defect**: nothing hidden, no empty gaps, no layout shift, headings rise line by line, cards arrive in view, and the pixel comparison against the no-JS and reduced-motion renders is exact. As a **correction** of the defects found, it is visually acceptable. It is not verified on a real iPhone or in Safari, and the desktop motion is judged at state level except for Bellissime. As a **motion design** result it is still understated: the headings are the most noticeable gain; the card change is a subtle improvement, not a standout moment.
