@@ -342,24 +342,26 @@
 
 /* ------------------------------------------------------------------ "the counter": scroll arrivals */
 /* Four verbs, one per kind of thing (src/scripts/reveal.ts arms them; data-r is "armed" then "in", then gone):
-     mask    a heading rises out of its own line
+     mask    a heading rises, line by line, out of its own line
      unwrap  a photograph is uncovered from its bottom edge upwards
      set     a card or list item is set down
      draw    a list's rule is drawn, then its text is set down
    Only JS ever sets data-r, and only below the first screen, so no-JS visitors see everything.
    Under prefers-reduced-motion none of this applies, even if the setting changes while a page is open. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-rv="mask"][data-r] {
+  /* Each word sits in its own clip and rises from below it; the lines follow one another (reveal.ts sets --d). */
+  [data-rv="mask"][data-r] .mask-w {
+    display: inline-block;
     clip-path: inset(-0.2em -0.1em);
   }
-  .mask-in {
-    display: block;
+  [data-rv="mask"][data-r] .mask-in {
+    display: inline-block;
   }
-  [data-rv="mask"][data-r="armed"] > .mask-in {
-    transform: translateY(125%);
+  [data-rv="mask"][data-r="armed"] .mask-in {
+    transform: translateY(120%);
   }
-  [data-rv="mask"][data-r="in"] > .mask-in {
-    transition: transform 800ms var(--ease-out-soft) var(--d, 0ms);
+  [data-rv="mask"][data-r="in"] .mask-in {
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
   }
 
   [data-rv="unwrap"][data-r="armed"] {

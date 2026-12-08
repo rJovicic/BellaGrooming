@@ -500,6 +500,116 @@ for (const vp of [
   await ctx.close();
 }
 {
+  // P1.1: reveals start above the phone action bar (360/390/414), headings line by line, cards each on their own,
+  // no layout shift from the word wrapping, nothing stranded after a resize or a jump
+  for (const width of [360, 390, 414]) {
+    const ctx = await b.newContext({ viewport: { width, height: 800 } });
+    const pg = await ctx.newPage();
+    await pg.goto(URL0);
+    await pg.waitForTimeout(500);
+    const zone = (sel, offset) =>
+      pg.evaluate(
+        ([sel, offset]) => {
+          const el = document.querySelector(sel);
+          const barTop = document.querySelector("[data-actionbar]").getBoundingClientRect().top;
+          const bottom = sel.includes("title") ? el.getBoundingClientRect().height : 0;
+          // put the element so that its top (or, for a heading, its bottom) sits `offset` px above the bar
+          const y =
+            el.getBoundingClientRect()[bottom ? "bottom" : "top"] + scrollY - (barTop - offset);
+          scrollTo(0, y);
+        },
+        [sel, offset],
+      );
+    const state = (sel) =>
+      pg.evaluate((sel) => document.querySelector(sel)?.dataset.r ?? "gone", sel);
+    const card = ".quotes > li:nth-child(3)";
+    await zone(card, -6); // behind the bar
+    await pg.waitForTimeout(150);
+    const hidden = await state(card);
+    await zone(card, 60); // 60px clear of the bar
+    await pg.waitForTimeout(150);
+    const shown = await state(card);
+    ok(
+      `a card waits behind the action bar and starts once clear of it (${width}px)`,
+      hidden === "armed" && shown !== "armed",
+      `behind: ${hidden}, clear: ${shown}`,
+    );
+    const head = "#bellissime-title";
+    await zone(head, 14); // heading only partly clear
+    await pg.waitForTimeout(150);
+    const early = await state(head);
+    await zone(head, 90);
+    await pg.waitForTimeout(150);
+    const late = await state(head);
+    ok(
+      `a heading starts once it is whole inside the visible zone (${width}px)`,
+      early === "armed" && late !== "armed",
+      `early: ${early}, whole: ${late}`,
+    );
+    await ctx.close();
+  }
+  for (const vp of [
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
+  ]) {
+    // the word wrapping must not move anything: same heading boxes and page height with and without script
+    const heights = async (javaScriptEnabled) => {
+      const ctx = await b.newContext({ viewport: vp, javaScriptEnabled });
+      const pg = await ctx.newPage();
+      await pg.goto(URL0);
+      await pg.waitForTimeout(500);
+      const r = await pg.evaluate(() => ({
+        page: document.documentElement.scrollHeight,
+        h: [...document.querySelectorAll("[data-reveal=mask]")].map((e) => [
+          Math.round(e.getBoundingClientRect().height),
+          Math.round(e.getBoundingClientRect().width),
+        ]),
+      }));
+      await ctx.close();
+      return r;
+    };
+    const [withJs, without] = [await heights(true), await heights(false)];
+    ok(
+      `word-split headings keep their box and the page height (${vp.width}px)`,
+      withJs.page === without.page && JSON.stringify(withJs.h) === JSON.stringify(without.h),
+      `${withJs.page} vs ${without.page}`,
+    );
+  }
+  {
+    // a resize while things are armed, then a read through the page: nothing stranded, no wrapper left
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+    const pg = await ctx.newPage();
+    await pg.goto(URL0);
+    await pg.waitForTimeout(400);
+    await pg.setViewportSize({ width: 844, height: 390 });
+    await pg.waitForTimeout(400);
+    await pg.setViewportSize({ width: 414, height: 896 });
+    await pg.waitForTimeout(400);
+    await pg.evaluate(async () => {
+      document.querySelector("#usluge").scrollIntoView({ behavior: "instant" }); // a jump past things
+      await new Promise((r) => setTimeout(r, 300));
+      for (let y = scrollY; y > 0; y -= 200) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      for (let y = 0; y < document.body.scrollHeight; y += 200) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    });
+    await pg.waitForTimeout(2600);
+    const left = await pg.evaluate(
+      () => document.querySelectorAll("[data-r],[data-rv],.mask-w,.mask-in").length,
+    );
+    ok(
+      "after a resize and a jump, scrolling through leaves nothing hidden or wrapped",
+      left === 0,
+      `${left} left`,
+    );
+    await ctx.close();
+  }
+}
+{
   // touch: no stuck hover, tap opens the viewer, swipe follows the finger, flick changes, swipe down closes
   const ctx = await b.newContext({
     viewport: { width: 390, height: 844 },
@@ -747,7 +857,7 @@ for (const vp of [
   );
   const shown = await pg.evaluate(() => {
     const hidden = [...document.querySelectorAll("[data-r=armed]")].filter((e) => {
-      const target = e.matches("[data-rv=mask]") ? e.firstElementChild : e;
+      const target = e.matches("[data-rv=mask]") ? e.querySelector(".mask-in") : e;
       const cs = getComputedStyle(target);
       return Number(cs.opacity) < 1 || cs.transform !== "none" || cs.clipPath !== "none";
     });
