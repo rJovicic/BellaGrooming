@@ -1,0 +1,351 @@
+---
+/**
+ * Scene 1, the hero. The photograph is the scene: Cherry, uncut, as large as the screen allows.
+ * Phone: the photo takes the top of the first screen at its own 3:4, the line and the action sit under it.
+ * Desktop: the photo is a full-height panel on the right, the type is on the chocolate beside it, and a second
+ * print (Kiki) overlaps its edge. The salon's script logo is a graphic element here, not only a header mark.
+ * The entrance (once, CSS only): the photo opens like a shutter from its middle line, the lines of the
+ * headline rise out of their own lines, the second print and the mark are set last.
+ */
+import { Picture } from "astro:assets";
+import Icon from "../components/Icon.astro";
+import logoScript from "../assets/brand/bella-script.svg?url";
+import { hero, services } from "../content/photos";
+import { heroCopy } from "../content/copy";
+import { business, links } from "../content/business";
+
+const second = services.tall;
+---
+
+<section id="pocetna" class="lh ground-choc" aria-labelledby="lh-title" data-lh>
+  <div class="lh-photo">
+    <figure class="lh-photo-in">
+      <Picture
+        src={hero.src}
+        alt={hero.alt}
+        widths={[480, 720, 960, 1126]}
+        sizes="(min-width: 900px) 48vw, 100vw"
+        formats={["avif", "webp"]}
+        quality={72}
+        loading="eager"
+        fetchpriority="high"
+        class="lh-img"
+      />
+      <figcaption class="l-tag">{hero.name}</figcaption>
+    </figure>
+    <figure class="lh-second l-framed" aria-label={`${second.name}, nakon šišanja`}>
+      <span class="l-print lh-second-photo">
+        <Picture
+          src={second.src}
+          alt={second.alt}
+          widths={[240, 360, 480]}
+          sizes="(min-width: 900px) 17vw, 30vw"
+          formats={["avif", "webp"]}
+          quality={70}
+          loading="eager"
+        />
+      </span>
+    </figure>
+  </div>
+
+  <div class="lh-copy">
+    <h1 id="lh-title" class="l-display lh-title">
+      <span class="lh-line">
+        <span class="lh-in" style="--i:0">
+          {heroCopy.title[0]}
+        </span>
+      </span>{" "}
+      <span class="lh-line">
+        <span class="lh-in lh-rasp l-it" style="--i:1">
+          {heroCopy.title[1]}
+        </span>
+      </span>
+    </h1>
+    <p class="lh-lead t-lead">{heroCopy.lead}</p>
+    <div class="lh-actions">
+      <a class="btn" href={links.whatsapp} target="_blank" rel="noopener" data-lab-cta>
+        <Icon name="whatsapp" size={20} />
+        {heroCopy.primary}
+      </a>
+      <a class="link" href={links.tel}>
+        ili nazovite {business.phone.display}
+      </a>
+    </div>
+  </div>
+
+  <span class="lh-mark logo-mark" style={`--logo: url(${logoScript})`} aria-hidden="true"></span>
+  <span class="lh-dim" aria-hidden="true"></span>
+</section>
+
+<style>
+  .lh {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    min-height: 600px;
+    overflow: clip;
+    background: var(--color-choc);
+  }
+  /* The photograph: full width on a phone, at its own 3:4 where the screen allows. */
+  .lh-photo {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: calc(100vw * 4 / 3);
+    margin: 0;
+    background: var(--color-choc-deep);
+  }
+  .lh-photo-in {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  .lh-photo :global(.lh-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+  .lh-photo .l-tag {
+    left: auto;
+    right: 0;
+  }
+
+  .lh-copy {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    padding: 18px var(--lab-gutter) 22px;
+  }
+  .lh-title {
+    font-size: clamp(2.6rem, 12vw, 4.6rem);
+  }
+  .lh-line {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .lh-in {
+    display: block;
+  }
+  .lh-rasp {
+    color: var(--color-blush);
+  }
+  .lh-lead {
+    display: none;
+    max-width: 38ch;
+    margin-top: 22px;
+    color: var(--color-cream-soft);
+  }
+  /* The booking button is one line on every phone (360 px included): one clear action, not two lines of label. */
+  .lh-actions .btn {
+    flex: 1 0 100%;
+    justify-content: center;
+    padding-inline: 16px;
+    white-space: nowrap;
+    font-size: clamp(0.9rem, 4.2vw, 1rem);
+  }
+  .lh-actions .link {
+    flex: 1 0 100%;
+    justify-content: center;
+    min-height: 54px;
+    border-radius: 999px;
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--color-cream-soft);
+  }
+  .lh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    margin-top: 16px;
+  }
+
+  /* The mark and the second print, phone: the mark signs the corner where photo meets chocolate. */
+  .lh-mark {
+    position: absolute;
+    z-index: 3;
+    left: var(--lab-gutter);
+    top: 8px;
+    width: 92px;
+    height: 81px;
+    color: var(--color-choc);
+    pointer-events: none;
+  }
+  .lh-second {
+    display: none;
+  }
+  .lh-dim {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: var(--color-choc-deep);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 900px) {
+    .lh {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(48vw, 760px);
+      grid-template-rows: 100%;
+      align-items: stretch;
+    }
+    .lh-photo {
+      grid-column: 2;
+      grid-row: 1;
+      max-height: none;
+    }
+    .lh-copy {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      padding: clamp(120px, 19vh, 200px) clamp(32px, 4vw, 64px) 0
+        max(var(--lab-gutter), calc((100vw - 1240px) / 2));
+    }
+    .lh-title {
+      font-size: clamp(3.4rem, 5.7vw, 8rem);
+      white-space: nowrap;
+    }
+    .lh-lead {
+      display: block;
+    }
+    .lh-actions {
+      margin-top: 32px;
+      gap: 12px 26px;
+    }
+    .lh-actions .btn {
+      flex: 0 0 auto;
+      padding-inline: revert;
+      font-size: revert;
+    }
+    .lh-actions .link {
+      flex: 0 0 auto;
+      min-height: 44px;
+      border-radius: 0;
+      box-shadow: none;
+      background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 100% 1px
+        no-repeat;
+    }
+    .lh-mark {
+      top: auto;
+      left: auto;
+      right: calc(min(48vw, 760px) - 40px);
+      bottom: clamp(28px, 6vh, 72px);
+      width: clamp(150px, 15vw, 230px);
+      height: auto;
+      aspect-ratio: 568 / 501;
+      color: var(--color-blush);
+    }
+    .lh-second {
+      display: block;
+      position: absolute;
+      z-index: 3;
+      left: -6vw;
+      top: 24vh;
+      width: clamp(140px, 13.5vw, 210px);
+      margin: 0;
+    }
+    .lh-second-photo {
+      aspect-ratio: 3 / 4;
+    }
+    .lh-second-photo :global(img) {
+      object-position: 50% 30%;
+    }
+  }
+
+  /* ---------------------------------------------------------------- the entrance, once, on load */
+  @media (prefers-reduced-motion: no-preference) {
+    .lh-photo-in {
+      animation: lh-shutter 1150ms var(--ease-in-out) 80ms both;
+    }
+    .lh-photo :global(.lh-img) {
+      animation: lh-settle 1900ms var(--lab-ease) 80ms both;
+    }
+    .lh-photo .l-tag {
+      animation: lh-fade 700ms ease 1000ms both;
+    }
+    .lh-in {
+      animation: lh-rise 950ms var(--lab-ease) both;
+      animation-delay: calc(520ms + var(--i, 0) * 120ms);
+    }
+    .lh-lead,
+    .lh-actions {
+      animation: lh-lift 800ms var(--lab-ease) 900ms both;
+    }
+    .lh-second {
+      animation: lh-set 1000ms var(--lab-ease) 1000ms both;
+    }
+    .lh-mark {
+      animation: lh-fade 1100ms ease 1250ms both;
+    }
+  }
+  @keyframes lh-shutter {
+    from {
+      clip-path: inset(46% 0 46% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes lh-settle {
+    from {
+      transform: scale(1.16);
+    }
+  }
+  @keyframes lh-rise {
+    from {
+      transform: translateY(112%);
+    }
+  }
+  @keyframes lh-lift {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes lh-set {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+  }
+  @keyframes lh-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------- seam 1: the next scene slides over the hero */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lh-dim {
+        animation: lh-dim linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 100svh;
+      }
+      .lh-photo-in {
+        animation:
+          lh-shutter 1150ms var(--ease-in-out) 80ms both,
+          lh-away linear both;
+        animation-timeline: auto, scroll(root block);
+        animation-range:
+          normal,
+          0 100svh;
+      }
+    }
+  }
+  @keyframes lh-dim {
+    to {
+      opacity: 0.6;
+    }
+  }
+  @keyframes lh-away {
+    to {
+      translate: 0 8svh;
+    }
+  }
+</style>

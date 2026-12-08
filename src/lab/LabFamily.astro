@@ -1,0 +1,155 @@
+---
+/**
+ * The Bella family ("Upoznajte moje Bellissime"): Grom, Loki and Mica, as three square snapshots in thin paper
+ * frames, each a different size and set at a different height, with their own words (copy.ts). Grom's photograph
+ * has its own colour and is shown as it is, not matched to the others. The name story closes the scene.
+ */
+import { Image } from "astro:assets";
+import { pets } from "../content/photos";
+import { bellissime } from "../content/copy";
+
+const sizes = ["fam-1", "fam-2", "fam-3"];
+---
+
+<section id="obitelj" class="l-scene lfam ground-paper-2" aria-labelledby="lfam-title">
+  <div class="wrap">
+    <h2 id="lfam-title" class="l-display lfam-title" data-reveal="mask">
+      Upoznajte moje <span class="l-it">Bellissime</span>
+    </h2>
+
+    <ul class="lfam-list" role="list">
+      {bellissime.pets.map((p, i) => (
+        <li class={`lfam-item ${sizes[i]}`}>
+          <figure class="lfam-fig l-framed" data-reveal="unwrap">
+            <span class="l-print lfam-print">
+              <Image
+                src={pets[p.key as "grom" | "loki" | "mica"]}
+                alt={p.alt}
+                widths={[360, 560, 760]}
+                sizes="(min-width: 900px) 30vw, 80vw"
+                quality={72}
+                loading="lazy"
+              />
+            </span>
+          </figure>
+          <div class="lfam-text">
+            <h3 class="l-display lfam-name">{p.name}</h3>
+            <p class="l-it lfam-role">
+              {p.who}, {p.role}
+            </p>
+            <p class="lfam-bio">{p.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <figure class="lfam-story">
+      <blockquote data-reveal="mask">
+        <p class="l-display lfam-q">„{bellissime.nameStory.quote}“</p>
+      </blockquote>
+      <p class="lfam-story-text">{bellissime.nameStory.text}</p>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .lfam {
+    padding-block: clamp(72px, 9vw, 150px);
+    overflow: clip;
+  }
+  .lfam-title {
+    margin: 0;
+    max-width: 12ch;
+    font-size: clamp(2.8rem, 11vw, 6.2rem);
+  }
+  .lfam-title .l-it {
+    color: var(--color-rasp-ink);
+  }
+  .lfam-list {
+    list-style: none;
+    margin: clamp(40px, 6vw, 80px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(48px, 8vw, 96px);
+  }
+  .lfam-item {
+    display: grid;
+    gap: 20px;
+  }
+  .lfam-fig {
+    margin: 0;
+  }
+  .lfam-print {
+    aspect-ratio: 1;
+  }
+  /* Phone: the three alternate sides and sizes. */
+  .fam-1 .lfam-fig {
+    width: 88%;
+  }
+  .fam-2 .lfam-fig {
+    width: 66%;
+    justify-self: end;
+  }
+  .fam-3 .lfam-fig {
+    width: 76%;
+  }
+  .lfam-name {
+    margin: 0;
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
+  }
+  .lfam-role {
+    margin: 8px 0 0;
+    font-size: 1.15rem;
+    color: var(--color-rasp-ink);
+  }
+  .lfam-bio {
+    margin: 14px 0 0;
+    max-width: 46ch;
+    line-height: 1.65;
+    color: var(--color-ink-soft);
+  }
+  .lfam-story {
+    margin: clamp(56px, 9vw, 120px) 0 0;
+    max-width: 62ch;
+  }
+  .lfam-story blockquote {
+    margin: 0;
+  }
+  .lfam-q {
+    margin: 0;
+    font-size: clamp(2rem, 8vw, 3.8rem);
+  }
+  .lfam-story-text {
+    margin: 22px 0 0;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+  }
+
+  @media (min-width: 900px) {
+    .lfam-list {
+      grid-template-columns: 1.15fr 0.85fr 1fr;
+      column-gap: clamp(28px, 4vw, 64px);
+      align-items: start;
+    }
+    .lfam-item {
+      gap: 24px;
+    }
+    .fam-1 .lfam-fig,
+    .fam-2 .lfam-fig,
+    .fam-3 .lfam-fig {
+      width: 100%;
+      justify-self: stretch;
+    }
+    /* Three heights: the first on the line, the second dropped, the third dropped less. */
+    .fam-2 {
+      margin-top: clamp(64px, 9vw, 140px);
+    }
+    .fam-3 {
+      margin-top: clamp(24px, 4vw, 56px);
+    }
+    .lfam-story {
+      margin-left: auto;
+      margin-right: 6%;
+    }
+  }
+</style>

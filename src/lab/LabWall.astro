@@ -1,0 +1,537 @@
+---
+/**
+ * Scene 3, the gallery, image-led: "the wall". Twelve named dogs as prints of different sizes, one dominant (Hugo).
+ * Desktop: one composition laid out in a fixed-ratio canvas (percentages of its width, so it scales like a poster),
+ * prints overlapping at the corners, each drifting a little differently as the page scrolls.
+ * Phone: the same twelve as a two-row mosaic you swipe sideways, Hugo two rows tall, with a counter and a progress
+ * rule. Every print opens the viewer (src/scripts/lightbox.ts, unchanged): the photo flies out of its place.
+ */
+import { Picture, getImage } from "astro:assets";
+import Icon from "../components/Icon.astro";
+import { gallery } from "../content/photos";
+import { galleryCopy as copy } from "../content/copy";
+import { business } from "../content/business";
+
+const large = await Promise.all(
+  gallery.map((p) => getImage({ src: p.src, format: "webp", width: 1100, quality: 78 })),
+);
+const blank = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const ratios = large.map((l) =>
+  (Number(l.attributes.width) / Number(l.attributes.height)).toFixed(4),
+);
+
+/*
+ * Per dog, in the order of `gallery`: x, y, width (all in % of the canvas width), frame ratio (w/h), focus,
+ * drift (px each way over the scroll) and the width (vw) its file is sized for on a desktop.
+ * Frames are portrait or square only, so no face is ever cut; the squarer crops also leave out the table
+ * sticker that sits at the bottom of a few originals.
+ */
+type Spot = [x: number, y: number, w: number, ar: number, focus: string, drift: number];
+const spots: Spot[] = [
+  [0, 0, 41, 0.75, "50% 12%", 0], // Hugo: the dominant print
+  [44, 5, 21, 1, "50% 32%", -26], // Kony
+  [68, 0, 15, 0.8, "50% 28%", 34], // Santos
+  [85, 9, 15, 0.75, "50% 30%", -30], // Lily
+  [32, 46, 19, 0.8, "50% 26%", 22], // Pom, overlapping Hugo's lower corner
+  [47, 28, 18, 1, "50% 6%", 30], // Tedy (crop above the table sticker)
+  [67, 32, 33, 0.75, "50% 22%", -34], // Budy: the second, wider feature
+  [6, 58, 24, 0.75, "50% 30%", 18], // Snow
+  [54, 49, 12, 1, "50% 30%", -26], // Oli
+  [48, 68, 17, 0.8, "50% 28%", 24], // Toby
+  [70, 79, 17, 1, "50% 30%", -30], // Pipo
+  [33, 74, 14, 0.8, "50% 32%", 20], // Foxy Blue
+];
+---
+
+<section id="galerija" class="l-scene lw ground-paper-2" aria-labelledby="lw-title">
+  <div class="wrap">
+    <div class="lw-head">
+      <h2 id="lw-title" class="l-display lw-title" data-reveal="mask">
+        {copy.title}
+      </h2>
+      <p class="soft lw-lead">
+        {copy.lead} Novi radovi stižu na{" "}
+        <a class="inline" href={business.social.instagram} target="_blank" rel="noopener">
+          Instagram
+        </a>
+        .
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap lw-wrap">
+    <div class="lw-stage" data-lw-stage tabindex="-1">
+      <ul class="lw-wall" role="list" data-gallery aria-label="Naši mali gosti">
+        {gallery.map((p, i) => {
+          const [x, y, w, ar, focus, drift] = spots[i]!;
+          return (
+            <li
+              class="lw-item"
+              style={`--x:${x};--y:${y};--w:${w};--ar:${ar};--focus:${focus};--dr:${drift}`}
+            >
+              <button
+                type="button"
+                class="lw-tile"
+                data-index={i}
+                data-full={large[i]!.src}
+                data-alt={p.alt}
+                data-name={p.name}
+                data-ratio={ratios[i]}
+                aria-haspopup="dialog"
+                aria-label={`${p.alt}: povećaj fotografiju`}
+              >
+                <span class="l-print guest-photo lw-photo">
+                  <Picture
+                    src={p.src}
+                    alt={p.alt}
+                    formats={["avif", "webp"]}
+                    widths={[280, 440, 640, 900]}
+                    sizes={
+                      i === 0 ? "(min-width: 900px) 40vw, 80vw" : "(min-width: 900px) 20vw, 46vw"
+                    }
+                    quality={68}
+                    loading={i < 2 ? "eager" : "lazy"}
+                  />
+                </span>
+                <span class="l-tag">{p.name}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    <div class="lw-ui" aria-hidden="true" data-lw-ui>
+      <span class="l-label lw-count" data-lw-count>
+        01 / {gallery.length}
+      </span>
+      <span class="lw-rule">
+        <span class="lw-rule-in" data-lw-rule></span>
+      </span>
+      <span class="l-label lw-hint">Povucite</span>
+    </div>
+  </div>
+</section>
+
+<dialog class="lightbox" aria-label="Naši mali gosti" data-lightbox>
+  <div class="lb-bg" data-lb-bg></div>
+  <div class="lb-stage" data-lb-stage>
+    <div class="lb-track" data-lb-track>
+      <div class="lb-slide" aria-hidden="true">
+        <img
+          class="lb-img"
+          src={blank}
+          alt=""
+          width="1100"
+          height="1467"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+      <div class="lb-slide">
+        <img
+          src={large[0]!.src}
+          alt={gallery[0]!.alt}
+          class="lb-img"
+          width="1100"
+          height="1467"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          data-lb-img
+        />
+      </div>
+      <div class="lb-slide" aria-hidden="true">
+        <img
+          class="lb-img"
+          src={blank}
+          alt=""
+          width="1100"
+          height="1467"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+    </div>
+  </div>
+  <p class="lb-caption" aria-live="polite">
+    <span class="lb-name" data-lb-name></span>
+    <span class="lb-count" data-lb-count></span>
+  </p>
+  <button type="button" class="lb-btn lb-close" data-lb-close>
+    <span class="sr-only">Zatvori</span>
+    <Icon name="close" size={26} />
+  </button>
+  <button type="button" class="lb-btn lb-prev" data-lb-prev>
+    <span class="sr-only">Prethodna fotografija</span>
+    <Icon name="prev" size={26} />
+  </button>
+  <button type="button" class="lb-btn lb-next" data-lb-next>
+    <span class="sr-only">Sljedeća fotografija</span>
+    <Icon name="next" size={26} />
+  </button>
+</dialog>
+
+<style>
+  .lw {
+    padding-block: clamp(72px, 9vw, 136px) clamp(64px, 8vw, 120px);
+  }
+  .lw-head {
+    display: grid;
+    gap: 18px;
+    margin-bottom: clamp(36px, 5vw, 72px);
+  }
+  .lw-title {
+    font-size: clamp(2.7rem, 10.4vw, 7rem);
+  }
+  .lw-lead {
+    max-width: 48ch;
+  }
+  .inline {
+    color: var(--color-rasp-ink);
+    font-weight: 600;
+  }
+
+  /* ---------------------------------------------------------------- phone: a two-row mosaic, swiped sideways */
+  .lw-wrap {
+    width: 100%;
+    max-width: none;
+  }
+  .lw-stage {
+    --rh: 54vw;
+    --gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-inline: var(--lab-gutter);
+    scroll-padding-inline: var(--lab-gutter);
+  }
+  .lw-stage::-webkit-scrollbar {
+    display: none;
+  }
+  .lw-wall {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, var(--rh));
+    grid-auto-columns: max-content;
+    gap: var(--gap);
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    padding-right: var(--lab-gutter);
+    list-style: none;
+  }
+  .lw-item {
+    position: relative;
+    width: calc(var(--rh) * var(--ar));
+    height: var(--rh);
+    scroll-snap-align: start;
+  }
+  .lw-item:first-child {
+    grid-row: span 2;
+    width: calc((var(--rh) * 2 + var(--gap)) * var(--ar));
+    height: calc(var(--rh) * 2 + var(--gap));
+  }
+  .lw-tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    color: inherit;
+    font: inherit;
+  }
+  .lw-photo {
+    width: 100%;
+    height: 100%;
+  }
+  .lw-photo :global(img) {
+    object-position: var(--focus);
+    transition: transform 700ms var(--lab-ease);
+  }
+  .lw-tile:focus-visible {
+    outline: 3px solid var(--color-rasp-ink);
+    outline-offset: 3px;
+  }
+  .lw-tile[data-lb-hide] .guest-photo {
+    visibility: hidden;
+  }
+  @media (hover: none) {
+    .lw-tile:active .lw-photo {
+      transform: scale(0.985);
+    }
+  }
+
+  .lw-ui {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+    padding-inline: var(--lab-gutter);
+  }
+  .lw-count {
+    flex: none;
+    min-width: 5.2em;
+  }
+  .lw-rule {
+    position: relative;
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--color-line);
+  }
+  .lw-rule-in {
+    position: absolute;
+    inset: -1px 0 -1px 0;
+    background: var(--color-choc);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0.08));
+  }
+  .lw-hint {
+    flex: none;
+    color: var(--color-ink-soft);
+  }
+
+  /* ---------------------------------------------------------------- desktop: one composition, like a poster */
+  @media (min-width: 900px) {
+    .lw-wrap {
+      width: min(1240px, 100% - 2 * var(--lab-gutter));
+      margin-inline: auto;
+    }
+    .lw-stage {
+      container-type: inline-size;
+      overflow: visible;
+      padding-inline: 0;
+    }
+    .lw-wall {
+      display: block;
+      position: relative;
+      width: auto;
+      padding: 0;
+      height: calc(98 * 1cqw);
+    }
+    .lw-item {
+      position: absolute;
+      left: calc(var(--x) * 1cqw);
+      top: calc(var(--y) * 1cqw);
+      width: calc(var(--w) * 1cqw);
+      height: auto;
+      aspect-ratio: var(--ar);
+    }
+    .lw-item:first-child {
+      grid-row: auto;
+      width: calc(var(--w) * 1cqw);
+      height: auto;
+      z-index: 1;
+    }
+    /* Pom overlaps Hugo's corner; a paper edge keeps the two prints apart. */
+    .lw-item:nth-child(5) {
+      z-index: 2;
+    }
+    .lw-item:nth-child(5) .lw-photo {
+      outline: clamp(5px, 0.7vw, 9px) solid var(--color-paper-2);
+    }
+    .lw-ui {
+      display: none;
+    }
+    .lw-tile .l-tag {
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 250ms ease,
+        transform 350ms var(--lab-ease);
+    }
+    .lw-item:first-child .l-tag {
+      opacity: 1;
+      transform: none;
+    }
+    @media (hover: hover) {
+      .lw-tile:hover .l-tag,
+      .lw-tile:focus-visible .l-tag {
+        opacity: 1;
+        transform: none;
+      }
+      .lw-tile:hover .lw-photo :global(img) {
+        transform: scale(1.03);
+      }
+      .lw-wall:has(.lw-tile:hover) .lw-tile:not(:hover) .lw-photo {
+        opacity: 0.55;
+      }
+      .lw-photo {
+        transition: opacity 300ms ease;
+      }
+    }
+    @media (hover: none) {
+      .lw-tile .l-tag {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    /* Depth: each print drifts a little differently as it crosses the screen, and settles in as it arrives. */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .lw-item {
+          animation:
+            lw-drift linear both,
+            lw-in linear both;
+          animation-timeline: view(), view();
+          animation-range:
+            cover 0% cover 100%,
+            entry 0% entry 42%;
+        }
+      }
+    }
+  }
+  @keyframes lw-drift {
+    from {
+      translate: 0 calc(var(--dr) * 1px);
+    }
+    to {
+      translate: 0 calc(var(--dr) * -1px);
+    }
+  }
+  @keyframes lw-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------- the viewer (behaviour: src/scripts/lightbox.ts) */
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: transparent;
+    color: var(--color-cream);
+    --lb-bottom: 150px;
+  }
+  .lightbox[open] {
+    display: block;
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  .lb-bg {
+    position: absolute;
+    inset: 0;
+    background: rgb(43 25 23 / 0.94);
+  }
+  .lb-stage {
+    position: absolute;
+    inset: 0;
+    touch-action: pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lb-track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -100%;
+    width: 300%;
+    display: flex;
+  }
+  .lb-slide {
+    flex: 0 0 calc(100% / 3);
+    display: grid;
+    place-items: center;
+    padding: 60px 16px var(--lb-bottom);
+  }
+  .lb-img {
+    --room: calc(100dvh - 60px - var(--lb-bottom));
+    height: min(var(--room), calc(92vw / var(--r, 0.75)));
+    width: auto;
+    max-width: none;
+    aspect-ratio: var(--r, 0.75);
+    object-fit: cover;
+    border-radius: 0;
+    background: var(--color-paper-2);
+    -webkit-user-drag: none;
+  }
+  .lb-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--lb-bottom) - 66px);
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    align-items: baseline;
+    margin: 0;
+    pointer-events: none;
+  }
+  .lb-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .lb-count {
+    color: var(--color-cream-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(248 233 226 / 0.12);
+    color: var(--color-cream);
+    cursor: pointer;
+    transition:
+      background-color 200ms ease,
+      transform 120ms ease;
+  }
+  @media (hover: hover) {
+    .lb-btn:hover {
+      background: rgb(248 233 226 / 0.24);
+    }
+  }
+  .lb-btn:active {
+    background: rgb(248 233 226 / 0.3);
+    transform: scale(0.92);
+  }
+  .lb-btn:focus-visible {
+    outline: 2px solid var(--color-cream);
+    outline-offset: 3px;
+  }
+  .lb-close {
+    top: 14px;
+    right: 14px;
+  }
+  .lb-prev,
+  .lb-next {
+    bottom: 18px;
+  }
+  .lb-prev {
+    left: calc(50% - 64px);
+  }
+  .lb-next {
+    right: calc(50% - 64px);
+  }
+  @media (min-width: 760px) {
+    .lightbox {
+      --lb-bottom: 110px;
+    }
+    .lb-prev,
+    .lb-next {
+      top: 50%;
+      bottom: auto;
+      margin-top: -26px;
+    }
+    .lb-prev {
+      left: 28px;
+    }
+    .lb-next {
+      right: 28px;
+    }
+  }
+</style>

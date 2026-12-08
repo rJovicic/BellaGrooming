@@ -1,0 +1,219 @@
+---
+/**
+ * Scene 5, type-led: the owners' own words, one at a time, large. A carousel in the plainest sense: native scroll-snap
+ * (so it swipes, scrolls and tabs without any script), plus arrows, keys, a counter and a progress rule when
+ * the script runs. Only the featured review has a portrait (Mila, cropped above the table sticker).
+ */
+import { Picture } from "astro:assets";
+import { reviewPhoto } from "../content/photos";
+import { experienceCopy as copy } from "../content/copy";
+import { featured, reviews, reviewsEnabled } from "../content/reviews";
+import Icon from "../components/Icon.astro";
+
+const all = [featured, ...reviews];
+---
+
+{reviewsEnabled && (
+  <section
+    id="recenzije"
+    class="lq ground-choc"
+    aria-labelledby="lq-title"
+    aria-roledescription="carousel"
+    data-lq
+  >
+    <div class="wrap lq-head">
+      <h2 id="lq-title" class="l-display lq-title" data-reveal="mask">
+        {copy.reviewsTitle.replace(" vlasnici", "")} <span class="l-it">vlasnici</span>
+      </h2>
+      <div class="lq-ctl" hidden data-lq-ctl>
+        <button type="button" class="lq-btn" data-lq-prev>
+          <span class="sr-only">Prethodna recenzija</span>
+          <Icon name="prev" size={24} />
+        </button>
+        <button type="button" class="lq-btn" data-lq-next>
+          <span class="sr-only">Sljedeća recenzija</span>
+          <Icon name="next" size={24} />
+        </button>
+      </div>
+    </div>
+
+    <div class="lq-stage" data-lq-stage tabindex="0" role="group" aria-label="Recenzije vlasnika">
+      <div class="lq-track">
+        {all.map((r, i) => (
+          <div
+            class="lq-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} od ${all.length}`}
+          >
+            {i === 0 && (
+              <span class="l-print lq-portrait">
+                <Picture
+                  src={reviewPhoto.src}
+                  alt={reviewPhoto.alt}
+                  widths={[240, 400]}
+                  sizes="150px"
+                  formats={["avif", "webp"]}
+                  quality={72}
+                />
+              </span>
+            )}
+            <figure class="lq-fig">
+              <blockquote class="lq-quote">
+                <p>„{r.text}“</p>
+              </blockquote>
+              <figcaption class="l-it lq-about">
+                {i === 0 ? `Vlasnica, ${r.about}` : r.about}
+              </figcaption>
+            </figure>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="wrap lq-foot" hidden data-lq-foot aria-hidden="true">
+      <span class="l-label lq-count" data-lq-count>
+        1 / {all.length}
+      </span>
+      <span class="lq-rule">
+        <span class="lq-rule-in" data-lq-rule></span>
+      </span>
+    </div>
+  </section>
+)}
+
+<style>
+  .lq {
+    padding-bottom: clamp(72px, 9vw, 136px);
+  }
+  .lq-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: clamp(24px, 4vw, 56px);
+    margin-bottom: clamp(28px, 4vw, 56px);
+  }
+  .lq-title {
+    font-size: clamp(2.3rem, 8vw, 5rem);
+  }
+  .lq-ctl {
+    display: flex;
+    gap: 10px;
+  }
+  .lq-ctl[hidden] {
+    display: none;
+  }
+  .lq-btn {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--color-cream);
+    color: var(--color-cream);
+    cursor: pointer;
+    transition:
+      background-color 200ms ease,
+      transform 120ms ease;
+  }
+  @media (hover: hover) {
+    .lq-btn:hover {
+      background: rgb(248 233 226 / 0.14);
+    }
+  }
+  .lq-btn:active {
+    transform: scale(0.93);
+  }
+  .lq-btn:focus-visible {
+    outline: 2px solid var(--color-cream);
+    outline-offset: 3px;
+  }
+
+  .lq-stage {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: var(--lab-gutter);
+    scroll-padding-inline: var(--lab-gutter);
+    outline-offset: -4px;
+  }
+  .lq-stage::-webkit-scrollbar {
+    display: none;
+  }
+  .lq-track {
+    display: flex;
+    gap: clamp(24px, 4vw, 64px);
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lq-slide {
+    flex: 0 0 min(86vw, 880px);
+    display: grid;
+    align-content: start;
+    gap: 22px;
+    scroll-snap-align: start;
+  }
+  .lq-portrait {
+    width: 112px;
+    aspect-ratio: 1;
+  }
+  .lq-portrait :global(img) {
+    object-position: 50% 28%;
+  }
+  .lq-fig {
+    margin: 0;
+  }
+  .lq-quote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.05rem + 1.7vw, 2.4rem);
+    line-height: 1.24;
+    letter-spacing: -0.012em;
+  }
+  .lq-about {
+    margin-top: 22px;
+    font-size: 1.15rem;
+    color: var(--color-cream-soft);
+  }
+
+  .lq-foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: clamp(28px, 4vw, 48px);
+  }
+  .lq-foot[hidden] {
+    display: none;
+  }
+  .lq-count {
+    flex: none;
+    min-width: 4.4em;
+  }
+  .lq-rule {
+    position: relative;
+    flex: 1 1 auto;
+    height: 1px;
+    background: rgb(248 233 226 / 0.25);
+  }
+  .lq-rule-in {
+    position: absolute;
+    inset: -1px 0;
+    background: var(--color-cream);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0.2));
+  }
+  @media (min-width: 900px) {
+    .lq-slide:first-child {
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 36px;
+    }
+    .lq-portrait {
+      width: 150px;
+    }
+  }
+</style>

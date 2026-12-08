@@ -1,0 +1,191 @@
+---
+/**
+ * Contact, on chocolate: the neon Bella sign of the real salon as a full-height print, the number as the
+ * headline-sized link, WhatsApp as the one button, the other channels as a quiet list, the script mark as a
+ * sign-off. Words and links are the site's (business.ts); address and hours are not published, as on the live page.
+ */
+import { Picture } from "astro:assets";
+import Icon from "../components/Icon.astro";
+import logoScript from "../assets/brand/bella-script.svg?url";
+import { business, links } from "../content/business";
+import { labPhotos } from "./photos";
+
+const mailHtml = business.email.replace("@", "@<wbr>");
+const place = business.street
+  ? `${business.street}, ${business.town}`
+  : `${business.town}, ${business.region}`;
+---
+
+<section id="kontakt" class="l-scene lct ground-choc" aria-labelledby="lct-title" data-lab-contact>
+  <div class="lct-photo" data-reveal="unwrap">
+    <span class="l-print lct-print">
+      <Picture
+        src={labPhotos.salonNeon.src}
+        alt={labPhotos.salonNeon.alt}
+        widths={[480, 720, 1000]}
+        sizes="(min-width: 900px) 44vw, 100vw"
+        formats={["avif", "webp"]}
+        quality={72}
+        loading="lazy"
+      />
+    </span>
+  </div>
+  <div class="lct-copy">
+    <h2 id="lct-title" class="l-display lct-title" data-reveal="mask">
+      Javite se <span class="l-it">Melindi</span>
+    </h2>
+    <p class="t-lead soft lct-lead">
+      Termin dogovaramo pozivom ili porukom. Recite nam ime i pasminu ljubimca, a mi ćemo predložiti
+      termin.
+    </p>
+    <a class="lct-phone" href={links.tel}>
+      <span class="sr-only">Nazovite</span>
+      {business.phone.display}
+    </a>
+    <div class="lct-actions">
+      <a class="btn" href={links.whatsapp} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} /> Pošaljite poruku na WhatsApp
+      </a>
+    </div>
+    <ul class="lct-channels" role="list">
+      <li>
+        <a href={links.mail}>
+          <Icon name="mail" size={20} />
+          <span set:html={mailHtml} />
+        </a>
+      </li>
+      <li>
+        <a href={business.social.instagram} target="_blank" rel="noopener">
+          <Icon name="instagram" size={20} /> Instagram
+        </a>
+      </li>
+      <li>
+        <a href={business.social.facebook} target="_blank" rel="noopener">
+          <Icon name="facebook" size={20} /> Facebook
+        </a>
+      </li>
+      <li>
+        <a href={business.mapsUrl} target="_blank" rel="noopener">
+          <Icon name="pin" size={20} />
+          <span>
+            {place} <span class="soft">· Google karte</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <span class="lct-mark logo-mark" style={`--logo: url(${logoScript})`} aria-hidden="true"></span>
+</section>
+
+<style>
+  .lct {
+    position: relative;
+    overflow: clip;
+    display: grid;
+  }
+  .lct-photo {
+    margin: 0;
+  }
+  .lct-print {
+    aspect-ratio: 4 / 5;
+    max-height: 78svh;
+    width: 100%;
+  }
+  .lct-print :global(img) {
+    object-position: 50% 48%;
+  }
+  .lct-copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(40px, 8vw, 72px) var(--lab-gutter) clamp(160px, 44vw, 240px);
+  }
+  .lct-title {
+    margin: 0;
+    font-size: clamp(2.8rem, 11vw, 6rem);
+  }
+  .lct-title .l-it {
+    color: var(--color-blush);
+  }
+  .lct-lead {
+    max-width: 40ch;
+    margin: 22px 0 0;
+  }
+  .lct-phone {
+    display: inline-block;
+    margin-top: 26px;
+    padding-bottom: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 9vw, 4.2rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-cream);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+    transition: background-size 320ms var(--lab-ease);
+  }
+  @media (hover: hover) {
+    .lct-phone:hover {
+      background-size: 0% 2px;
+      background-position: 100% 100%;
+    }
+  }
+  .lct-actions {
+    margin-top: 26px;
+  }
+  .lct-channels {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .lct-channels a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    color: var(--color-cream);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .lct-channels a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  /* The mark signs the page: large, cropped by the bottom edge. */
+  .lct-mark {
+    position: absolute;
+    right: clamp(-60px, -4vw, -20px);
+    bottom: clamp(-90px, -7vw, -30px);
+    width: clamp(240px, 36vw, 520px);
+    aspect-ratio: 568 / 501;
+    color: rgb(242 214 207 / 0.22);
+    pointer-events: none;
+  }
+  @media (min-width: 900px) {
+    .lct-mark {
+      display: none;
+    }
+    .lct {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+      min-height: min(100svh, 920px);
+    }
+    .lct-photo {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .lct-print {
+      aspect-ratio: auto;
+      max-height: none;
+      height: 100%;
+      min-height: 100%;
+    }
+    .lct-copy {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+      padding: clamp(96px, 10vw, 160px) clamp(32px, 5vw, 80px) clamp(96px, 10vw, 140px)
+        max(var(--lab-gutter), calc((100vw - 1240px) / 2));
+    }
+  }
+</style>

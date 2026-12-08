@@ -1,0 +1,44 @@
+---
+/**
+ * The navigation. Desktop: the links in the bar, with a line under the section you are in. Phone and tablet:
+ * one "Izbornik" pill that opens the menu (LabMenu), a contact sheet that opens like the hero's shutter.
+ */
+import logoScript from "../assets/brand/bella-script.svg?url";
+import { links } from "../content/business";
+import LabMenu from "./LabMenu.astro";
+import { navItems } from "./nav";
+---
+
+<header class="l-header" data-lab-header>
+  <div class="l-bar">
+    <a class="l-home" href="#pocetna" aria-label="Bella – salon za njegu ljubimaca, na početak">
+      <span class="l-logo logo-mark" style={`--logo: url(${logoScript})`} aria-hidden="true"></span>
+    </a>
+    <nav aria-label="Glavna navigacija">
+      <ul class="l-nav">
+        {navItems.map((n) => (
+          <li>
+            <a href={n.href} data-lab-nav>
+              {n.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <button
+      type="button"
+      class="l-menubtn"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="lab-menu"
+      data-lab-menu-open
+    >
+      Izbornik <span class="l-lines" aria-hidden="true"></span>
+    </button>
+    <a class="btn l-pill" href={links.whatsapp} target="_blank" rel="noopener">
+      {" "}
+      Termin{" "}
+    </a>
+  </div>
+</header>
+<LabMenu />

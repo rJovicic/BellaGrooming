@@ -1,0 +1,47 @@
+---
+/**
+ * The menu (phone and tablet): a native <dialog>, so focus is trapped, Escape closes it and the page behind is
+ * inert without any library. Purely typographic: five large section names with a discreet italic numeral, no
+ * photographs or ornaments per line; the booking actions at the foot. Opens like the hero: a straight-edged
+ * shutter, then the lines are set down one by one.
+ */
+import Icon from "../components/Icon.astro";
+import logoScript from "../assets/brand/bella-script.svg?url";
+import { business, links } from "../content/business";
+import { navItems } from "./nav";
+---
+
+<dialog id="lab-menu" class="l-menu ground-choc" aria-label="Izbornik" data-lab-menu>
+  <div class="l-menu-in">
+    <div class="l-menu-top">
+      <span class="l-logo logo-mark" style={`--logo: url(${logoScript})`} aria-hidden="true"></span>
+      <button type="button" class="l-menu-close" data-lab-menu-close>
+        Zatvori
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+    <nav aria-label="Izbornik">
+      <ol class="l-menu-list">
+        {navItems.map((n, i) => (
+          <li style={`--i:${i}`}>
+            <a href={n.href} data-lab-menu-link>
+              <span class="l-it l-menu-n" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <span class="l-menu-t">{n.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="l-menu-foot" style="--i:5">
+      <a class="btn" href={links.whatsapp} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} /> Dogovorite termin na WhatsAppu
+      </a>
+      <a class="l-menu-phone" href={links.tel}>
+        <span class="sr-only">Nazovite</span>
+        {business.phone.display}
+      </a>
+    </div>
+  </div>
+</dialog>

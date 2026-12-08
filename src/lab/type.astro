@@ -1,0 +1,118 @@
+---
+/**
+ * Lab only: which genuine italic sits best beside Young Serif. Not part of the site.
+ * Same real copy in every candidate; "none" is Young Serif alone (no synthetic slant).
+ */
+import LabLayout from "./LabLayout.astro";
+import { heroCopy, aboutCopy } from "../content/copy";
+
+const cands = [
+  { id: "none", label: "Samo Young Serif (bez kurziva)", fam: "" },
+  { id: "fraunces", label: "Fraunces Italic", fam: "'Lab Fraunces'" },
+  { id: "instrument", label: "Instrument Serif Italic", fam: "'Lab Instrument'" },
+  { id: "cormorant", label: "Cormorant Garamond Italic", fam: "'Lab Cormorant'" },
+];
+const line = "Čuvamo žurbu: šišanje, đuveč, ćevapi.";
+---
+
+<LabLayout title="Lab: italic serif test">
+  <main class="ty">
+    {cands.map((c) => (
+      <section class="ty-row" style={c.fam ? `--it:${c.fam}` : ""} data-none={c.id === "none"}>
+        <p class="l-label">{c.label}</p>
+        <div class="ty-pair">
+          <div class="ty-a ground-choc">
+            <h2 class="ty-h">
+              {heroCopy.title[0]} <br />
+              <em class="ty-em">{heroCopy.title[1]}</em>
+            </h2>
+            <p class="ty-n">
+              <span class="ty-num">01</span> <span class="ty-num">02</span>{" "}
+              <span class="ty-num">03</span> <span class="ty-num">04</span>
+            </p>
+            <p class="ty-tag">
+              Vlasnica, <em class="ty-em">o Mili</em>
+            </p>
+          </div>
+          <div class="ty-b ground-paper">
+            <p class="ty-quote">
+              <em class="ty-em">{aboutCopy.closing}</em>
+            </p>
+            <p class="ty-diac">
+              <em class="ty-em">{line}</em>
+            </p>
+          </div>
+        </div>
+      </section>
+    ))}
+  </main>
+</LabLayout>
+
+<style>
+  .ty {
+    padding: 24px;
+    display: grid;
+    gap: 40px;
+    background: var(--color-paper);
+  }
+  .ty-pair {
+    display: grid;
+    gap: 0;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ty-a,
+  .ty-b {
+    padding: 32px;
+  }
+  .ty-h {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    line-height: 1.04;
+    margin: 0;
+  }
+  .ty-em {
+    font-style: italic;
+    font-family: var(--it, var(--font-display));
+    font-synthesis: none;
+  }
+  [data-none="true"] .ty-em {
+    font-style: normal;
+  }
+  .ty-h .ty-em {
+    color: var(--color-blush);
+    font-size: 1.08em;
+  }
+  .ty-n {
+    margin: 28px 0 0;
+    font-size: 1.8rem;
+  }
+  .ty-num {
+    margin-right: 18px;
+    font-family: var(--it, var(--font-display));
+    font-style: italic;
+    font-synthesis: none;
+    color: var(--color-blush);
+  }
+  [data-none="true"] .ty-num {
+    font-style: normal;
+  }
+  .ty-tag {
+    margin: 20px 0 0;
+    font-size: 1rem;
+  }
+  .ty-quote {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .ty-diac {
+    margin: 24px 0 0;
+    font-size: 1.4rem;
+  }
+  @media (max-width: 800px) {
+    .ty-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

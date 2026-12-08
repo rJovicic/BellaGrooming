@@ -1,0 +1,39 @@
+---
+/**
+ * Layout of the redesign prototype. Same tokens and fonts as the site (global.css), but never indexed
+ * and never pointing at the live page.
+ */
+import "../styles/global.css";
+import "./lab.css";
+import "./fonts.css";
+import italicLatin from "./fonts/fraunces-latin-400-italic.woff2?url";
+import displayLatin from "@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const asset = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
+---
+
+<!doctype html>
+<html lang="hr" class="lab">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#3a2320" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={italicLatin} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import "./lab.ts";
+    </script>
+  </body>
+</html>

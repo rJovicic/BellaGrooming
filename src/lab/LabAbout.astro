@@ -1,0 +1,237 @@
+---
+/**
+ * About / Melinda, image-led on blush. A large print of Melinda with a dog in her arms, her certificate portrait
+ * overlapping its corner, the real text (copy.ts) in one editorial column, and the closing line as an italic
+ * pull quote set between two prints of the salon itself (the real stone arch, the real Bella door).
+ */
+import { Picture } from "astro:assets";
+import { about } from "../content/photos";
+import { aboutCopy } from "../content/copy";
+import { labPhotos } from "./photos";
+
+const [first, ...rest] = aboutCopy.paragraphs;
+---
+
+<section id="o-meni" class="l-scene lab-about ground-blush" aria-labelledby="la-title">
+  <div class="wrap la-top">
+    <div class="la-prints">
+      <figure class="la-main l-framed" data-reveal="unwrap">
+        <span class="l-print la-main-in">
+          <Picture
+            src={labPhotos.aboutHug.src}
+            alt={labPhotos.aboutHug.alt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 900px) 40vw, 88vw"
+            formats={["avif", "webp"]}
+            quality={74}
+          />
+        </span>
+      </figure>
+      <figure class="la-cert l-framed" data-reveal="unwrap" data-reveal-delay="160">
+        <span class="l-print la-cert-in">
+          <Picture
+            src={about.melinda.src}
+            alt={about.melinda.alt}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 900px) 20vw, 46vw"
+            formats={["avif", "webp"]}
+            quality={72}
+          />
+        </span>
+      </figure>
+    </div>
+
+    <div class="la-copy">
+      <h2 id="la-title" class="l-display la-title" data-reveal="mask">
+        Bok, ja sam <span class="l-it">Melinda.</span>
+      </h2>
+      <p class="la-lead">{first}</p>
+      <div class="la-rest">
+        {rest.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap la-salon">
+    <figure class="la-arch" data-reveal="unwrap">
+      <span class="l-print la-arch-in">
+        <Picture
+          src={labPhotos.salonArch.src}
+          alt={labPhotos.salonArch.alt}
+          widths={[360, 560, 760]}
+          sizes="(min-width: 900px) 26vw, 44vw"
+          formats={["avif", "webp"]}
+          quality={72}
+          loading="lazy"
+        />
+        <span class="l-tag">Salon</span>
+      </span>
+    </figure>
+    <blockquote class="la-quote" data-reveal="mask">
+      <p class="l-it">{aboutCopy.closing}</p>
+    </blockquote>
+    <figure class="la-sofa" data-reveal="unwrap" data-reveal-delay="120">
+      <span class="l-print la-sofa-in">
+        <Picture
+          src={labPhotos.salonSofa.src}
+          alt={labPhotos.salonSofa.alt}
+          widths={[360, 560, 760]}
+          sizes="(min-width: 900px) 24vw, 44vw"
+          formats={["avif", "webp"]}
+          quality={72}
+          loading="lazy"
+        />
+        <span class="l-tag">Salon</span>
+      </span>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .lab-about {
+    padding-block: clamp(72px, 9vw, 150px);
+    overflow: clip;
+  }
+  .la-top {
+    display: grid;
+    gap: clamp(40px, 6vw, 72px);
+  }
+  /* Prints: the large one, the certificate portrait overlapping its lower corner. */
+  .la-prints {
+    position: relative;
+    padding-bottom: 14%;
+  }
+  .la-main {
+    width: 82%;
+    margin: 0;
+  }
+  .la-main-in {
+    aspect-ratio: 3 / 4;
+  }
+  .la-main-in :global(img) {
+    object-position: 55% 16%;
+  }
+  .la-cert {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    margin: 0;
+  }
+  .la-cert-in {
+    aspect-ratio: 4 / 5;
+  }
+  .la-title {
+    margin: 0;
+    font-size: clamp(2.8rem, 11vw, 6rem);
+  }
+  .la-title .l-it {
+    display: inline-block;
+    color: var(--color-rasp-ink);
+  }
+  .la-lead {
+    margin: 24px 0 0;
+    max-width: 36ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 4.6vw, 1.7rem);
+    line-height: 1.32;
+  }
+  .la-rest {
+    margin-top: 22px;
+    max-width: 54ch;
+    display: grid;
+    gap: 14px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+  }
+  .la-rest p {
+    margin: 0;
+  }
+
+  /* The salon strip: arch print, the closing line, sofa print. */
+  .la-salon {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 28px;
+    margin-top: clamp(56px, 8vw, 120px);
+    align-items: start;
+  }
+  .la-quote {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+  }
+  .la-quote p {
+    margin: 0;
+    max-width: 22ch;
+    font-size: clamp(1.7rem, 7vw, 2.6rem);
+    line-height: 1.22;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  .la-arch {
+    grid-row: 2;
+    margin: 0;
+  }
+  .la-arch-in {
+    aspect-ratio: 3 / 5;
+  }
+  .la-sofa {
+    grid-row: 2;
+    margin: 56px 0 0;
+  }
+  .la-sofa-in {
+    aspect-ratio: 4 / 5;
+  }
+  .la-arch-in :global(img) {
+    object-position: 50% 30%;
+  }
+  .la-sofa-in :global(img) {
+    object-position: 50% 30%;
+  }
+
+  @media (min-width: 900px) {
+    .la-top {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+      column-gap: clamp(48px, 7vw, 120px);
+      align-items: start;
+    }
+    .la-prints {
+      padding-bottom: 12%;
+    }
+    .la-main {
+      width: 78%;
+    }
+    .la-cert {
+      width: 42%;
+    }
+    .la-copy {
+      padding-top: clamp(24px, 6vw, 96px);
+    }
+    .la-salon {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+      column-gap: clamp(32px, 5vw, 80px);
+      align-items: center;
+    }
+    .la-quote {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .la-arch {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .la-sofa {
+      grid-column: 3;
+      grid-row: 1;
+      margin-top: 120px;
+    }
+    .la-quote p {
+      font-size: clamp(2rem, 2.9vw, 3rem);
+    }
+  }
+</style>

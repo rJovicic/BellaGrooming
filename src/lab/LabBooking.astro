@@ -1,0 +1,133 @@
+---
+/**
+ * Booking, type-led on paper: the three real steps (copy.ts) as large italic numerals joined by the ribbon,
+ * and one tall print of Melinda beside them. Two ways to book, as on the live page.
+ */
+import { Picture } from "astro:assets";
+import Icon from "../components/Icon.astro";
+import { bookingSteps } from "../content/copy";
+import { business, links } from "../content/business";
+import { labPhotos } from "./photos";
+---
+
+<section id="termin" class="l-scene lbk ground-paper" aria-labelledby="lbk-title" data-lab-booking>
+  <div class="wrap lbk-grid">
+    <div class="lbk-main">
+      <h2 id="lbk-title" class="l-display lbk-title" data-reveal="mask">
+        Kako do <span class="l-it">termina</span>
+      </h2>
+      <ol class="lbk-steps" role="list" data-reveal="set" data-reveal-step="130">
+        {bookingSteps.map((s, i) => (
+          <li>
+            <span class="l-it lbk-no" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="lbk-step">{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="lbk-actions">
+        <a class="btn" href={links.whatsapp} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={20} /> Pošaljite poruku na WhatsApp
+        </a>
+        <a class="btn btn-line" href={links.tel}>
+          <Icon name="phone" size={20} /> Nazovite {business.phone.display}
+        </a>
+      </div>
+    </div>
+    <figure class="lbk-photo l-framed" data-reveal="unwrap">
+      <span class="l-print lbk-print">
+        <Picture
+          src={labPhotos.bookingPom.src}
+          alt={labPhotos.bookingPom.alt}
+          widths={[420, 640, 880]}
+          sizes="(min-width: 900px) 34vw, 70vw"
+          formats={["avif", "webp"]}
+          quality={72}
+          loading="lazy"
+        />
+      </span>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .lbk {
+    padding-block: clamp(72px, 9vw, 140px);
+  }
+  .lbk-grid {
+    display: grid;
+    gap: 48px;
+  }
+  .lbk-title {
+    margin: 0;
+    font-size: clamp(2.8rem, 11vw, 6rem);
+  }
+  .lbk-title .l-it {
+    color: var(--color-rasp-ink);
+  }
+  .lbk-steps {
+    list-style: none;
+    margin: clamp(32px, 5vw, 56px) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .lbk-steps li {
+    display: grid;
+    grid-template-columns: clamp(64px, 20vw, 120px) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding-block: 24px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .lbk-no {
+    font-size: clamp(4.6rem, 22vw, 8rem);
+    line-height: 0.9;
+    color: var(--color-blush);
+    /* blush on paper is decoration: the number is repeated by the list's own order */
+  }
+  .lbk-step {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.45rem, 5.4vw, 2rem);
+    line-height: 1.15;
+  }
+  .lbk-steps p {
+    margin: 8px 0 0;
+    max-width: 40ch;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+  .lbk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .lbk-photo {
+    margin: 0;
+    width: min(78%, 360px);
+    justify-self: end;
+  }
+  .lbk-print {
+    aspect-ratio: 3 / 4;
+  }
+  .lbk-print :global(img) {
+    object-position: 50% 30%;
+  }
+  @media (min-width: 900px) {
+    .lbk-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      column-gap: clamp(48px, 7vw, 120px);
+      align-items: center;
+    }
+    .lbk-photo {
+      width: 100%;
+      max-width: 460px;
+    }
+  }
+</style>

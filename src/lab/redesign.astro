@@ -1,0 +1,41 @@
+---
+/**
+ * /lab/redesign/: the visual prototype of the new direction. Not part of the site build (see astro.lab.config.mjs).
+ * The whole journey: hero, statement, gallery (the wall), experience (straddle seam), services, about, family,
+ * reviews, booking, contact.
+ */
+import LabLayout from "./LabLayout.astro";
+import LabHeader from "./LabHeader.astro";
+import LabHero from "./LabHero.astro";
+import LabStatement from "./LabStatement.astro";
+import LabWall from "./LabWall.astro";
+import LabSeam from "./LabSeam.astro";
+import LabQuotes from "./LabQuotes.astro";
+import LabServices from "./LabServices.astro";
+import LabAbout from "./LabAbout.astro";
+import LabFamily from "./LabFamily.astro";
+import LabBooking from "./LabBooking.astro";
+import LabContact from "./LabContact.astro";
+import Footer from "../components/Footer.astro";
+import ActionBar from "../components/ActionBar.astro";
+---
+
+<LabLayout title="Bella: redesign prototype (not the live site)">
+  <LabHeader />
+  <main id="sadrzaj" tabindex="-1">
+    <LabHero />
+    <LabStatement />
+    <LabWall />
+    <LabSeam />
+    <LabServices />
+    <LabAbout />
+    <LabFamily />
+    <LabQuotes />
+    <LabBooking />
+    <LabContact />
+  </main>
+  <div class="l-scene">
+    <Footer />
+  </div>
+  <ActionBar />
+</LabLayout>

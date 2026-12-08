@@ -13,7 +13,11 @@
     "preview": "astro preview",
     "check": "astro check && prettier --check .",
     "format": "prettier --write .",
-    "qa": "node tests/qa.mjs"
+    "qa": "node tests/qa.mjs",
+    "lab": "astro dev --config astro.lab.config.mjs",
+    "lab:build": "astro build --config astro.lab.config.mjs",
+    "lab:preview": "astro preview --config astro.lab.config.mjs",
+    "lab:qa": "node tests/lab-qa.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

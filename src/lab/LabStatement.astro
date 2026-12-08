@@ -1,0 +1,88 @@
+---
+/**
+ * Scene 2, type-led: the section's own words, set large, with Melinda's two cats standing between them.
+ * A breath between two photograph-led scenes. It rides over the hero (seam 1) behind the ribbon.
+ */
+import { Image } from "astro:assets";
+import { pets } from "../content/photos";
+import { bellissime, experienceCopy as copy } from "../content/copy";
+
+const words = copy.title.split(" ");
+// The cats stand after "Njega" and after "puno": inline, small, decorative (the heading's text is unchanged).
+const after = new Map<number, (typeof bellissime.pets)[number]["key"]>([
+  [0, "loki"],
+  [words.indexOf("puno"), "mica"],
+]);
+---
+
+<section class="l-scene ls ground-paper" aria-labelledby="ls-title">
+  <div class="l-ribbon" aria-hidden="true"></div>
+  <div class="wrap ls-in">
+    <h2 id="ls-title" class="l-display ls-title" data-reveal="mask">
+      {words.map((w, i) => (
+        <>
+          {w}
+          {after.has(i) && (
+            <>
+              {" "}
+              <span class="mask-w">
+                <span class="mask-in">
+                  <Image
+                    class="ls-cat"
+                    src={pets[after.get(i)! as "loki" | "mica"]}
+                    alt=""
+                    width={160}
+                    height={160}
+                    quality={70}
+                  />
+                </span>
+              </span>
+            </>
+          )}{" "}
+        </>
+      ))}
+    </h2>
+    <div class="ls-foot">
+      <p class="t-lead soft ls-lead">{copy.lead}</p>
+      <a class="link" href="#galerija">
+        Upoznajte naše goste <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ls {
+    padding-bottom: clamp(72px, 9vw, 140px);
+  }
+  .ls-in {
+    padding-top: clamp(56px, 8vw, 120px);
+  }
+  .ls-title {
+    max-width: 15ch;
+    font-size: clamp(2.7rem, 10.4vw, 8.2rem);
+  }
+  .ls-title :global(.ls-cat) {
+    display: inline-block;
+    width: 0.78em;
+    height: 0.78em;
+    margin-inline: 0.08em;
+    vertical-align: -0.06em;
+    object-fit: cover;
+  }
+  .ls-foot {
+    display: grid;
+    gap: 22px;
+    max-width: 46ch;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  @media (min-width: 900px) {
+    .ls-title {
+      max-width: 13ch;
+    }
+    .ls-foot {
+      margin-left: auto;
+      margin-right: clamp(0px, 6vw, 96px);
+    }
+  }
+</style>

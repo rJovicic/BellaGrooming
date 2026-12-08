@@ -1,0 +1,107 @@
+---
+/**
+ * Seam 2, the straddle: one large print sits across the change of ground, from the gallery's paper to the
+ * testimonials' chocolate. Beside it, what makes Melinda's way of working, in her own (the site's) words.
+ */
+import { Picture } from "astro:assets";
+import { contactPhoto } from "../content/photos";
+import { experienceCopy as copy } from "../content/copy";
+---
+
+<section class="l-scene lx" aria-label="Kako Melinda radi">
+  <div class="lx-band" aria-hidden="true"></div>
+  <div class="wrap lx-grid">
+    <figure class="lx-photo l-framed" data-reveal="unwrap">
+      <span class="l-print lx-print">
+        <Picture
+          src={contactPhoto.src}
+          alt={contactPhoto.alt}
+          widths={[420, 640, 880]}
+          sizes="(min-width: 900px) 34vw, 78vw"
+          formats={["avif", "webp"]}
+          quality={72}
+        />
+      </span>
+    </figure>
+    <ul class="lx-points" role="list">
+      {copy.points.map((p) => (
+        <li>
+          <h3 class="lx-point">{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Two grounds in one section: a band of the gallery's paper behind the upper half of the print, chocolate
+     below, so the photograph sits exactly across the change. --pw is the print's width. */
+  .lx {
+    --pw: min(70vw, 320px);
+    position: relative;
+    background: var(--color-choc);
+    color: var(--color-cream);
+    padding-bottom: clamp(56px, 7vw, 104px);
+  }
+  .lx-band {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: calc(var(--pw) * 2 / 3 + 9px);
+    background: var(--color-paper-2);
+  }
+  .lx-grid {
+    position: relative;
+    display: grid;
+    gap: 36px;
+  }
+  .lx-photo {
+    justify-self: center;
+    width: var(--pw);
+    margin: 0;
+  }
+  .lx-print {
+    aspect-ratio: 3 / 4;
+  }
+  .lx-print :global(img) {
+    object-position: 50% 30%;
+  }
+  .lx-points {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lx-points li {
+    padding-block: 18px;
+    border-top: 1px solid rgb(248 233 226 / 0.22);
+  }
+  .lx-point {
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .lx-points p {
+    color: var(--color-cream-soft);
+    max-width: 40ch;
+  }
+  @media (min-width: 900px) {
+    .lx {
+      --pw: min(34vw, 440px);
+    }
+    .lx-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+      gap: clamp(48px, 7vw, 112px);
+      align-items: end;
+    }
+    .lx-photo {
+      justify-self: start;
+      margin-left: clamp(0px, 4vw, 64px);
+    }
+    .lx-points {
+      padding-top: calc(var(--pw) * 2 / 3 + 40px);
+      padding-bottom: 8px;
+    }
+  }
+</style>

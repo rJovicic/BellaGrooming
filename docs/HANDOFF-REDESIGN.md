@@ -539,3 +539,72 @@ The Lighthouse LCP did not fall in this simulated profile: in the baseline the L
 ### P1.1: trigger zone, headings, cards (8 Dec 2026)
 
 A targeted correction after the visual review in `docs/P1-VISUAL-REVIEW.md`; local commit only, **not deployed** (the live site still serves `97e9bae`). Changed: `src/scripts/reveal.ts`, the mask rules in `src/styles/global.css`, one attribute in `src/components/Gallery.astro`, `tests/qa.mjs` (89 checks). A final pass then reworked only the card entrance (`set`: opacity 400 ms, move 640 ms, rise 36 px, Bellissime 44 px; the gallery shelves keep their own values), with 91 QA checks. Checks: `check`, `build`, `qa` pass on both base paths. Before/after frames, the remaining problems (cards still fade in briefly, the rules, the hero, the menu circle) and the limits (no real iPhone or Safari; some sections recorded but not inspected frame by frame) are in the review file.
+
+## 15. Lab: redesign prototype, round 2 (8 Dec 2026), awaiting approval
+
+**Status: prototype only. Nothing here is on the live page, nothing is deployed, nothing is pushed, nothing is committed.** The live page (`fa1c530`) is unchanged: `git diff` shows no edits to `src/components`, `src/scripts`, `src/styles`, `src/content`, `src/pages`, `astro.config.mjs` or the workflows. The owner approved the direction "Portraits, printed."; round 2 refines it into the complete journey.
+
+### Route and how to run it
+
+- `/lab/redesign/` (the journey) and `/lab/type/` (the italic comparison board). Both noindex, nofollow, no canonical, no sitemap entry.
+- `npm run lab` (dev), `npm run lab:build` (to `dist-lab/`, gitignored), `npm run lab:preview`, `npm run lab:qa` (needs a lab build first). `?italic=off` shows the same page without the italic accent.
+- Isolated by construction: the page lives in `src/lab/` (not `src/pages`) and is injected by `astro.lab.config.mjs`. The default `npm run build` and the deploy workflow never see it.
+
+### Documents
+
+- `docs/LAB-ART-DIRECTION.md`: the approved decisions and how each was met, the italic choice, the navigation, Services, the journey order and why, the system, interactions, alternatives, remaining decisions.
+- `docs/LAB-ASSET-REPORT.md`: all 235 archive photographs reviewed; the 9 chosen and why; reserve photos; what not to use (P216, the "blovi" sticker, Grom in the hero, certificates); the unnamed-animals policy.
+
+### The journey (order and reasoning)
+
+Hero, Statement, Gallery Wall, Experience, **Services**, **About / Melinda**, **Bella family**, Reviews, **Booking**, **Contact**, footer. Show the animals first, explain how Melinda works, say what exactly can be booked, tell who is behind it, put the proof right before the two scenes that ask for action.
+
+### Files added or changed
+
+- Added: `astro.lab.config.mjs`, `src/lab/` (`LabLayout`, `LabHeader`, `LabMenu`, `nav.ts`, `LabHero`, `LabStatement`, `LabWall`, `LabSeam`, `LabServices`, `LabAbout`, `LabFamily`, `LabQuotes`, `LabBooking`, `LabContact`, `photos.ts`, `photos/` (9 jpg), `fonts.css`, `fonts/` (Fraunces, Instrument Serif and Cormorant Garamond italics; only Fraunces is on the page), `type.astro`, `redesign.astro`, `lab.css`, `lab.ts`), `scripts/lab-photos.py`, `tests/lab-qa.mjs`, `docs/LAB-*.md`, `docs/lab-redesign/`.
+- Changed (additive only): `package.json` (4 `lab*` scripts), `.gitignore` (`dist-lab/`).
+- Reused unmodified: `reveal.ts`, `lightbox.ts`, `motion.ts`, `global.css`, `Footer`, `ActionBar`, `src/content/*`.
+- The old `LabClose` scene was removed from the lab (Contact replaces it).
+
+### Screenshots (`docs/lab-redesign/v2/`; round 1 is in `v1/`)
+
+- Full page: `full-page-390.jpg`, `full-page-360.jpg`, `full-page-1440.jpg` (the scenes stitched in order, reduced motion, header hidden so it does not cover the scenes).
+- First screens with the real header: `390-first-screen.jpg`, `360-first-screen.jpg`, `1440-first-screen.jpg`.
+- Every scene at 390 and 1440: `scene-<width>-01-hero.jpg … 11-footer.jpg`.
+- Detail views at each width: `<w>-gallery`, `<w>-services-top`, `<w>-reviews`, and the five section transitions `<w>-seam-hero-statement`, `-wall-experience`, `-services-about`, `-reviews-booking`, `-booking-contact`.
+- Menu: `390-menu-closed`, `390-menu-open`, `360-menu-open`, `360x640-menu-open`, `768-menu-open` (phones and tablet); desktop nav with the section marker: `1440-nav-marker-services`, `1440-nav-marker-reviews`; Services desktop states: `1440-services-row1`, `1440-services-row3-hover`.
+- Italic with and without: `<w>-italic-on-hero|about` and `<w>-italic-off-hero|about`.
+- Frame strips from the recordings: `frames-390-hero-entrance`, `frames-390-menu-open-close`, `frames-1440-hero-entrance`, `frames-1440-services-swap`. The .webm recordings (hero, scroll, services, menu, viewer, rail and quotes at 390 and 1440) stay outside the repo.
+
+**Round 2b (owner request):** the thumbnails next to the lines of the phone menu were removed. The menu is now purely typographic (large names, discreet italic numerals, hairlines); the shutter wipe and the staggered lines are unchanged. Photographs inside the Services section are unaffected. Only `LabMenu.astro`, `nav.ts`, the menu block of `lab.css` and two new menu checks in `tests/lab-qa.mjs` changed.
+
+### Interactions (each has a purpose)
+
+1. Hero shutter reveal and masked headline (once, CSS only).
+2. Slide-over, straddle and ribbon seams.
+3. Wall: desktop drift, hover dim, phone swipe mosaic with counter, shared-element viewer.
+4. Menu: native `<dialog>`, shutter wipe, five large typographic lines with a discreet italic numeral (no photographs, at the owner's request, round 2b); desktop inline links with a marker for the current section.
+5. Services: sticky print that swaps by scroll, hover or keyboard focus (desktop); one print per row (phone).
+6. Reviews carousel: scroll-snap, buttons, keys (arrows, Home, End), count and progress.
+
+### Evidence
+
+- `npm run lab:qa`: all checks pass at 1440, 390 and 360 (no failed requests or console errors, no horizontal overflow, CLS 0, all images decode, axe 0 violations, also with the menu open). Also checked: noindex and one h1, 10 scenes present and in order, the italic font loaded, `?italic=off`, headline and booking button on the first screen at 390×844, 360×740 and 360×640, menu open/close/Escape/focus trap/focus return, a menu line scrolls to its section, the nav marker, services keyboard swap, viewer and carousel keys, reduced motion (0 running animations, nothing hidden), no-JS (nothing hidden).
+- Frames from the recordings were looked at (hero entrance, menu, services swap, scroll). They found two defects, both fixed: on a 360-wide phone the menu's WhatsApp label wrapped to two lines and the phone number was clipped (the menu now fits 360×640, 360×740 and 390×844 without scrolling), and the hero's WhatsApp label wrapped at 360.
+- `npm run check`: 0 errors; formatting clean.
+
+### Limits (stated plainly)
+
+- Checked in headless Chromium only. **Not seen on a real iPhone or in Safari.** The menu `<dialog>` and the scroll-driven effects (Chrome 115+, Safari 26) are the parts most worth a device test; elsewhere the composition is static and complete.
+- LCP is measured on localhost without throttling (about 80 to 130 ms): indicative only, not a Lighthouse result.
+- The services photographs are an editorial pairing, not a claim about a particular dog.
+
+### Remaining decisions (owner)
+
+1. Approve the refined prototype, or say what to change. No production work starts before that.
+2. Italic: keep at about ten places, or cut to the headline words and the pull quote.
+3. Services photographs (cut, bath, paws, cat): accept, or swap with reserve photos.
+4. Grom in the Family scene: keep or leave out.
+5. Names for more dogs, so the Wall can grow (asset report).
+6. Contact: whether a street address and opening hours may be published (the page shows neither).
+7. Proposed production order: tokens, italic font and navigation, hero, Wall and viewer (retire the old shelf here), seams and Statement, Services, About and Family, Reviews, Booking and Contact. Each step ships on its own; the live gallery stays until the Wall step.

@@ -1,0 +1,424 @@
+/*
+ * "Portraits, printed." The design system of the redesign prototype.
+ * Same tokens, fonts and buttons as the site (global.css); what is new is how photographs and type are set:
+ *   print    a photograph cut like a print: straight edges, never a rounded box (round shapes are for buttons)
+ *   framed   a print with a paper border, so it can sit across a change of ground
+ *   tag      the dog's name, small and tracked, on the photograph's lower edge
+ *   display  type large enough to be a shape; it may overlap a photograph, never sit on a face
+ *   seam     how one scene meets the next: slide-over, straddle, or the ribbon
+ * Everything here is prefixed l- (system) or lh-/ls-/lw-/lq-/lc-/lx- (one scene each).
+ */
+
+.lab {
+  --lab-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lab-gutter: clamp(20px, 5vw, 56px);
+  --font-italic: "Lab Fraunces", "Iowan Old Style", Georgia, serif;
+  scroll-padding-top: 72px;
+  font-synthesis: none; /* Young Serif has no italic: never slant it artificially */
+}
+
+/* The italic accent: a genuine italic serif (Fraunces Italic), used sparingly: a word or two in a headline,
+   numerals, a pull quote, an attribution. Never body text. ?italic=off shows the page without it. */
+.l-it {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+html[data-italic="off"] .l-it {
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+/* ------------------------------------------------------------------ print, framed, tag */
+.l-print {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-paper-2);
+}
+.l-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.l-framed {
+  padding: clamp(5px, 0.7vw, 9px);
+  background: var(--color-paper);
+  box-shadow: 0 18px 40px -22px rgb(43 26 23 / 0.55);
+}
+.l-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 7px 12px 6px 10px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ type */
+.l-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.l-label {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ header and menu */
+.l-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  color: var(--color-cream);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease;
+}
+.l-header[data-solid] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 1px 0 var(--color-line);
+}
+.l-bar {
+  width: min(1240px, 100% - 2 * var(--lab-gutter));
+  margin-inline: auto;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: var(--l-gap);
+  --l-gap: clamp(20px, 3vw, 44px);
+}
+.l-bar > .btn {
+  margin-left: auto;
+}
+.l-logo {
+  display: block;
+  width: 78px;
+  height: 69px;
+  color: inherit;
+}
+/* While the hero is on screen its own large mark is the logo; the small one takes over after it
+   (hidden, not just transparent, so it is not a ghost tab stop either). */
+.l-home {
+  transition:
+    opacity 300ms ease,
+    visibility 300ms;
+}
+.l-header:not([data-solid]) .l-home {
+  opacity: 0;
+  visibility: hidden;
+}
+.l-pill {
+  min-height: 44px;
+  padding: 0 1.2em;
+  font-size: 0.95rem;
+}
+
+/* Desktop: the links sit in the bar. A drawn line marks the section you are in (and follows you down). */
+.l-nav {
+  display: none;
+  gap: clamp(18px, 2.2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform 400ms var(--lab-ease);
+}
+.l-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0% 1px no-repeat;
+  transition: background-size 320ms var(--lab-ease);
+}
+.l-nav a[aria-current="location"] {
+  background-size: 100% 1px;
+}
+@media (hover: hover) {
+  .l-nav a:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Phone and tablet: one pill that opens the menu. Always readable: paper pill, ink text, whatever is behind. */
+.l-menubtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(251 243 236 / 0.92);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -10px rgb(43 26 23 / 0.5);
+}
+.l-menubtn:focus-visible,
+.l-menu-close:focus-visible,
+.l-menu-list a:focus-visible {
+  outline: 2px solid var(--color-rasp-ink);
+  outline-offset: 3px;
+}
+.l-lines,
+.l-lines::before {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.l-lines {
+  position: relative;
+  transform: translateY(-3px);
+}
+.l-lines::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+}
+.l-menubtn + .btn {
+  margin-left: 0;
+}
+
+@media (min-width: 900px) {
+  .l-nav {
+    display: flex;
+  }
+  .l-bar {
+    height: 76px;
+  }
+  .l-menubtn {
+    display: none;
+  }
+  /* Over the hero the small logo is hidden, so the nav sits on the headline's left edge; it slides over when
+     the logo takes its place. */
+  .l-header:not([data-solid]) .l-nav {
+    transform: translateX(calc(-78px - var(--l-gap)));
+  }
+  .l-bar > nav + .btn {
+    margin-left: auto;
+  }
+}
+
+/* The menu: purely typographic. Five large section names, each with a discreet italic numeral and a hairline,
+   no photographs or ornaments. It opens like the hero: a straight-edged shutter, then the lines are set down. */
+.l-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--color-cream);
+}
+.l-menu:not([open]) {
+  display: none;
+}
+.l-menu-in {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100% - 2 * var(--lab-gutter));
+  margin-inline: auto;
+  padding-block: 12px max(28px, env(safe-area-inset-bottom));
+}
+.l-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.l-menu-top .l-logo {
+  color: var(--color-blush);
+}
+.l-menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 18px;
+  border: 1px solid rgb(248 233 226 / 0.5);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.l-menu-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid rgb(248 233 226 / 0.2);
+}
+.l-menu-list li {
+  border-bottom: 1px solid rgb(248 233 226 / 0.2);
+}
+.l-menu-list a {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  align-items: baseline;
+  align-content: center;
+  gap: 8px;
+  min-height: 84px;
+  padding-block: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.l-menu-n {
+  color: var(--color-blush);
+  font-size: 1.15rem;
+}
+.l-menu-t {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 11.4vw, 3.7rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.l-menu-list a:active .l-menu-t {
+  color: var(--color-rasp-light);
+}
+.l-menu-foot {
+  margin-top: auto;
+  padding-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+.l-menu-phone {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--color-cream);
+  text-decoration: none;
+}
+.l-menu-foot .btn {
+  justify-content: center;
+  padding-inline: 16px;
+  white-space: nowrap;
+  font-size: clamp(0.9rem, 4.2vw, 1rem);
+}
+/* Short or narrow phones: tighter lines so the whole sheet, phone number included, fits without scrolling. */
+@media (max-height: 800px) {
+  .l-menu-top {
+    height: 60px;
+  }
+  .l-menu-list {
+    margin-top: 10px;
+  }
+  .l-menu-list a {
+    min-height: 70px;
+    padding-block: 8px;
+  }
+  .l-menu-t {
+    font-size: clamp(2.1rem, 9.6vw, 3rem);
+  }
+  .l-menu-foot {
+    padding-top: 18px;
+    gap: 10px;
+  }
+  .l-menu-phone {
+    font-size: 1.5rem;
+  }
+}
+.l-lock {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .l-menu[open] {
+    animation: l-menu-in 520ms var(--lab-ease) both;
+  }
+  .l-menu[open][data-closing] {
+    animation: l-menu-out 300ms cubic-bezier(0.5, 0, 0.75, 0) both;
+  }
+  .l-menu[open] .l-menu-list li,
+  .l-menu[open] .l-menu-foot {
+    animation: l-menu-line 640ms var(--lab-ease) both;
+    animation-delay: calc(180ms + var(--i, 0) * 70ms);
+  }
+  .l-menu[open][data-closing] .l-menu-list li,
+  .l-menu[open][data-closing] .l-menu-foot {
+    animation: none;
+  }
+}
+@keyframes l-menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes l-menu-out {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes l-menu-line {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ ribbon (the site's seam motif, reused) */
+.l-ribbon {
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-blush) 0 14px,
+    var(--color-paper) 14px 28px
+  );
+}
+
+/* ------------------------------------------------------------------ the page */
+.lab main {
+  position: relative;
+}
+/* Every scene after the hero has its own opaque ground and rides over the pinned hero (the slide-over seam). */
+.l-scene {
+  position: relative;
+  z-index: 1;
+}
+
+/* The disabled end of a carousel is dimmed, not hidden: its place never moves. */
+.lab button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
