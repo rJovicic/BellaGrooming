@@ -523,3 +523,15 @@ The Lighthouse LCP did not fall in this simulated profile: in the baseline the L
 - While the viewer is open, one-finger drags are taken by the viewer; pinch-zoom is left to the browser.
 - The FLIP flight uses the tile's thumbnail until the large file is decoded, so on a very slow connection the swap to the sharp file is visible once.
 - Not done from the audit's P1 list, because it needs P2's markup: the burger-to-X morph (the burger is hidden behind the open menu in this design), the contact phone number's masked rise, section-lead fades.
+
+### Deployed for the iPhone test (8 Dec 2026)
+
+- **Deployed commit:** `97e9bae` (P1), Actions run [`47993712969`](https://github.com/rJovicic/BellaGrooming/actions/runs/47993712969), `workflow_dispatch` from `claude/tender-ride-8vjyts`, success. The workflow checks out the dispatched ref, so it can only publish that branch; the `github-pages` environment allows only that branch. `main` was not touched, no PR was opened, no settings were changed.
+- **URL:** https://rjovicic.github.io/BellaGrooming/
+- **Checks on the live site:**
+  - HTTP 200 for the page.
+  - The live script (`Base.astro_astro_type_script_index_0_lang.CjoNmV7G.js`) is the same file as in the local `97e9bae` build, which confirms the P1 build is what is served.
+  - 283 referenced images, CSS, JS and font URLs: all 200, none missing.
+  - In a real browser at 390 and 1440 px: 0 console errors, 0 failed or 4xx requests, 0 broken images, no horizontal overflow, all reveals released after scrolling.
+- **Protections: there are none on this site, and there were none before this deploy.** The brief for this deploy assumed `noindex/nofollow`, `robots.txt Disallow` and a preview banner. They were removed on 7 Dec 2026 in the real-content release (`d33da81`, deployed as `19d51ac`, see section 13). The live `robots.txt` is `Allow: /` with the sitemap, there is no `robots` meta tag and no banner, so the site is public and indexable, exactly as before P1. The project owner was told and chose to deploy `97e9bae` as it is. To restore a protected preview, follow `docs/PREVIEW-NOTES.md` (`git revert d33da81` and `make-social --preview`).
+- **Real iPhone and Safari testing has NOT been done yet.** Everything above was tested in Chromium with emulated touch. The iPhone test is the next step; see the checklist given with this deploy (viewer open and close, swipe and swipe-down, menu, scroll lock, no stuck zoom, reduced motion).
