@@ -13,6 +13,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      include_lab:
+        description: "Also publish the unlisted redesign prototype at /lab/redesign/ (noindex). Leave off for a normal deploy."
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,6 +44,15 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # Opt-in only (workflow_dispatch with include_lab = true): adds the isolated prototype to the published folder.
+      # Pushes to main and normal dispatches skip this step, so the lab never goes live by accident.
+      - name: Add the lab prototype (unlisted)
+        if: ${{ inputs.include_lab }}
+        run: |
+          npm run lab:build
+          mkdir -p dist/lab
+          cp -r dist-lab/lab/redesign dist/lab/redesign
+          cp -rn dist-lab/_assets/. dist/_assets/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
